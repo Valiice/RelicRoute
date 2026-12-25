@@ -119,6 +119,7 @@ internal sealed class FateWatch : IDisposable
                 Services.Framework.Update -= this.OnUpdate;
             this.polling = poll;
             this.here.Clear();
+            this.announced.Clear();
         }
 
         var listen = this.watched.Count > 0;

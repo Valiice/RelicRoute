@@ -7,10 +7,13 @@ public class PlannerTests
 {
     private const uint Warrior = 21;
     private const uint DarkKnight = 32;
+    private const uint Paladin = 19;
+    private const uint BornAgainAnima = 67932;
     private const uint Poetics = 28;
 
     private static readonly RelicData Data = RelicData.Load();
     private static readonly Dictionary<string, string> NoChoices = [];
+    private static readonly byte[] NoVariables = new byte[6];
 
     private static Relic Relic(string id) => Data.Relics.Single(r => r.Id == id);
 
@@ -19,13 +22,99 @@ public class PlannerTests
 
     private static TaskPlan Task(StagePlan plan, string name) => plan.Tasks.Single(t => t.Task.Name == name);
 
+    [Theory]
+    [InlineData("resistance", Warrior, 30787, 2)]
+    [InlineData("phantom", DarkKnight, 51010, 4)]
+    [InlineData("eureka", DarkKnight, 17823, 0)]
+    [InlineData("resistance", DarkKnight, 30787, -1)]
+    public void HighestOwnedWeaponSetsTheStage(string relic, uint job, uint weapon, int stage) =>
+        Assert.Equal(stage, Planner.ReachedStage(Relic(relic), job, new Snapshot { Items = { [weapon] = 1 } }));
+
     [Fact]
-    public void HighestOwnedWeaponSetsTheStage()
+    public void QuestsShowTheStageWhenTheWeaponIsStoredElsewhere()
     {
-        Assert.Equal(2, Planner.OwnedStage(Relic("resistance"), Warrior, new Dictionary<uint, int> { [30787] = 1 }));
-        Assert.Equal(4, Planner.OwnedStage(Relic("phantom"), DarkKnight, new Dictionary<uint, int> { [51010] = 1 }));
-        Assert.Equal(0, Planner.OwnedStage(Relic("eureka"), DarkKnight, new Dictionary<uint, int> { [17823] = 1 }));
-        Assert.Equal(-1, Planner.OwnedStage(Relic("resistance"), DarkKnight, new Dictionary<uint, int> { [30787] = 1 }));
+        const uint relicRebornWarrior = 66655;
+
+        Assert.Equal(0, Planner.ReachedStage(Relic("zodiac"), Warrior, new Snapshot { QuestsDone = { relicRebornWarrior } }));
+        Assert.Equal(-1, Planner.ReachedStage(Relic("zodiac"), Paladin, new Snapshot { QuestsDone = { relicRebornWarrior } }));
+        Assert.Equal(5, Planner.ReachedStage(Relic("anima"), Warrior, new Snapshot { Quests = { [BornAgainAnima] = new QuestState(1, NoVariables) } }));
+        Assert.Equal(-1, Planner.ReachedStage(Relic("anima"), Warrior, new Snapshot()));
+    }
+
+    [Theory]
+    [InlineData(1, 0)]
+    [InlineData(4, 3)]
+    [InlineData(9, 6)]
+    [InlineData(12, 9)]
+    [InlineData(255, 10)]
+    public void QuestStepShowsWhichOfTheTenDungeonsAreDone(int step, int done)
+    {
+        const uint tougheningUp = 67749;
+        var snapshot = new Snapshot { Quests = { [tougheningUp] = new QuestState(step, NoVariables) } };
+
+        var dungeons = Task(Plan("anima", Warrior, 0, snapshot)[0], "Ten dungeons in order");
+
+        Assert.Equal(dungeons.Task.Checks.Take(done), dungeons.ChecksDone);
+        Assert.Equal(done, dungeons.Have);
+    }
+
+    [Fact]
+    public void ChecksInTheSameStepAreReadOneByOne()
+    {
+        // Half bytes five, four and seven: Lost City, Great Gubal Library and Sohm Al.
+        var state = new QuestState(1, [0, 0, 0x10, 0x10, 0, 0]);
+        var snapshot = new Snapshot { Quests = { [BornAgainAnima] = state } };
+
+        var dungeons = Task(Plan("anima", Warrior, 5, snapshot)[0], "Three dungeons on the weapon job");
+
+        Assert.Equal(["The Lost City of Amdapor (Hard)", "Sohm Al (Hard)"], dungeons.ChecksDone.Select(c => c.Name));
+    }
+
+    [Fact]
+    public void RelicRebornFollowsItsQuest()
+    {
+        const uint relicRebornWarrior = 66655;
+        var snapshot = new Snapshot { Quests = { [relicRebornWarrior] = new QuestState(7, NoVariables) } };
+
+        var plan = Plan("zodiac", Warrior, -1, snapshot)[0];
+
+        Assert.Equal("Talk to Rowena in Mor Dhona, before Amdapor Keep", Task(plan, "A Relic Reborn").ChecksDone[^1].Name);
+        Assert.True(Task(plan, "Barbarian's Bardiche").Done);
+        Assert.False(Task(plan, "Radz-at-Han Quenching Oil").Done);
+    }
+
+    [Fact]
+    public void DensityIsOverOnceTheQuestMovedOn()
+    {
+        TaskPlan density(int step) => Task(Plan("anima", Warrior, 5, new Snapshot { Counters = { ["density"] = 640 }, Quests = { [BornAgainAnima] = new QuestState(step, NoVariables) } })[0], "Aetheric density");
+
+        Assert.Equal(1360, density(5).Remaining);
+        Assert.True(density(255).Done);
+    }
+
+    [Fact]
+    public void EveryQuestRewardProvesAQuarterOfTheSharedMaterials()
+    {
+        const uint ponzeOfFleshReward = 9506;
+        var snapshot = new Snapshot { Items = { [ponzeOfFleshReward] = 1, [Item("Bombard Core")] = 2 } };
+
+        var plan = Plan("zodiac", Warrior, 5, snapshot)[0];
+
+        Assert.Equal((3, 4), (Task(plan, "Bombard Core").Have, Task(plan, "Bombard Core").Need));
+        Assert.True(Task(plan, "A Ponze of Flesh").Done);
+        Assert.True(Task(plan, "Sickle Fang").Done);
+        Assert.False(Task(plan, "Labor of Love").Done);
+    }
+
+    [Fact]
+    public void FinishedBooksOnTheWeaponAreChecked()
+    {
+        var snapshot = new Snapshot { BooksDone = { 1, 2, 4 }, ActiveBook = 7 };
+
+        var books = Task(Plan("zodiac", Warrior, 2, snapshot)[0], "Trials of the Braves books");
+
+        Assert.Equal(6, books.Remaining);
+        Assert.Equal(500, books.Cost(books.Source!));
     }
 
     [Fact]
@@ -52,6 +141,17 @@ public class PlannerTests
         snapshot.QuestsDone.Add(70990);
 
         Assert.DoesNotContain(Plan("phantom", Warrior, 1, snapshot)[0].Tasks, t => t.Task.Name == "Umbral Clay");
+    }
+
+    [Fact]
+    public void FinishedBookTicksTheWeaponItWasStartedWith()
+    {
+        const uint warriorAtma = 7826;
+        const uint paladinShield = 7833;
+
+        Assert.Equal("zodiac/21/3/Trials of the Braves books/Book of Skyfire II", Planner.BookKey(Data.Relics, warriorAtma, 2));
+        Assert.Equal("zodiac/19/3/Trials of the Braves books/Book of Netherfire I", Planner.BookKey(Data.Relics, paladinShield, 3));
+        Assert.Null(Planner.BookKey(Data.Relics, 0, 2));
     }
 
     [Fact]
@@ -178,19 +278,15 @@ public class PlannerTests
         Assert.Empty(Planner.DropsToWaitFor(Plan("anima", Warrior, -1, active), active));
     }
 
-    [Theory]
-    [InlineData("zodiac", -1, "A Relic Reborn: the Chimera", false, true, false)]
-    [InlineData("zodiac", -1, "A Relic Reborn: the Chimera", true, true, true)]
-    [InlineData("anima", 0, "Snowcloak", true, false, false)]
-    [InlineData("anima", 0, "Snowcloak", true, true, true)]
-    [InlineData("anima", 5, "Sohm Al (Hard)", false, true, false)]
-    [InlineData("anima", 5, "Sohm Al (Hard)", true, false, true)]
-    public void DutiesOnlyCountOnTheRightJobAndWeapon(string relic, int owned, string duty, bool onJob, bool wearing, bool counts)
+    [Fact]
+    public void DutiesOnlyTickWhatTheGameKeepsNoRecordOf()
     {
-        var plan = Plan(relic, Warrior, owned, new Snapshot())[0];
-        var id = plan.Tasks.SelectMany(t => t.Task.Checks).First(c => c.Name == duty).Duty;
+        const uint ihuykatumu = 826;
+        const uint snowcloak = 27;
 
-        Assert.Equal(counts, Planner.ChecksFinishedIn(id, plan, onJob, wearing).Any());
+        Assert.Equal(["phantom/0/4/Leveling dungeons/Ihuykatumu"], Planner.ChecksFinishedIn(Data.Relics, ihuykatumu, Warrior, _ => true));
+        Assert.Empty(Planner.ChecksFinishedIn(Data.Relics, ihuykatumu, Warrior, _ => false));
+        Assert.Empty(Planner.ChecksFinishedIn(Data.Relics, snowcloak, Warrior, _ => true));
     }
 
     [Fact]

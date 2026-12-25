@@ -1,3 +1,4 @@
+using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
 
@@ -21,22 +22,27 @@ internal sealed record WaitRow(string Title, IReadOnlyList<TaskPlan> Tasks);
 
 internal sealed record MonsterRow(BookMonster Monster, string Text);
 
+internal sealed record DungeonRow(BookDungeon Dungeon, string Text);
+
+internal sealed record BookPart<T>(string Title, IReadOnlyList<T> Open);
+
+internal sealed record BookRows(string Name, BookPart<MonsterRow> Monsters, BookPart<FateSpot> Fates, BookPart<DungeonRow> Dungeons, BookPart<BookLeve> Leves);
+
 internal sealed record TimeRow(string Pace, string PaceHint, string Fastest, string FastestHint, IReadOnlyList<TotalRow> Waits, string? Runs, string? Uncounted);
 
 internal sealed record TotalRow(uint Currency, string Text);
 
-internal sealed record ItemInfo(string Name, string Description, bool HasRecipe);
+internal sealed record ItemInfo(string Name, string Description, bool HasRecipe, bool IsKeyItem);
 
 internal sealed record CurrencyRows(uint Currency, string Title, bool NearCap, IReadOnlyList<PurchaseRow> Purchases);
 
 // Everything the window shows as text, built once per refresh so drawing stays free of allocations.
-internal sealed class Texts(Tracker tracker)
+internal sealed class Texts(Tracker tracker, DutyFacts duties)
 {
     private const float NearCap = 0.75f;
     private const uint Gil = 1;
     private static readonly uint[] Currencies = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones, Gil];
 
-    private readonly Lazy<DutyFacts> duties = new(DutyTable.Load);
     private readonly Dictionary<uint, string> names = [];
     private readonly Dictionary<uint, uint> icons = [];
     private readonly Dictionary<uint, ItemInfo> items = [];
@@ -45,7 +51,7 @@ internal sealed class Texts(Tracker tracker)
 
     public IReadOnlyList<CurrencyRows> BuyAhead { get; private set; } = [];
 
-    public IReadOnlyList<MonsterRow> Monsters { get; private set; } = [];
+    public BookRows? Book { get; private set; }
 
     public IReadOnlyList<WaitRow> Waits { get; private set; } = [];
 
@@ -64,14 +70,14 @@ internal sealed class Texts(Tracker tracker)
         this.Waits = Planner.DropsToWaitFor(tracker.Plans, tracker.Snapshot)
             .Select(w => new WaitRow($"After you accept {QuestName(w.Quest)}", w.Tasks))
             .ToList();
-        this.Monsters = tracker.Book is { } active ? DescribeMonsters(active) : [];
+        this.Book = tracker.OwnBook is { } active ? DescribeBook(active) : null;
         this.Totals = Planner.Totals(tracker.Plans).Select(t => new TotalRow(t.Key, $"{t.Value:N0} {this.Currency(t.Key)}")).ToList();
     }
 
     public uint Icon(uint item)
     {
         if (!this.icons.TryGetValue(item, out var icon))
-            this.icons[item] = icon = ItemRow(item == GameState.StormSeals ? GameState.CompanySeals : item)?.Icon ?? 0;
+            this.icons[item] = icon = ItemRow(item == GameState.StormSeals ? GameState.CompanySeals : item)?.Icon ?? KeyItemRow(item)?.Icon ?? 0;
         return icon;
     }
 
@@ -79,11 +85,13 @@ internal sealed class Texts(Tracker tracker)
     {
         if (!this.items.TryGetValue(item, out var info))
         {
-            var row = ItemRow(item);
-            this.items[item] = info = new ItemInfo(
-                row?.Name.ExtractText() ?? "?",
-                row?.Description.ExtractText() ?? string.Empty,
-                Services.DataManager.GetExcelSheet<RecipeLookup>().HasRow(item));
+            this.items[item] = info = ItemRow(item) is { } row
+                ? new ItemInfo(row.Name.ExtractText(), row.Description.ExtractText(), Services.DataManager.GetExcelSheet<RecipeLookup>().HasRow(item), IsKeyItem: false)
+                : new ItemInfo(
+                    KeyItemRow(item)?.Name.ExtractText() ?? "?",
+                    Services.DataManager.GetExcelSheet<EventItemHelp>().GetRowOrDefault(item)?.Description.ExtractText() ?? string.Empty,
+                    HasRecipe: false,
+                    IsKeyItem: true);
         }
 
         return info;
@@ -91,16 +99,32 @@ internal sealed class Texts(Tracker tracker)
 
     private static Item? ItemRow(uint item) => Services.DataManager.GetExcelSheet<Item>().GetRowOrDefault(item);
 
-    private static List<MonsterRow> DescribeMonsters(ActiveBook active) =>
-        active.Book.Monsters
-            .Select((m, i) => (Monster: m, Kills: active.Kills[i]))
-            .Where(m => m.Kills < m.Monster.Count)
-            .Select(m => new MonsterRow(m.Monster, $"{m.Monster.Name} {m.Kills} / {m.Monster.Count}"))
-            .ToList();
+    private static EventItem? KeyItemRow(uint item) => Services.DataManager.GetExcelSheet<EventItem>().GetRowOrDefault(item);
+
+    private static BookRows DescribeBook(ActiveBook active)
+    {
+        var book = active.Book;
+        return new BookRows(
+            book.Name,
+            Part("Enemies", book.Monsters.Select((m, i) => new MonsterRow(m, $"{m.Name} {active.Kills[i]} / {m.Count}")), i => active.Kills[i] >= book.Monsters[i].Count),
+            Part("FATEs", book.Fates, i => active.FatesDone[i]),
+            Part("Dungeons", book.Dungeons.Select(d => new DungeonRow(d, $"{DutyName(d.Duty)}: {d.Name}")), i => active.DungeonsDone[i]),
+            Part("Leves", book.Leves, i => active.LevesDone[i]));
+    }
+
+    private static BookPart<T> Part<T>(string name, IEnumerable<T> rows, Func<int, bool> done)
+    {
+        var all = rows.ToList();
+        var open = all.Where((_, i) => !done(i)).ToList();
+        return new BookPart<T>($"{name} {all.Count - open.Count} / {all.Count}", open);
+    }
+
+    public static string DutyName(uint duty) =>
+        Services.DataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(duty)?.Name.ExtractText().FirstCharToUpper() ?? "?";
 
     private static string Plural(string unit, int? count) => count == 1 || unit.EndsWith('s') ? unit : $"{unit}s";
 
-    private static string QuestName(uint quest) =>
+    public static string QuestName(uint quest) =>
         new string([.. (Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest)?.Name.ExtractText() ?? string.Empty).Where(c => !char.IsBetween(c, '\ue000', '\uf8ff'))]).Trim();
 
     private static string Hours(double minutes) => minutes < 60 ? $"{Math.Max(1, minutes):0} min" : $"{minutes / 60:0.#} h";
@@ -112,10 +136,10 @@ internal sealed class Texts(Tracker tracker)
         if (plans.All(p => p.Ready))
             return null;
 
-        var estimate = new Estimator(this.duties.Value, tracker.Pace, Tracker.Today).For(plans, tracker.Snapshot.Items);
+        var estimate = new Estimator(duties, tracker.Pace, Tracker.Today).For(plans, tracker.Snapshot.Items);
         var spread = estimate.FastestDays > 0 ? $", over at least {Days(estimate.FastestDays)}" : string.Empty;
         var waits = estimate.Currencies.Select(c => new TotalRow(c.Currency, $"{this.Currency(c.Currency)}: {c.Have:N0} of {c.Need:N0}{(c.Days is { } days ? $", about {Days(days)}" : ", no time known")}")).ToList();
-        var farms = this.duties.Value.Farms.Where(f => estimate.Currencies.Any(c => c.Currency == f.Key)).Select(f => $"{Environment.NewLine}Best duty to repeat for {this.Currency(f.Key)}: {f.Value.Duty}, {f.Value.PerRun} per run.");
+        var farms = duties.Farms.Where(f => estimate.Currencies.Any(c => c.Currency == f.Key)).Select(f => $"{Environment.NewLine}Best duty to repeat for {this.Currency(f.Key)}: {f.Value.Duty}, {f.Value.PerRun} per run.");
         return new TimeRow(
             $"{(estimate.OwnPace ? "At your pace" : "At a normal pace")}: about {Days(estimate.Days)}",
             estimate.OwnPace ? "Based on what you earned and how long you spent in duties over the last two weeks."
@@ -148,7 +172,8 @@ internal sealed class Texts(Tracker tracker)
 
     private TaskRow Describe(TaskPlan plan)
     {
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, i, this.Describe(plan, s), s.Note)).ToList();
+        var weapon = plan.Task.WeaponAdvice(plan.Source);
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), s.Note)).ToList();
         var quest = plan.Task.QuestStep == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
@@ -156,34 +181,20 @@ internal sealed class Texts(Tracker tracker)
             plan.Task.QuestStep != 0 ? string.Empty : $"{plan.Have:N0} / {plan.Need:N0}",
             quest,
             plan is { Done: false, Source: { } best } ? this.DescribeLock(plan.Task, best) : null,
-            DescribeWeapon(plan.Task),
+            weapon,
             sources.FirstOrDefault(s => s.Index == plan.SourceIndex),
             sources.Where(s => s.Index != plan.SourceIndex).ToList());
     }
 
-    private static string? DescribeWeapon(RelicTask task)
-    {
-        var rule = task.Weapon switch
-        {
-            WeaponRule.Equipped => $"Weapon equipped {task.WeaponNote ?? "when the last boss dies"}.",
-            WeaponRule.Bags => $"Weapon can stay in your bags{(task.WeaponNote is null ? string.Empty : $", {task.WeaponNote}")}.",
-            WeaponRule.NotNeeded => $"Weapon not needed, {task.WeaponNote ?? "any job works"}.",
-            _ => null,
-        };
-        return task.Unsync switch
-        {
-            true => $"{rule} Unsynced is fine.",
-            false => $"{rule} Synced only.",
-            null => rule,
-        };
-    }
+    private static string OwnAdvice(RelicTask task, Source source, string? shown) =>
+        task.WeaponAdvice(source) is { } advice && shown?.Contains(advice, StringComparison.Ordinal) != true ? $". {advice}" : string.Empty;
 
     private string? DescribeLock(RelicTask task, Source source)
     {
         var quest = Planner.LockedBy(task, source, tracker.Snapshot);
         if (quest == 0)
             return null;
-        var opens = source.Price > 0 ? "Sold" : "Drops";
+        var opens = source.Price > 0 ? "Sold" : task.Item == 0 ? "Counts" : "Drops";
         return quest == task.During ? $"{opens} once you accept {QuestName(quest)}" : $"{opens} after you finish {QuestName(quest)}";
     }
 

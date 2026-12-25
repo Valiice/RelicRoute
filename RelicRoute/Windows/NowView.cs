@@ -15,6 +15,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
     {
         if (texts.Stages.Count == 0)
         {
+            fates.ListAll(false);
             using (new Theme.Panel(Theme.Green, Theme.Track, width))
                 ImGui.TextColored(Theme.Bright, "This relic is finished.");
             return;
@@ -42,6 +43,8 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         ImGui.TextColored(Theme.Bright, stage.Title);
         if (tracker.NeedsEquip)
             Theme.Pill("weapon not equipped", Theme.Red, "Progress for this step only counts with the current relic equipped.");
+        if (tracker.Owned < 0)
+            Widgets.Wrapped("Already further? Click the weapon you have in the row of steps above.", Theme.Blue);
         if (stage.Plan.Stage.Tip is { } tip)
             Widgets.Wrapped(tip, Theme.Muted);
         if (stage.Plan.Stage.TurnIn is not { } turnIn)
@@ -130,20 +133,37 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
 
         if (row.Plan.Task.Tip is { } tip)
             Widgets.Wrapped(tip, Theme.Muted);
-        if (row.Plan.Task.Manual)
-            this.DrawCounter(row);
+        this.DrawCounter(row);
         this.DrawChecks(row);
         this.DrawOthers(row);
     }
 
     private void DrawTitle(TaskRow row, float width)
     {
+        this.DrawDoneBox(row.Plan);
         widgets.Item(row.Plan, row.Title, Theme.Bright);
         Widgets.RightAligned(row.Amount, Theme.Muted, width);
     }
 
+    private void DrawDoneBox(TaskPlan plan)
+    {
+        var done = plan.Done;
+        var detected = done && !tracker.Snapshot.Ticks.Contains(plan.Key);
+        using (ImRaii.Disabled(detected))
+        {
+            if (ImGui.Checkbox("##handled", ref done))
+                tracker.SetTick(plan.Key, done);
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(detected ? "Every part of this is done." : "Tick this if you already did it.");
+        ImGui.SameLine();
+    }
+
     private void DrawCounter(TaskRow row)
     {
+        if (!row.Plan.Task.Manual || tracker.Snapshot.Exact.Contains(row.Plan.Task.Counter!))
+            return;
         var value = row.Plan.Have;
         ImGui.SetNextItemWidth(CounterWidth * ImGuiHelpers.GlobalScale);
         ImGui.InputInt("done so far", ref value, CounterStep, CounterFastStep);
@@ -157,8 +177,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         {
             using var id = ImRaii.PushId(check.Name);
             var done = row.Plan.ChecksDone.Contains(check);
-            if (ImGui.Checkbox("##done", ref done))
-                tracker.SetTick(Planner.CheckKey(row.Plan.Key, check), done);
+            this.DrawCheckBox(Planner.CheckKey(row.Plan.Key, check), done);
             ImGui.SameLine();
             if (check.Duty != 0)
             {
@@ -168,6 +187,19 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
 
             Widgets.Wrapped(check.Name, done ? Theme.Muted : Theme.Bright);
         }
+    }
+
+    private void DrawCheckBox(string key, bool done)
+    {
+        var seen = done && !tracker.Snapshot.Ticks.Contains(key);
+        using (ImRaii.Disabled(seen))
+        {
+            if (ImGui.Checkbox("##done", ref done))
+                tracker.SetTick(key, done);
+        }
+
+        if (seen && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip("The game says this is done.");
     }
 
     private void DrawOthers(TaskRow row)
@@ -189,13 +221,36 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
 
     private void DrawBook(float width)
     {
-        if (tracker.Book is not { } active || tracker.Relic.Id != "zodiac")
+        if (texts.Book is not { } book)
             return;
 
         using var id = ImRaii.PushId("book");
         using var panel = new Theme.Panel(Theme.Amber, Theme.Track, width);
-        ImGui.TextColored(Theme.Bright, active.Book.Name);
-        foreach (var row in texts.Monsters)
+        ImGui.TextColored(Theme.Bright, book.Name);
+        PartTitle(book.Fates);
+        foreach (var fate in book.Fates.Open)
+            this.DrawBookFate(fate);
+
+        PartTitle(book.Dungeons);
+        foreach (var row in book.Dungeons.Open)
+        {
+            Widgets.DutyButton(row.Dungeon.Duty, row.Dungeon.Name);
+            ImGui.SameLine();
+            ImGui.TextColored(Theme.Bright, row.Text);
+        }
+
+        PartTitle(book.Leves);
+        foreach (var leve in book.Leves.Open)
+        {
+            widgets.TravelButton(leve.At, leve.Name);
+            ImGui.SameLine();
+            ImGui.TextColored(Theme.Bright, leve.Name);
+            ImGui.SameLine();
+            ImGui.TextColored(Theme.Muted, leve.At.Name);
+        }
+
+        PartTitle(book.Monsters);
+        foreach (var row in book.Monsters.Open)
         {
             widgets.TravelButton(row.Monster.At, row.Monster.Name);
             ImGui.SameLine();
@@ -203,35 +258,21 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             ImGui.SameLine();
             ImGui.TextColored(Theme.Muted, row.Monster.At.Name);
         }
+    }
 
-        for (var i = 0; i < active.Book.Fates.Count; i++)
-        {
-            if (active.FatesDone[i])
-                continue;
-            using var row = ImRaii.PushId(active.Book.Fates[i].Id);
-            widgets.FateButtons(active.Book.Fates[i]);
-        }
+    private static void PartTitle<T>(BookPart<T> part) => ImGui.TextColored(part.Open.Count == 0 ? Theme.Green : Theme.Amber, part.Title);
 
-        for (var i = 0; i < active.Book.Dungeons.Count; i++)
-        {
-            if (active.DungeonsDone[i])
-                continue;
-            Widgets.DutyButton(active.Book.Dungeons[i].Duty, active.Book.Dungeons[i].Name);
-            ImGui.SameLine();
-            ImGui.TextColored(Theme.Bright, active.Book.Dungeons[i].Name);
-        }
-
-        for (var i = 0; i < active.Book.Leves.Count; i++)
-        {
-            if (active.LevesDone[i])
-                continue;
-            var leve = active.Book.Leves[i];
-            widgets.TravelButton(leve.At, leve.Name);
-            ImGui.SameLine();
-            ImGui.TextColored(Theme.Bright, leve.Name);
-            ImGui.SameLine();
-            ImGui.TextColored(Theme.Muted, leve.At.Name);
-        }
+    private void DrawBookFate(FateSpot fate)
+    {
+        using var id = ImRaii.PushId(fate.Id);
+        widgets.FateButtons(fate);
+        using var indent = ImRaii.PushIndent();
+        if (fate.Tip is not null)
+            Widgets.Wrapped(fate.Tip, Theme.Muted);
+        if (fate.After is not { } first)
+            return;
+        ImGui.TextColored(Theme.Amber, "Only starts after this one succeeds:");
+        this.DrawBookFate(first);
     }
 
     private void DrawFatesHere(StageRow stage, float width)
@@ -278,7 +319,13 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         foreach (var row in stage.Done)
         {
             using var id = ImRaii.PushId(row.Plan.Key);
+            this.DrawDoneBox(row.Plan);
             widgets.Item(row.Plan, row.Title, Theme.Green);
+            if (tracker.Snapshot.Ticks.Contains(row.Plan.Key))
+                continue;
+            using var indent = ImRaii.PushIndent();
+            this.DrawCounter(row);
+            this.DrawChecks(row);
         }
     }
 }

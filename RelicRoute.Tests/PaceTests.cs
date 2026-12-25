@@ -90,6 +90,19 @@ public class PaceTests
     }
 
     [Fact]
+    public void BooksCountTheirObjectivesAndTheirPrice()
+    {
+        var books = new RelicTask("Books") { Checks = [new Check("One", 0, 1), new Check("Two", 0, 2)], Sources = [Vendor] };
+        var stage = new Stage("Stage", 1, new Dictionary<uint, uint[]>(), []);
+        var plan = new StagePlan(0, stage, [new TaskPlan(books, "key", 2, 0, [], 0)]);
+
+        var estimate = new Estimator(Facts, new Pace(), Today).For([plan], new Dictionary<uint, int>());
+
+        Assert.Equal(140, estimate.RunMinutes);
+        Assert.Equal(200, estimate.Currencies.Single().Need);
+    }
+
+    [Fact]
     public void UnknownAmountsAreListedInsteadOfGuessed()
     {
         var estimate = Estimate(new Pace(), balance: 0, count: 10, new Source("field", "Random drop"));

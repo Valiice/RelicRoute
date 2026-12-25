@@ -25,6 +25,28 @@ public class RelicDataTests
     }
 
     [Fact]
+    public void PurchasesNeverMentionTheWeaponOrSync()
+    {
+        var tasks = Data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).Where(t => t.Checks.Count == 0);
+        Assert.All(tasks, t => Assert.All(t.Sources.Where(s => s.Price > 0), s => Assert.Null(t.WeaponAdvice(s))));
+    }
+
+    [Fact]
+    public void ChecklistsAlwaysSayWhereTheWeaponMustBe()
+    {
+        var tasks = Data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).Where(t => t.Checks.Count > 0 && t.Weapon != WeaponRule.None);
+        Assert.All(tasks, t => Assert.All(t.Sources.Append(null), s => Assert.StartsWith("Weapon", t.WeaponAdvice(s), StringComparison.Ordinal)));
+    }
+
+    [Fact]
+    public void OnlyDutiesMentionSync()
+    {
+        var task = new RelicTask("Light") { Weapon = WeaponRule.NotNeeded, Unsync = true };
+        Assert.Equal("Weapon not needed, any job works. Unsynced is fine.", task.WeaponAdvice(new Source("duties", "The Vault")));
+        Assert.Equal("Weapon not needed, any job works.", task.WeaponAdvice(new Source("fates", "Any FATE")));
+    }
+
+    [Fact]
     public void NoWeaponBelongsToTwoStages()
     {
         var weapons = Data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).ToList();
@@ -77,6 +99,11 @@ public class RelicDataTests
         Assert.Equal(9, Data.Books.Count);
         Assert.All(Data.Books, b => Assert.Equal((10, 3, 3, 3), (b.Monsters.Count, b.Dungeons.Count, b.Fates.Count, b.Leves.Count)));
         Assert.All(Data.Books.SelectMany(b => b.Fates), f => Assert.True(f.At.HasCoordinates));
+        var enemySpots = Data.Books.SelectMany(b => b.Monsters).Select(m => (m.At.Territory, m.At.X, m.At.Y)).ToList();
+        Assert.True(enemySpots.Distinct().Count() > 60, "enemies in one area must not all share the area's own position");
+        var chained = Data.Books.SelectMany(b => b.Fates).Where(f => f.After is not null).ToList();
+        Assert.Equal([611, 571, 569], chained.Select(f => (int)f.Id));
+        Assert.All(chained, f => Assert.True(f.After!.At.HasCoordinates && f.After.At.Territory == f.At.Territory));
     }
 
     [Fact]

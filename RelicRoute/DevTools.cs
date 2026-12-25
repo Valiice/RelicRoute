@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Dalamud.Game.Text.SeStringHandling;
+using Fate = Lumina.Excel.Sheets.Fate;
 using RelicRoute.Core;
 using RelicRoute.Windows;
 
@@ -23,6 +24,9 @@ internal sealed class DevTools(
         relic = tracker.Relic.Id,
         job = tracker.Job,
         owned = tracker.Owned,
+        held = tracker.Held,
+        density = AnimaGlass.Density,
+        quests = tracker.Snapshot.Quests.Select(q => $"{q.Key} step {q.Value.Step} {Convert.ToHexString(q.Value.Variables)}"),
         needsEquip = tracker.NeedsEquip,
         refreshMs = this.TimeRefresh(),
         lifestreamBusy = travel.IsBusy(),
@@ -35,7 +39,31 @@ internal sealed class DevTools(
         weapons = texts.Stages.SelectMany(s => s.Open).Where(t => t.Weapon is not null).Select(t => $"{t.Title}: {t.Weapon}"),
         time = new[] { texts.StepTime, texts.RouteTime }.OfType<TimeRow>().Select(t => $"{t.Pace} | {t.Fastest} | {t.FastestHint} | {string.Join("; ", t.Waits.Select(w => w.Text))} | {t.Runs} | {t.Uncounted}"),
         totals = texts.Totals.Select(t => t.Text),
+        gaps = this.FindGaps(),
     };
+
+    // Runs all relic data through the lookups the window uses, so a missing name or icon shows up without hovering everything.
+    private List<string> FindGaps()
+    {
+        var gaps = new List<string>();
+        var tasks = data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).ToList();
+        foreach (var task in tasks.Where(t => t.Item != 0))
+        {
+            var info = texts.Info(task.Item);
+            if (!info.Name.Equals(task.Name, StringComparison.OrdinalIgnoreCase) || texts.Icon(task.Item) == 0)
+                gaps.Add($"item {task.Item}: {task.Name} is shown as {info.Name}, icon {texts.Icon(task.Item)}");
+        }
+
+        gaps.AddRange(tasks.SelectMany(t => t.Sources).Select(s => s.Currency).Where(c => c != 0).Distinct()
+            .Where(c => texts.Currency(c) is "?" or "" || texts.Icon(c) == 0).Select(c => $"currency {c}"));
+        gaps.AddRange(tasks.SelectMany(t => t.Sources.Select(s => s.Duty).Concat(t.Checks.Select(c => c.Duty))).Concat(data.Books.SelectMany(b => b.Dungeons).Select(d => d.Duty))
+            .Where(d => d != 0).Distinct().Where(d => Texts.DutyName(d) is "?" or "").Select(d => $"duty {d}"));
+        gaps.AddRange(tasks.SelectMany(t => new[] { t.Quest, t.Once, t.After, t.Unlock, t.During, t.QuestStep }).Where(q => q != 0).Distinct()
+            .Where(q => Texts.QuestName(q).Length == 0).Select(q => $"quest {q}"));
+        var names = Services.DataManager.GetExcelSheet<Fate>();
+        gaps.AddRange(data.Fates.Where(f => names.GetRowOrDefault(f.Id)?.Name.ExtractText() != f.At.Name).Select(f => $"fate {f.Id} {f.At.Name}"));
+        return gaps;
+    }
 
     public Dictionary<string, Action> Actions()
     {
@@ -55,7 +83,7 @@ internal sealed class DevTools(
             ["describe-all"] = () =>
             {
                 foreach (var spot in data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks.SelectMany(t => t.Sources).SelectMany(x => x.Fates.Select(f => f.At).Append(x.At)).Append(s.TurnIn?.At)).OfType<Spot>()
-                             .Concat(data.Books.SelectMany(b => b.Fates.Select(f => f.At).Concat(b.Monsters.Select(m => m.At)).Concat(b.Leves.Select(l => l.At)))).DistinctBy(s => (s.Name, s.Territory, s.X)))
+                             .Concat(data.Books.SelectMany(b => b.Fates.SelectMany(f => new[] { f.At, f.After?.At }).OfType<Spot>().Concat(b.Monsters.Select(m => m.At)).Concat(b.Leves.Select(l => l.At)))).DistinctBy(s => (s.Name, s.Territory, s.X)))
                     Diagnostics.Event($"spot {spot.Name} | {spot.Zone} | {travel.Describe(spot).ReplaceLineEndings(" / ")}");
             },
             ["watch"] = () => tracker.ToggleFate(data.Books[0].Fates[1].Id),
@@ -65,6 +93,16 @@ internal sealed class DevTools(
         {
             var stage = i;
             actions[$"own-{i}"] = () => tracker.SetOwned(stage);
+        }
+
+        foreach (var duty in data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Checks).Select(c => c.Duty).Where(d => d != 0).Distinct())
+            actions[$"duty-{duty}"] = () => tracker.SimulateDuty(duty);
+        actions["book-off"] = () => tracker.PreviewBook = null;
+        foreach (var book in data.Books)
+        {
+            actions[$"book-{book.Id}"] = () => tracker.PreviewBook = new ActiveBook(book, 0, new int[book.Monsters.Count], new bool[3], new bool[3], new bool[3]);
+            actions[$"book-done-{book.Id}"] = () => tracker.PreviewBook = new ActiveBook(book, 7826, [.. book.Monsters.Select(m => m.Count)], [true, true, true], [true, true, true], [true, true, true]);
+            actions[$"book-half-{book.Id}"] = () => tracker.PreviewBook = new ActiveBook(book, 0, [.. book.Monsters.Select(m => m.Count)], [true, false, true], [true, false, false], [true, true, true]);
         }
 
         foreach (var view in Enum.GetValues<View>())

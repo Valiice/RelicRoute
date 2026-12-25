@@ -1,4 +1,5 @@
 using Dalamud.Game.Inventory;
+using FFXIVClientStructs.FFXIV.Application.Network.WorkDefinitions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -16,7 +17,7 @@ internal static unsafe class GameState
     public const uint BicolorGemstones = 26807;
 
     private const uint PasteQuest = 70991;
-    private const ushort AnimaDensityQuest = 67932 & 0xFFFF;
+    private const uint AnimaDensityQuest = 67932;
 
     private static readonly GameInventoryType[] WeaponBags =
     [
@@ -32,8 +33,9 @@ internal static unsafe class GameState
             foreach (var weapon in stage.Weapons.GetValueOrDefault(job, []))
                 snapshot.Items[weapon] = Count(weapon);
             AddQuest(snapshot, stage.TurnIn?.Quest ?? 0);
+            AddState(snapshot, stage.TurnIn?.Quest ?? 0, job);
             foreach (var task in stage.Tasks)
-                AddTask(snapshot, task);
+                AddTask(snapshot, task, job);
         }
 
         snapshot.Ticks.UnionWith(progress.Ticks);
@@ -51,16 +53,42 @@ internal static unsafe class GameState
     // Weapons keep their light and mahatma in the field other gear uses for spiritbond.
     public static int WeaponValue(uint weapon)
     {
+        return FindWeapon(weapon) is { } item ? (int)item.SpiritbondOrCollectability : 0;
+    }
+
+    private static GameInventoryItem? FindWeapon(uint weapon)
+    {
         foreach (var bag in WeaponBags)
         {
             foreach (var item in Services.GameInventory.GetInventoryItems(bag))
             {
                 if (item.BaseItemId == weapon)
-                    return (int)item.SpiritbondOrCollectability;
+                    return item;
             }
         }
 
-        return 0;
+        return null;
+    }
+
+    // The books that are finished on the Atma weapons in the bags, read from the weapons themselves.
+    public static IEnumerable<uint> BooksDone(IReadOnlyCollection<uint> weapons)
+    {
+        var done = new List<uint>();
+        foreach (var row in Services.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Relic>())
+        {
+            if (!weapons.Contains(row.ItemAtma.RowId) || FindWeapon(row.ItemAtma.RowId) is not { } item)
+                continue;
+            uint[][] books =
+            [
+                [row.NoteMain0.RowId, row.NoteSub0.RowId, row.NoteSelection10.RowId],
+                [row.NoteMain1.RowId, row.NoteSub1.RowId, row.NoteSelection1.RowId],
+                [row.NoteMain2.RowId, row.NoteSub2.RowId],
+                [row.NoteSelection3.RowId],
+            ];
+            done.AddRange(WeaponProgress.BooksDone(item.Materia.ToArray(), item.MateriaGrade.ToArray(), books));
+        }
+
+        return done;
     }
 
     public static bool IsEquipped(uint weapon)
@@ -78,9 +106,11 @@ internal static unsafe class GameState
 
     public static string AnimaQuestState()
     {
-        var quest = QuestManager.Instance()->GetQuestById(AnimaDensityQuest);
+        var quest = Quest(AnimaDensityQuest);
         return quest is null ? "not accepted" : $"step {quest->Sequence}, variables {Convert.ToHexString(quest->Variables)}";
     }
+
+    public static bool IsActive(uint quest) => QuestManager.Instance()->IsQuestAccepted(quest);
 
     public static ActiveBook? ReadBook(IReadOnlyList<TrialsBook> books)
     {
@@ -91,18 +121,30 @@ internal static unsafe class GameState
 
         return new ActiveBook(
             book,
+            Services.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Relic>().GetRowOrDefault(note->RelicId)?.ItemAtma.RowId ?? 0,
             book.Monsters.Select((_, i) => (int)note->GetMonsterProgress(i)).ToList(),
             book.Dungeons.Select((_, i) => note->IsDungeonComplete(i)).ToList(),
             book.Fates.Select((_, i) => note->IsFateComplete(i)).ToList(),
             book.Leves.Select((_, i) => note->IsLeveComplete(i)).ToList());
     }
 
-    private static void AddTask(Snapshot snapshot, RelicTask task)
+    // The game only knows the lower half of a quest id here.
+    private static QuestWork* Quest(uint quest) => QuestManager.Instance()->GetQuestById((ushort)quest);
+
+    // A repeatable quest belongs to the job it was accepted on.
+    private static void AddState(Snapshot snapshot, uint quest, uint job, bool ownQuest = false)
+    {
+        var state = quest == 0 ? null : Quest(quest);
+        if (state is not null && (ownQuest || state->AcceptClassJob == job))
+            snapshot.Quests[quest] = new QuestState(state->Sequence, state->Variables.ToArray());
+    }
+
+    private static void AddTask(Snapshot snapshot, RelicTask task, uint job)
     {
         if (task.Item != 0)
             snapshot.Items[task.Item] = task.Hq ? CountHq(task.Item) : Count(task.Item);
-        if (task.Alt != 0)
-            snapshot.Items[task.Alt] = Count(task.Alt);
+        foreach (var proof in task.Proofs)
+            snapshot.Items[proof] = Count(proof);
         foreach (var source in task.Sources)
         {
             if (source.Currency != 0)
@@ -115,7 +157,9 @@ internal static unsafe class GameState
         AddQuest(snapshot, task.Unlock);
         AddQuest(snapshot, task.QuestStep);
         AddQuest(snapshot, task.During);
-        if (task.During != 0 && QuestManager.Instance()->IsQuestAccepted(task.During))
+        AddQuest(snapshot, task.Progress);
+        AddState(snapshot, task.Progress, job, ownQuest: task.Jobs.Contains(job));
+        if (task.During != 0 && IsActive(task.During))
             snapshot.QuestsActive.Add(task.During);
     }
 
@@ -137,7 +181,11 @@ internal static unsafe class GameState
 
 internal sealed record ActiveBook(
     TrialsBook Book,
+    uint Weapon,
     IReadOnlyList<int> Kills,
     IReadOnlyList<bool> DungeonsDone,
     IReadOnlyList<bool> FatesDone,
-    IReadOnlyList<bool> LevesDone);
+    IReadOnlyList<bool> LevesDone)
+{
+    public bool Finished => this.Book.Monsters.Select((m, i) => this.Kills[i] >= m.Count).Concat(this.DungeonsDone).Concat(this.FatesDone).Concat(this.LevesDone).All(done => done);
+}

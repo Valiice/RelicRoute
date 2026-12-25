@@ -21,34 +21,37 @@ public sealed class Plugin : IDalamudPlugin
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
         pluginInterface.Create<Services>();
-        var config = Configuration.Load(pluginInterface);
-        Diagnostics.Start(config.DebugTrace);
-        var current = typeof(Plugin).Assembly.GetName().Version ?? new Version();
-        var all = LoadChangelog();
-        // Dev builds keep the csproj version, so notes for the next release would otherwise be hidden.
-        var releases = pluginInterface.IsDev ? all : Changelog.Shipped(all, current);
-        var seenUpTo = releases.Select(r => r.Version).Append(current).Max()!;
-        this.changelogWindow = new ChangelogWindow(releases, config, () => MarkSeen(config, seenUpTo));
-        var data = RelicData.Load();
-        var travel = new Travel(data);
-        this.worldTravel = new WorldTravel(travel);
-        this.fateWatch = new FateWatch(config, this.worldTravel);
-        this.tracker = new Tracker(data, config, this.fateWatch);
-        var texts = new Texts(this.tracker);
-        this.mainWindow = new MainWindow(data, config, this.tracker, this.fateWatch, travel, texts);
-        this.windowSystem.AddWindow(this.mainWindow);
-        this.windowSystem.AddWindow(this.changelogWindow);
-
-        var unseen = Changelog.Unseen(releases, config.LastSeenVersion, freshInstall: pluginInterface.Reason == PluginLoadReason.Installer);
-        Diagnostics.Event($"changelog: last seen {config.LastSeenVersion ?? "none"}, running {current}, {releases.Count} releases, {unseen.Count} unseen");
-        if (unseen.Count > 0)
-            this.changelogWindow.Show(unseen);
-        else
-            MarkSeen(config, seenUpTo);
+        Warmup.Start();
 
         // Dalamud never calls Dispose on a plugin whose ctor threw, so tear down ourselves.
         try
         {
+            var config = Configuration.Load(pluginInterface);
+            Diagnostics.Start(config.DebugTrace);
+            var current = typeof(Plugin).Assembly.GetName().Version ?? new Version();
+            var all = LoadChangelog();
+            // Dev builds keep the csproj version, so notes for the next release would otherwise be hidden.
+            var releases = pluginInterface.IsDev ? all : Changelog.Shipped(all, current);
+            var seenUpTo = releases.Select(r => r.Version).Append(current).Max()!;
+            this.changelogWindow = new ChangelogWindow(releases, config, () => MarkSeen(config, seenUpTo));
+            var data = RelicData.Load();
+            var duties = DutyTable.Load();
+            var travel = new Travel(data);
+            this.worldTravel = new WorldTravel(travel);
+            this.fateWatch = new FateWatch(config, this.worldTravel);
+            this.tracker = new Tracker(data, config, this.fateWatch);
+            var texts = new Texts(this.tracker, duties);
+            this.mainWindow = new MainWindow(data, config, this.tracker, this.fateWatch, travel, texts);
+            this.windowSystem.AddWindow(this.mainWindow);
+            this.windowSystem.AddWindow(this.changelogWindow);
+
+            var unseen = Changelog.Unseen(releases, config.LastSeenVersion, freshInstall: pluginInterface.Reason == PluginLoadReason.Installer);
+            Diagnostics.Event($"changelog: last seen {config.LastSeenVersion ?? "none"}, running {current}, {releases.Count} releases, {unseen.Count} unseen");
+            if (unseen.Count > 0)
+                this.changelogWindow.Show(unseen);
+            else
+                MarkSeen(config, seenUpTo);
+
             pluginInterface.UiBuilder.Draw += this.windowSystem.Draw;
             pluginInterface.UiBuilder.OpenMainUi += this.OpenMain;
             pluginInterface.UiBuilder.OpenConfigUi += this.OpenMain;
@@ -56,8 +59,12 @@ public sealed class Plugin : IDalamudPlugin
             {
                 HelpMessage = "Open the RelicRoute window.",
             });
-            var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases);
-            this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
+            if (pluginInterface.IsDev)
+            {
+                var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases);
+                this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
+            }
+
             Services.Framework.RunOnFrameworkThread(this.tracker.Refresh);
         }
         catch
@@ -77,9 +84,9 @@ public sealed class Plugin : IDalamudPlugin
         Services.PluginInterface.UiBuilder.OpenMainUi -= this.OpenMain;
         Services.PluginInterface.UiBuilder.Draw -= this.windowSystem.Draw;
         this.windowSystem.RemoveAllWindows();
-        this.tracker.Dispose();
-        this.fateWatch.Dispose();
-        this.worldTravel.Dispose();
+        this.tracker?.Dispose();
+        this.fateWatch?.Dispose();
+        this.worldTravel?.Dispose();
     }
 
     private static IReadOnlyList<Release> LoadChangelog()

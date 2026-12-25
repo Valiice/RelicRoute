@@ -45,7 +45,12 @@ internal sealed class Travel(RelicData data)
             Services.ToastGui.ShowError("Cannot teleport right now.");
     }
 
-    public void ShowOnMap(Spot spot) => OpenMap(this.Route(spot).Flag);
+    public void ShowOnMap(Spot spot)
+    {
+        var (flag, _) = this.Route(spot);
+        if (flag.HasCoordinates)
+            OpenMap(flag);
+    }
 
     public static unsafe void SetFlag(Spot spot)
     {
@@ -79,11 +84,14 @@ internal sealed class Travel(RelicData data)
         var (flag, territory) = this.Route(spot);
         var place = flag.HasCoordinates ? $"{flag.Name}, {flag.Zone} ({flag.X:0.0}, {flag.Y:0.0})" : flag.Zone;
         var aetheryte = this.Nearest(flag, territory);
-        var via = IsCloseEnough(aetheryte, flag, territory) ? "You are in this zone. Click to show it on the map."
-            : aetheryte is null ? "No attuned aetheryte there."
+        if (IsCloseEnough(aetheryte, flag, territory))
+            return $"{place}{Environment.NewLine}You are in this zone.{(flag.HasCoordinates ? " Click to show it on the map." : string.Empty)}";
+
+        var via = aetheryte is null ? "No attuned aetheryte there."
             : $"Click to teleport to {aetheryte.Name}.";
         var onward = flag.Territory != this.Resolve(spot).Territory ? $"{Environment.NewLine}{flag.Name} takes you on to {spot.Zone}." : string.Empty;
-        return $"{place}{Environment.NewLine}{via}{onward}{Environment.NewLine}Right-click to only show it on the map.";
+        var map = flag.HasCoordinates ? $"{Environment.NewLine}Right-click to only show it on the map." : string.Empty;
+        return $"{place}{Environment.NewLine}{via}{onward}{map}";
     }
 
     // The game refuses to open some maps from outside, the Doman Enclave for one, but still accepts a flag there.

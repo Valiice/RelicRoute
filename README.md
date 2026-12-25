@@ -13,7 +13,7 @@ Pick a relic and a job. RelicRoute looks at what you already own and shows your 
 
 It covers the Zodiac, Anima, Eureka, Resistance, Manderville and Phantom weapons.
 
-**RelicRoute is in beta.** If a step or a number looks wrong, please tell me on [Discord](https://discord.gg/bvsj3ZDWpF).
+**RelicRoute is in beta.** If RelicRoute and your quest journal disagree, trust the journal and please tell me on [Discord](https://discord.gg/bvsj3ZDWpF).
 
 ## Installation
 
@@ -44,7 +44,10 @@ Good to know:
 - Hover an item to see how many you have. Right-click it to find it in your bags and retainers, see the recipe or copy the name.
 - "About" in front of a number means it is an average, because the amount differs per run.
 - "Other ways" lists the other places to get something. Click "Use" to switch to one.
-- If the weapon is on a retainer, RelicRoute may not see it. Click its name in the row of steps to say you have it.
+- RelicRoute ticks off what you already have or did. That includes most things from before you installed it, such as finished quests, the duties of the relic quest you are on and finished Zodiac books. If something is missing, tick it yourself.
+- For the Complete Anima weapon you see the exact aetheric density out of 2,000 while you are on that quest.
+- If the weapon is on a retainer, RelicRoute may not know how far you are. Click the weapon's name in the row of steps, or tick the step under Whole route.
+- For the Trials of the Braves, the Now tab lists what is left in your current book: FATEs, dungeons, leves and enemies, with where to find them. It also says when a FATE only starts after another one, or when you have to talk to someone first.
 - Drag an edge or corner to resize the window. It remembers its size.
 - Double-click the top of the window to make it small.
 
@@ -71,10 +74,9 @@ From then on, one click on the link in chat takes you to the FATE, even on anoth
 
 ## Limitations
 
-- Aetheric density (Anima) and the four aetherwells (Phantom) are only counted while RelicRoute is running. The game does not show the plugin your total, so it adds up what you gain. If you already had some, or played without the plugin, type your number in under "done so far".
+- For the Phantom weapons, the four aetherwells and the duties of the last step only count while RelicRoute is running. If you already had some, type in the number under "done so far" or tick the duties.
 - Your pace is also only measured while RelicRoute is running.
-- Finished duties are also only ticked off while RelicRoute is running. You can tick them yourself.
-- Materia infused (Novus), treatments done (Anima) and logos actions (Eureka) are not counted for you. Type those in yourself.
+- These are not counted for you, so fill them in yourself: materia infused (Novus), treatments done (Anima), logos actions (Eureka) and the overworld memories (Phantom).
 - A game patch can break the plugin until it is updated.
 
 ## Help and support

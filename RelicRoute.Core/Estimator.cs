@@ -26,6 +26,8 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
 
     private const double LoadingMinutes = 1;
     private const double QuestMinutes = 10;
+    // Three unsynced dungeons, three FATEs, three leves and ten kinds of enemies, without waiting for the FATEs.
+    private const double BookMinutes = 70;
     private const double FateMinutes = 6;
     private const double FieldMinutes = 8;
     private const double RouletteMinutes = 20;
@@ -78,7 +80,7 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
         if (task.Task.QuestStep != 0)
             return new Effort(QuestMinutes);
         if (task.Task.Checks.Count > 0)
-            return new Effort(task.Task.Checks.Except(task.ChecksDone).Sum(c => c.Duty == 0 ? QuestMinutes : this.Minutes(c.Duty, task.Task.Unsync == true)));
+            return new Effort(task.Task.Checks.Except(task.ChecksDone).Sum(c => this.Minutes(task.Task, c)), 0, source?.Currency ?? 0, source is { Price: > 0 } ? task.Cost(source) : 0);
         if (source is { Price: > 0 })
             return new Effort(0, 0, source.Currency, task.Cost(source));
         if (source is null || task.Runs(source) is not { } runs)
@@ -104,6 +106,9 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
             _ => FieldMinutes,
         };
     }
+
+    private double Minutes(RelicTask task, Check check) =>
+        check.Duty != 0 ? this.Minutes(check.Duty, task.Unsync == true) : check.Book != 0 ? BookMinutes : QuestMinutes;
 
     private double Minutes(uint duty, bool unsynced) =>
         LoadingMinutes + (pace.Runs.TryGetValue(duty, out var own) ? own.Minutes : UsualMinutes(facts.Kinds.GetValueOrDefault(duty), unsynced));

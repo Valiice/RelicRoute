@@ -3,7 +3,7 @@ using Dalamud.Interface.Utility.Raii;
 
 namespace RelicRoute.Windows;
 
-internal sealed class PlanViews(Texts texts, Widgets widgets)
+internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
 {
     public void DrawBuyAhead(float width)
     {
@@ -57,10 +57,12 @@ internal sealed class PlanViews(Texts texts, Widgets widgets)
             }
         }
 
+        this.DrawFinishedSteps(width);
         foreach (var stage in texts.Stages)
         {
             using var id = ImRaii.PushId(stage.Title);
             using var panel = new Theme.Panel(stage.Open.Count == 0 ? Theme.Green : Theme.Blue, Theme.Track, width);
+            this.DrawStepBox(stage.Plan.Index);
             ImGui.TextColored(Theme.Bright, stage.Title);
             foreach (var row in stage.Open)
             {
@@ -71,6 +73,35 @@ internal sealed class PlanViews(Texts texts, Widgets widgets)
                     widgets.SourceLine(row.Best, Theme.Muted);
             }
         }
+    }
+
+    private void DrawFinishedSteps(float width)
+    {
+        if (tracker.Owned < 0)
+            return;
+        using var panel = new Theme.Panel(Theme.Green, Theme.Track, width);
+        ImGui.TextColored(Theme.Bright, "Steps you finished");
+        for (var i = 0; i <= tracker.Owned; i++)
+        {
+            using var id = ImRaii.PushId(i);
+            this.DrawStepBox(i);
+            ImGui.TextColored(Theme.Green, tracker.Relic.Stages[i].Name);
+        }
+    }
+
+    private void DrawStepBox(int step)
+    {
+        var done = step <= tracker.Owned;
+        var held = step <= tracker.Held;
+        using (ImRaii.Disabled(held))
+        {
+            if (ImGui.Checkbox("##step", ref done))
+                tracker.SetOwned(done ? step : step - 1);
+        }
+
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+            ImGui.SetTooltip(held ? "RelicRoute sees this weapon, or a later one, in your bags." : "Tick this if you already have this weapon. That also ticks the steps before it.");
+        ImGui.SameLine();
     }
 
     private void DrawPurchase(PurchaseRow row, float width)

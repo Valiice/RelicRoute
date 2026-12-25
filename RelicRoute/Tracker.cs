@@ -12,6 +12,7 @@ internal sealed class Tracker : IDisposable
     private const uint FirstAetherwell = 16551;
     private const int AetherwellSize = 10000;
     private const string PhantomId = "phantom";
+    private const string Density = "density";
     private static readonly string[] Aetherwells = ["green", "red", "blue", "yellow"];
     private static readonly TimeSpan WeaponUpdateDelay = TimeSpan.FromSeconds(1);
 
@@ -19,7 +20,7 @@ internal sealed class Tracker : IDisposable
     {
         ["light"] = ("zodiac", 4),
         ["mahatmaPoints"] = ("zodiac", 6),
-        ["density"] = ("anima", 5),
+        [Density] = ("anima", 5),
     };
 
     private static readonly uint[] Earnings = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones];
@@ -29,6 +30,7 @@ internal sealed class Tracker : IDisposable
     private readonly FateWatch fates;
     private readonly Dictionary<uint, int> balances = [];
     private (uint Duty, DateTime At) dutyStarted;
+    private string lastQuests = string.Empty;
     private bool disposed;
 
     public Tracker(RelicData data, Configuration config, FateWatch fates)
@@ -38,6 +40,7 @@ internal sealed class Tracker : IDisposable
         this.fates = fates;
         this.Relic = data.Relics[0];
         Services.ClientState.Login += this.OnLogin;
+        Services.ClientState.Logout += this.OnLogout;
         Services.ClientState.TerritoryChanged += this.OnTerritoryChanged;
         Services.DutyState.DutyStarted += this.OnDutyStarted;
         Services.DutyState.DutyCompleted += this.OnDutyCompleted;
@@ -52,11 +55,20 @@ internal sealed class Tracker : IDisposable
 
     public int Owned { get; private set; } = -1;
 
+    // The furthest step the game knows about, unlike a step the player ticked.
+    public int Held { get; private set; } = -1;
+
     public Snapshot Snapshot { get; private set; } = new();
 
     public IReadOnlyList<StagePlan> Plans { get; private set; } = [];
 
     public ActiveBook? Book { get; private set; }
+
+    // Shows a book that is not active in the game, for testing.
+    public ActiveBook? PreviewBook { get; set; }
+
+    // The book in progress, when it belongs to the job that is selected.
+    public ActiveBook? OwnBook => this.Book is { } book && IsFor(book, this.Relic, this.Job) ? book : null;
 
     public bool NeedsEquip { get; private set; }
 
@@ -137,12 +149,12 @@ internal sealed class Tracker : IDisposable
 
         this.RecordEarnings();
         this.PickDefaults();
+        this.Book = this.PreviewBook ?? GameState.ReadBook(this.data.Books);
+        this.TickFinishedBook();
         (this.Owned, this.Snapshot, this.Plans) = this.PlanFor(this.Relic, this.Job);
-        this.Book = GameState.ReadBook(this.data.Books);
-        this.NeedsEquip = this.Plans.Count > 0
-            && this.Plans[0].Tasks.Any(t => t is { Done: false, Task.Equip: true })
-            && this.Owned >= 0
-            && !GameState.IsEquipped(this.Relic.Stages[this.Owned].Weapons[this.Job][0]);
+        this.Held = Planner.ReachedStage(this.Relic, this.Job, this.Snapshot);
+        this.NeedsEquip = this.IsWeaponMissing();
+        this.TraceQuests();
         this.fates.Watch(this.NeededFates());
         this.Refreshed?.Invoke();
     }
@@ -153,6 +165,12 @@ internal sealed class Tracker : IDisposable
             this.OnWeaponGain(gain);
     }
 
+    public void SimulateDuty(uint duty)
+    {
+        this.TickDuty(duty);
+        this.Save();
+    }
+
     public void Dispose()
     {
         this.disposed = true;
@@ -160,7 +178,28 @@ internal sealed class Tracker : IDisposable
         Services.DutyState.DutyCompleted -= this.OnDutyCompleted;
         Services.DutyState.DutyStarted -= this.OnDutyStarted;
         Services.ClientState.TerritoryChanged -= this.OnTerritoryChanged;
+        Services.ClientState.Logout -= this.OnLogout;
         Services.ClientState.Login -= this.OnLogin;
+    }
+
+    // Paladins do some books with the shield, so the book decides which piece has to be worn.
+    private bool IsWeaponMissing() =>
+        this.Plans.Count > 0
+        && this.Plans[0].Tasks.Any(t => t is { Done: false, Task.Equip: true })
+        && this.Owned >= 0
+        && !GameState.IsEquipped(this.OwnBook is { Weapon: not 0 } book ? book.Weapon : this.Relic.Stages[this.Owned].Weapons[this.Job][0]);
+
+    // A previewed book has no weapon and shows for every Zodiac job.
+    private static bool IsFor(ActiveBook book, Relic relic, uint job) =>
+        book.Weapon == 0 ? relic.Id == WeaponCounters["light"].Relic : relic.Stages.Any(s => s.Weapons.GetValueOrDefault(job, []).Contains(book.Weapon));
+
+    // Raw quest progress next to the step the plugin shows, to check the two against each other after a real run.
+    private void TraceQuests()
+    {
+        if (!Diagnostics.Enabled)
+            return;
+        var quests = this.Snapshot.Quests.Select(q => $"{q.Key} step {q.Value.Step} variables {Convert.ToHexString(q.Value.Variables)}");
+        Diagnostics.Changed(ref this.lastQuests, $"{this.Relic.Id} job {this.Job} held {this.Held}, density {AnimaGlass.Density}, books {string.Join(' ', this.Snapshot.BooksDone)}, quests: {string.Join("; ", quests)}");
     }
 
     private static string OwnedKey(Relic relic, uint job) => $"{relic.Id}/{job}";
@@ -169,6 +208,23 @@ internal sealed class Tracker : IDisposable
     {
         this.config.Save();
         this.Refresh();
+    }
+
+    private void TickFinishedBook()
+    {
+        if (this.Book is not { Finished: true } book || Planner.BookKey(this.data.Relics, book.Weapon, book.Book.Id) is not { } key || !this.Progress.Ticks.Add(key))
+            return;
+        Diagnostics.Event($"book finished: {key}");
+        this.config.Save();
+    }
+
+    private void TickDuty(uint duty)
+    {
+        var ticks = Planner.ChecksFinishedIn(this.data.Relics, duty, Services.PlayerState.ClassJob.RowId, GameState.IsActive).ToList();
+        if (ticks.Count == 0)
+            return;
+        Diagnostics.Event($"duty {duty} ticks {string.Join(", ", ticks)}");
+        this.Progress.Ticks.UnionWith(ticks);
     }
 
     private void RecordEarnings()
@@ -218,7 +274,7 @@ internal sealed class Tracker : IDisposable
     {
         var progress = this.Progress;
         var snapshot = GameState.Read(relic, job, progress);
-        var held = Planner.OwnedStage(relic, job, snapshot.Items);
+        var held = Planner.ReachedStage(relic, job, snapshot);
         var remembered = progress.OwnedStages.GetValueOrDefault(OwnedKey(relic, job), -1);
         var owned = Math.Max(held, remembered);
         if (held > remembered)
@@ -228,6 +284,12 @@ internal sealed class Tracker : IDisposable
         }
 
         ReadCounters(relic, job, owned, snapshot, progress);
+        if (owned >= 0 && owned + 1 < relic.Stages.Count && relic.Stages[owned + 1].Tasks.Any(t => t.Checks.Any(c => c.Book != 0)))
+        {
+            snapshot.BooksDone.UnionWith(GameState.BooksDone(relic.Stages[owned].Weapons[job]));
+            snapshot.ActiveBook = this.Book is { } book && IsFor(book, relic, job) ? book.Book.Id : 0;
+        }
+
         return (owned, snapshot, Planner.Plan(relic, job, owned, snapshot, this.config.Route, progress.Choices));
     }
 
@@ -241,6 +303,13 @@ internal sealed class Tracker : IDisposable
 
         if (relic.Id == PhantomId)
             snapshot.Counters["paste"] = GameState.PasteDelivered();
+        // The game tracks one density at a time, for the job that has the quest.
+        if (relic.Id == WeaponCounters[Density].Relic && snapshot.Quests.ContainsKey(relic.Stages[WeaponCounters[Density].Stage + 1].TurnIn!.Quest) && AnimaGlass.Density is > 0 and { } density)
+        {
+            snapshot.Counters[Density] = density;
+            snapshot.Exact.Add(Density);
+        }
+
         if (relic.Id != WeaponCounters["light"].Relic || owned < 0)
             return;
 
@@ -257,9 +326,7 @@ internal sealed class Tracker : IDisposable
 
     private IEnumerable<FateSpot> NeededFates()
     {
-        var known = this.data.Books.SelectMany(b => b.Fates)
-            .Concat(this.data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources).SelectMany(s => s.Fates));
-        foreach (var fate in known)
+        foreach (var fate in this.data.Fates)
         {
             if (this.config.WatchedFates.Contains(fate.Id))
                 yield return fate;
@@ -269,8 +336,11 @@ internal sealed class Tracker : IDisposable
         {
             for (var i = 0; i < active.Book.Fates.Count; i++)
             {
-                if (!active.FatesDone[i])
-                    yield return active.Book.Fates[i];
+                if (active.FatesDone[i])
+                    continue;
+                yield return active.Book.Fates[i];
+                if (active.Book.Fates[i].After is { } first)
+                    yield return first;
             }
         }
 
@@ -284,7 +354,19 @@ internal sealed class Tracker : IDisposable
         Services.Framework.RunOnTick(this.Refresh, TimeSpan.FromSeconds(5));
     }
 
-    private void OnTerritoryChanged(uint territory) => Services.Framework.RunOnTick(this.Refresh, WeaponUpdateDelay);
+    // Without this, clicks after logging out would be saved for nobody and the next character's tomestones would count as earned.
+    private void OnLogout(int type, int code)
+    {
+        this.balances.Clear();
+        this.Job = 0;
+    }
+
+    private void OnTerritoryChanged(uint territory)
+    {
+        // Joining a duty in progress has no start, so an older start must not be used for its length.
+        this.dutyStarted = default;
+        Services.Framework.RunOnTick(this.Refresh, WeaponUpdateDelay);
+    }
 
     private void OnDutyStarted(IDutyStateEventArgs args)
     {
@@ -308,8 +390,7 @@ internal sealed class Tracker : IDisposable
             this.dutyStarted = default;
         }
 
-        if (this.Plans.Count > 0)
-            this.Progress.Ticks.UnionWith(Planner.ChecksFinishedIn(duty, this.Plans[0], this.OnJob, wearing: !this.NeedsEquip));
+        this.TickDuty(duty);
         this.Save();
     }
 
@@ -332,14 +413,16 @@ internal sealed class Tracker : IDisposable
 
     private void OnWeaponGain(Gain gain)
     {
+        if (this.disposed)
+            return;
         var (relicId, stage) = WeaponCounters[gain.Counter];
         var relic = this.data.Relics.First(r => r.Id == relicId);
         var job = Services.PlayerState.ClassJob.RowId;
         if (!relic.Stages[stage].Weapons.TryGetValue(job, out var weapons))
             return;
 
-        // Nothing shows that the Sharpened weapon stores its density, so that one is added up here.
-        if (gain.Counter == "density")
+        // Kept as well in case a game patch hides the exact number.
+        if (gain.Counter == Density)
         {
             var key = Planner.CounterKey(relic, job, gain.Counter);
             this.Progress.Counters[key] = this.Progress.Counters.GetValueOrDefault(key) + gain.Amount;
@@ -348,7 +431,7 @@ internal sealed class Tracker : IDisposable
 
         var task = this.PlanFor(relic, job).Plans.SelectMany(p => p.Tasks).FirstOrDefault(t => t.Task.Counter == gain.Counter);
         if (Diagnostics.Enabled)
-            Diagnostics.Event($"{gain.Counter} +{gain.Amount}, weapon value {GameState.WeaponValue(weapons[0])}, anima quest {GameState.AnimaQuestState()}, now {task?.Have} of {task?.Need}");
+            Diagnostics.Event($"{gain.Counter} +{gain.Amount}, weapon value {GameState.WeaponValue(weapons[0])}, glass {AnimaGlass.Density}, anima quest {GameState.AnimaQuestState()}, now {task?.Have} of {task?.Need}");
         if (task is not null)
         {
             var runs = task.Runs(new Source(string.Empty, string.Empty) { Yield = gain.Amount });

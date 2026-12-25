@@ -58,7 +58,7 @@ internal sealed class MainWindow : Window
         this.tracker.Refreshed += this.OnRefreshed;
         var widgets = new Widgets(travel, tracker, fates, texts);
         this.nowView = new NowView(tracker, fates, texts, widgets);
-        this.planViews = new PlanViews(texts, widgets);
+        this.planViews = new PlanViews(tracker, texts, widgets);
         this.jobs = Services.DataManager.GetExcelSheet<ClassJob>().ToDictionary(j => j.RowId, j => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(j.Name.ExtractText()));
     }
 
@@ -191,7 +191,7 @@ internal sealed class MainWindow : Window
 
         ImGui.SameLine();
         ImGui.SetNextItemWidth(RouteComboWidth * scale);
-        using var routes = ImRaii.Combo("##route", Array.Find(Routes, r => r.Via == this.config.Route).Name);
+        using var routes = ImRaii.Combo("##route", this.RouteName());
         if (!routes)
             return;
         foreach (var (via, name) in Routes)
@@ -199,6 +199,17 @@ internal sealed class MainWindow : Window
             if (ImGui.Selectable(name, via == this.config.Route))
                 this.tracker.SetRoute(via);
         }
+    }
+
+    private string RouteName()
+    {
+        foreach (var (via, name) in Routes)
+        {
+            if (via == this.config.Route)
+                return name;
+        }
+
+        return string.Empty;
     }
 
     private void DrawStages(float width)

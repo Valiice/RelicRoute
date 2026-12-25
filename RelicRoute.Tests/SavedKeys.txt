@@ -1,0 +1,3027 @@
+choice anima/0/An Unexpected Proposal/Quest from Rowena
+choice anima/0/Luminous Earth Crystal/FATEs in The Dravanian Forelands
+choice anima/0/Luminous Fire Crystal/FATEs in Azys Lla
+choice anima/0/Luminous Ice Crystal/FATEs in Coerthas Western Highlands
+choice anima/0/Luminous Lightning Crystal/FATEs in The Churning Mists
+choice anima/0/Luminous Water Crystal/FATEs in The Dravanian Hinterlands
+choice anima/0/Luminous Wind Crystal/FATEs in The Sea of Clouds
+choice anima/2/Adamantite Francesca/Blacksmith
+choice anima/2/Adamantite Francesca/Grand Company quartermaster
+choice anima/2/Adamantite Francesca/Market board
+choice anima/2/Dispelling Arrow/Carpenter
+choice anima/2/Dispelling Arrow/Grand Company quartermaster
+choice anima/2/Dispelling Arrow/Market board
+choice anima/2/Kingcake/Culinarian
+choice anima/2/Kingcake/Grand Company quartermaster
+choice anima/2/Kingcake/Market board
+choice anima/2/Titanium Alloy Mirror/Alchemist
+choice anima/2/Titanium Alloy Mirror/Grand Company quartermaster
+choice anima/2/Titanium Alloy Mirror/Market board
+choice anima/2/Unidentifiable Bone/Alexander - The Fist of the Father
+choice anima/2/Unidentifiable Bone/Amalj'aa vendor
+choice anima/2/Unidentifiable Bone/Auriana
+choice anima/2/Unidentifiable Bone/Hismena
+choice anima/2/Unidentifiable Bone/Hunt billmaster
+choice anima/2/Unidentifiable Bone/Luna Vanu
+choice anima/2/Unidentifiable Bone/Mogmul Mogbelly
+choice anima/2/Unidentifiable Bone/Vath stickpeddler
+choice anima/2/Unidentifiable Ore/Alexander - The Arm of the Father
+choice anima/2/Unidentifiable Ore/Auriana
+choice anima/2/Unidentifiable Ore/Hismena
+choice anima/2/Unidentifiable Ore/Kobold vendor
+choice anima/2/Unidentifiable Ore/Luna Vanu
+choice anima/2/Unidentifiable Ore/Mogmul Mogbelly
+choice anima/2/Unidentifiable Ore/Treasure maps
+choice anima/2/Unidentifiable Ore/Vath stickpeddler
+choice anima/2/Unidentifiable Seeds/Alexander - The Burden of the Father
+choice anima/2/Unidentifiable Seeds/Auriana
+choice anima/2/Unidentifiable Seeds/Hismena
+choice anima/2/Unidentifiable Seeds/Hunt billmaster
+choice anima/2/Unidentifiable Seeds/Luna Vanu
+choice anima/2/Unidentifiable Seeds/Mogmul Mogbelly
+choice anima/2/Unidentifiable Seeds/Sylphic vendor
+choice anima/2/Unidentifiable Seeds/Vath stickpeddler
+choice anima/2/Unidentifiable Shell/Alexander - The Cuff of the Father
+choice anima/2/Unidentifiable Shell/Auriana
+choice anima/2/Unidentifiable Shell/Hismena
+choice anima/2/Unidentifiable Shell/Luna Vanu
+choice anima/2/Unidentifiable Shell/Mogmul Mogbelly
+choice anima/2/Unidentifiable Shell/Sahagin vendor
+choice anima/2/Unidentifiable Shell/Treasure maps
+choice anima/2/Unidentifiable Shell/Vath stickpeddler
+choice anima/3/Aether Oil/Auriana
+choice anima/3/Aether Oil/Hismena
+choice anima/4/Crystal Sand/5 Blue Crafters' Scrip Tokens at Ulan
+choice anima/4/Crystal Sand/5 Blue Gatherers' Scrip Tokens at Ulan
+choice anima/4/Crystal Sand/5 Moonstone at Ulan
+choice anima/4/Crystal Sand/5 Superior Enchanted Ink + 5 Thavnairian Mist at Ulan
+choice anima/4/Crystal Sand/Amber-encased Vilekin from Heavensward levequests
+choice anima/4/Crystal Sand/Battlecraft and Fieldcraft Demimateria, 3 of grade I and 2 of grade II each
+choice anima/4/Crystal Sand/Garlond Steel + Celestine + High Allagan Chimera Leather
+choice anima/4/Crystal Sand/Inferno Horn + Crag Heart + Diamond Tear
+choice anima/4/Crystal Sand/One each of Unidentifiable Bone, Shell, Ore and Seeds
+choice anima/4/Crystal Sand/Vortex Feather + Barb of the Whorl + Large Levin Orb
+choice anima/4/Treatments done/Ulan
+choice anima/4/Umbrite/Auriana
+choice anima/4/Umbrite/Hismena
+choice anima/5/Singing Cluster/Auriana
+choice anima/5/Singing Cluster/Cut from a Different Cloth (daily)
+choice anima/5/Singing Cluster/Hismena
+choice anima/5/Singing Cluster/Seeking Inspiration (weekly)
+choice anima/6/Aetheric density/Alexander - The Arm of the Father
+choice anima/6/Aetheric density/Alexander - The Arm of the Father (Savage)
+choice anima/6/Aetheric density/Alexander - The Arm of the Son
+choice anima/6/Aetheric density/Alexander - The Arm of the Son (Savage)
+choice anima/6/Aetheric density/Alexander - The Breath of the Creator
+choice anima/6/Aetheric density/Alexander - The Breath of the Creator (Savage)
+choice anima/6/Aetheric density/Alexander - The Burden of the Father
+choice anima/6/Aetheric density/Alexander - The Burden of the Father (Savage)
+choice anima/6/Aetheric density/Alexander - The Burden of the Son
+choice anima/6/Aetheric density/Alexander - The Burden of the Son (Savage)
+choice anima/6/Aetheric density/Alexander - The Cuff of the Father
+choice anima/6/Aetheric density/Alexander - The Cuff of the Father (Savage)
+choice anima/6/Aetheric density/Alexander - The Cuff of the Son
+choice anima/6/Aetheric density/Alexander - The Cuff of the Son (Savage)
+choice anima/6/Aetheric density/Alexander - The Eyes of the Creator
+choice anima/6/Aetheric density/Alexander - The Eyes of the Creator (Savage)
+choice anima/6/Aetheric density/Alexander - The Fist of the Father
+choice anima/6/Aetheric density/Alexander - The Fist of the Father (Savage)
+choice anima/6/Aetheric density/Alexander - The Fist of the Son
+choice anima/6/Aetheric density/Alexander - The Fist of the Son (Savage)
+choice anima/6/Aetheric density/Alexander - The Heart of the Creator
+choice anima/6/Aetheric density/Alexander - The Heart of the Creator (Savage)
+choice anima/6/Aetheric density/Alexander - The Soul of the Creator
+choice anima/6/Aetheric density/Alexander - The Soul of the Creator (Savage)
+choice anima/6/Aetheric density/Amdapor Keep
+choice anima/6/Aetheric density/Amdapor Keep (Hard)
+choice anima/6/Aetheric density/Baelsar's Wall
+choice anima/6/Aetheric density/Brayflox's Longstop (Hard)
+choice anima/6/Aetheric density/Containment Bay P1T6
+choice anima/6/Aetheric density/Containment Bay P1T6 (Extreme)
+choice anima/6/Aetheric density/Containment Bay S1T7
+choice anima/6/Aetheric density/Containment Bay S1T7 (Extreme)
+choice anima/6/Aetheric density/Containment Bay Z1T9
+choice anima/6/Aetheric density/Containment Bay Z1T9 (Extreme)
+choice anima/6/Aetheric density/Copperbell Mines (Hard)
+choice anima/6/Aetheric density/Dun Scaith
+choice anima/6/Aetheric density/Halatali (Hard)
+choice anima/6/Aetheric density/Haukke Manor (Hard)
+choice anima/6/Aetheric density/Heavensward FATEs
+choice anima/6/Aetheric density/Hullbreaker Isle
+choice anima/6/Aetheric density/Hullbreaker Isle (Hard)
+choice anima/6/Aetheric density/Neverreap
+choice anima/6/Aetheric density/Pharos Sirius
+choice anima/6/Aetheric density/Pharos Sirius (Hard)
+choice anima/6/Aetheric density/Saint Mocianne's Arboretum
+choice anima/6/Aetheric density/Sastasha (Hard)
+choice anima/6/Aetheric density/Snowcloak
+choice anima/6/Aetheric density/Sohm Al
+choice anima/6/Aetheric density/Sohm Al (Hard)
+choice anima/6/Aetheric density/Sohr Khai
+choice anima/6/Aetheric density/The Aery
+choice anima/6/Aetheric density/The Aetherochemical Research Facility
+choice anima/6/Aetheric density/The Antitower
+choice anima/6/Aetheric density/The Dusk Vigil
+choice anima/6/Aetheric density/The Final Steps of Faith
+choice anima/6/Aetheric density/The Fractal Continuum
+choice anima/6/Aetheric density/The Great Gubal Library
+choice anima/6/Aetheric density/The Great Gubal Library (Hard)
+choice anima/6/Aetheric density/The Keeper of the Lake
+choice anima/6/Aetheric density/The Limitless Blue (Extreme)
+choice anima/6/Aetheric density/The Limitless Blue (Hard)
+choice anima/6/Aetheric density/The Lost City of Amdapor
+choice anima/6/Aetheric density/The Lost City of Amdapor (Hard)
+choice anima/6/Aetheric density/The Minstrel's Ballad: Nidhogg's Rage
+choice anima/6/Aetheric density/The Minstrel's Ballad: Thordan's Reign
+choice anima/6/Aetheric density/The Singularity Reactor
+choice anima/6/Aetheric density/The Stone Vigil (Hard)
+choice anima/6/Aetheric density/The Sunken Temple of Qarn (Hard)
+choice anima/6/Aetheric density/The Tam-Tara Deepcroft (Hard)
+choice anima/6/Aetheric density/The Vault
+choice anima/6/Aetheric density/The Void Ark
+choice anima/6/Aetheric density/The Wanderer's Palace
+choice anima/6/Aetheric density/The Wanderer's Palace (Hard)
+choice anima/6/Aetheric density/The Weeping City of Mhach
+choice anima/6/Aetheric density/Thok ast Thok (Extreme)
+choice anima/6/Aetheric density/Thok ast Thok (Hard)
+choice anima/6/Aetheric density/Xelphatol
+choice anima/6/Pneumite/Archaeoskin, Dragonskin or Wyvernskin maps
+choice anima/6/Pneumite/Auriana
+choice anima/6/Pneumite/Grand Company quartermaster
+choice anima/6/Pneumite/Hismena
+choice anima/7/Archaic Enchanted Ink/Auriana
+choice anima/7/Archaic Enchanted Ink/Hismena
+choice anima/7/Body and Soul/Quest from Automaton
+choice anima/7/Words of Wisdom/Quest from Ardashir
+choice eureka/0/And We Shall Call It Eureka/Quest from Galiena
+choice eureka/0/Antiquated weapon/Calamity Salvager
+choice eureka/1/Protean Crystal/Anemos Crystals traded at Gerolt
+choice eureka/1/Protean Crystal/Anemos enemies
+choice eureka/10/30 logos actions recorded/Logos Manipulator in Pyros
+choice eureka/10/Penthesilea's Flame/Expedition birdwatcher
+choice eureka/10/Penthesilea's Flame/Lost Epic (Penthesilea)
+choice eureka/10/Pyros Crystal/Notorious monster FATEs in Pyros
+choice eureka/11/And We Shall Call It Hydatos/Quest from Rodney
+choice eureka/11/Hydatos Crystal/Notorious monster FATEs in Hydatos
+choice eureka/12/Hydatos Crystal/Notorious monster FATEs in Hydatos
+choice eureka/13/Hydatos Crystal/Notorious monster FATEs in Hydatos
+choice eureka/14/Crystalline Scale/Crystalline Provenance (Provenance Watcher)
+choice eureka/14/Hydatos Crystal/Notorious monster FATEs in Hydatos
+choice eureka/15/Eureka Fragment/The Baldesion Arsenal
+choice eureka/2/Protean Crystal/Anemos Crystals traded at Gerolt
+choice eureka/2/Protean Crystal/Anemos enemies
+choice eureka/3/Protean Crystal/Anemos Crystals traded at Gerolt
+choice eureka/3/Protean Crystal/Anemos enemies
+choice eureka/4/Pazuzu's Feather/Expedition birdwatcher
+choice eureka/4/Pazuzu's Feather/Wail in the Willows (Pazuzu)
+choice eureka/5/And We Shall Call It Pagos/Quest from Rodney
+choice eureka/5/Frosted Protean Crystal/Crystal forge in Pagos
+choice eureka/6/Frosted Protean Crystal/Crystal forge in Pagos
+choice eureka/6/Pagos Crystal/Notorious monster FATEs in Pagos
+choice eureka/7/Frosted Protean Crystal/Crystal forge in Pagos
+choice eureka/7/Louhi's Ice/Expedition birdwatcher
+choice eureka/7/Louhi's Ice/Louhi on Ice (Louhi)
+choice eureka/8/10 logos actions recorded/Logos Manipulator in Pyros
+choice eureka/8/And We Shall Call It Pyros/Quest from Rodney
+choice eureka/8/Pyros Crystal/Notorious monster FATEs in Pyros
+choice eureka/9/20 logos actions recorded/Logos Manipulator in Pyros
+choice eureka/9/Pyros Crystal/Notorious monster FATEs in Pyros
+choice manderville/0/Manderium Meteorite/Jubrunnah
+choice manderville/0/The Imperfect Gentleman/Quest from Hildibrand
+choice manderville/1/Complementary Chondrite/Jubrunnah
+choice manderville/1/Generational Bonding/Quest from Hildibrand
+choice manderville/2/Amplifying Achondrite/Jubrunnah
+choice manderville/2/Not from Around Here/Quest from Hildibrand
+choice manderville/3/Cosmic Crystallite/Jubrunnah
+choice manderville/3/Gentlemen at Heart/Quest from Godbert
+choice phantom/0/Arcane Artistry/Quest from Lydirceil
+choice phantom/0/Arcanite/Ermina
+choice phantom/0/Azurite Demiatma/FATEs in Urqopacha
+choice phantom/0/Azurite Demiatma/South Horn critical encounters
+choice phantom/0/Caput Mortuum Demiatma/FATEs in Heritage Found
+choice phantom/0/Caput Mortuum Demiatma/South Horn critical encounters
+choice phantom/0/Malachite Demiatma/FATEs in Yak T'el
+choice phantom/0/Malachite Demiatma/South Horn critical encounters
+choice phantom/0/One Last Hurrah/Quest from Expedition messenger
+choice phantom/0/Orpiment Demiatma/FATEs in Living Memory
+choice phantom/0/Orpiment Demiatma/South Horn critical encounters
+choice phantom/0/Realgar Demiatma/FATEs in Shaaloani
+choice phantom/0/Realgar Demiatma/South Horn critical encounters
+choice phantom/0/The Phantom Village/Quest from Ketenramm
+choice phantom/0/Unfamiliar Territory/Quest from Archive
+choice phantom/0/Verdigris Demiatma/FATEs in Kozama'uka
+choice phantom/0/Verdigris Demiatma/South Horn critical encounters
+choice phantom/1/Aether, Aether, Everywhere/Quest from Lydirceil
+choice phantom/1/Blue aetherwell/Duty Roulette: Alliance Raids, extra runs
+choice phantom/1/Blue aetherwell/Duty Roulette: Alliance Raids, first run of the day
+choice phantom/1/Green aetherwell/Duty Roulette: High-level Dungeons, extra runs
+choice phantom/1/Green aetherwell/Duty Roulette: High-level Dungeons, first run of the day
+choice phantom/1/Keeping the Old Ways Alive/Quest from Lydirceil
+choice phantom/1/Red aetherwell/Duty Roulette: Trials, extra runs
+choice phantom/1/Red aetherwell/Duty Roulette: Trials, first run of the day
+choice phantom/1/Rroneek Glue/Goplu
+choice phantom/1/Synthetic Dark Matter Alpha/Blacksmith, Armorer or Goldsmith
+choice phantom/1/Synthetic Dark Matter Alpha/Market board
+choice phantom/1/Synthetic Dark Matter Beta/Carpenter, Leatherworker or Weaver
+choice phantom/1/Synthetic Dark Matter Beta/Market board
+choice phantom/1/Synthetic Dark Matter Gamma/Alchemist or Culinarian
+choice phantom/1/Synthetic Dark Matter Gamma/Market board
+choice phantom/1/Ut'ohmu Siderite/Market board
+choice phantom/1/Ut'ohmu Siderite/Rral Wuruq
+choice phantom/1/Waxing Arcanite/Ermina
+choice phantom/1/Yellow aetherwell/Duty Roulette: Normal Raids, extra runs
+choice phantom/1/Yellow aetherwell/Duty Roulette: Normal Raids, first run of the day
+choice phantom/2/Aspected Aether Agglomerate/Carpenter, Leatherworker or Weaver
+choice phantom/2/Aspected Aether Agglomerate/Market board
+choice phantom/2/Aspected Aetherocatalyst/Alchemist or Culinarian
+choice phantom/2/Aspected Aetherocatalyst/Market board
+choice phantom/2/Aspected Aetheroconductor/Blacksmith, Armorer or Goldsmith
+choice phantom/2/Aspected Aetheroconductor/Market board
+choice phantom/2/Crystal Paste/AAC Heavyweight M1
+choice phantom/2/Crystal Paste/AAC Heavyweight M1 (Savage)
+choice phantom/2/Crystal Paste/AAC Heavyweight M2
+choice phantom/2/Crystal Paste/AAC Heavyweight M2 (Savage)
+choice phantom/2/Crystal Paste/AAC Heavyweight M3
+choice phantom/2/Crystal Paste/AAC Heavyweight M3 (Savage)
+choice phantom/2/Crystal Paste/AAC Heavyweight M4
+choice phantom/2/Crystal Paste/AAC Heavyweight M4 (Savage)
+choice phantom/2/Crystal Paste/Another Merchant's Tale
+choice phantom/2/Crystal Paste/Dawntrail overworld FATEs
+choice phantom/2/Crystal Paste/Duty Roulette: Expert
+choice phantom/2/Crystal Paste/Duty Roulette: Level Cap Dungeons
+choice phantom/2/Crystal Paste/Duty Roulette: Leveling
+choice phantom/2/Crystal Paste/Hell on Rails (Extreme)
+choice phantom/2/Crystal Paste/Pilgrim's Traverse, stones 71 to 100
+choice phantom/2/Crystal Paste/South Horn critical encounters
+choice phantom/2/Crystal Paste/The Final Verse (Quantum)
+choice phantom/2/Crystal Paste/The Merchant's Tale
+choice phantom/2/Crystal Paste/The Merchant's Tale (Advanced)
+choice phantom/2/In Pursuit of Perfection/Quest from Lydirceil
+choice phantom/2/Timeworn Techniques/Quest from Lydirceil
+choice phantom/2/Umbral Clay/Goplu
+choice phantom/2/Waning Arcanite/Ermina
+choice phantom/3/Ancestral Alloy Ingot/Blacksmith, Armorer or Goldsmith
+choice phantom/3/Ancestral Alloy Ingot/Market board
+choice phantom/3/Ascendant Twine/Carpenter, Leatherworker or Weaver
+choice phantom/3/Ascendant Twine/Market board
+choice phantom/3/Ecliptic Arcanite/Ermina
+choice phantom/3/Majestic Polish/Alchemist or Culinarian
+choice phantom/3/Majestic Polish/Market board
+choice phantom/3/Monarch Whetstone/Goplu
+choice phantom/3/Phantom Dispeller α/Duty Roulette: High-level Dungeons
+choice phantom/3/Phantom Dispeller α/North Horn FATEs
+choice phantom/3/Phantom Dispeller α/North Horn critical encounters
+choice phantom/3/Phantom Dispeller β/Duty Roulette: Trials
+choice phantom/3/Phantom Dispeller β/North Horn FATEs
+choice phantom/3/Phantom Dispeller β/North Horn critical encounters
+choice phantom/3/Phantom Dispeller γ/Duty Roulette: Normal Raids
+choice phantom/3/Phantom Dispeller γ/North Horn FATEs
+choice phantom/3/Phantom Dispeller γ/North Horn critical encounters
+choice phantom/3/Phantoms to Fillet/Quest from Lydirceil
+choice phantom/3/Under No Illusion/Quest from Lydirceil
+choice phantom/4/Overworld memories/FATEs in Heritage Found
+choice phantom/4/Overworld memories/FATEs in Kozama'uka
+choice phantom/4/Overworld memories/FATEs in Living Memory
+choice phantom/4/Overworld memories/FATEs in Shaaloani
+choice phantom/4/Overworld memories/FATEs in Urqopacha
+choice phantom/4/Overworld memories/FATEs in Yak T'el
+choice resistance/0/Fire in the Forge/Quest from Gerolt
+choice resistance/0/Hail to the Queen/Quest from Keiten
+choice resistance/0/Path to the Past/Quest from Marsak
+choice resistance/0/Thavnairian Scalepowder/Auriana
+choice resistance/0/Thavnairian Scalepowder/Hismena
+choice resistance/0/The Bozja Incident/Quest from Ironworks engineer
+choice resistance/1/A Sober Proposal/Quest from Stressed soldier
+choice resistance/1/Harrowing Memory of the Dying/Bozjan Southern Front: The Alermuc Climb
+choice resistance/1/Harrowing Memory of the Dying/FATEs in Azys Lla
+choice resistance/1/Harrowing Memory of the Dying/FATEs in The Dravanian Hinterlands
+choice resistance/1/Sorrowful Memory of the Dying/Bozjan Southern Front: Old Bozja
+choice resistance/1/Sorrowful Memory of the Dying/FATEs in The Churning Mists
+choice resistance/1/Sorrowful Memory of the Dying/FATEs in The Dravanian Forelands
+choice resistance/1/Tortured Memory of the Dying/Bozjan Southern Front: Southern Entrenchment
+choice resistance/1/Tortured Memory of the Dying/FATEs in Coerthas Western Highlands
+choice resistance/1/Tortured Memory of the Dying/FATEs in The Sea of Clouds
+choice resistance/1/Where Eagles Nest/Quest from Marsak
+choice resistance/2/Bitter Memory of the Dying/Any level 60 dungeon, synced
+choice resistance/2/Bitter Memory of the Dying/Critical engagements and enemies in the Bozjan Southern Front
+choice resistance/2/Bitter Memory of the Dying/Duty Roulette: Leveling
+choice resistance/2/Bitter Memory of the Dying/The Antitower
+choice resistance/3/A Sign of What's to Come/Quest from Marsak
+choice resistance/3/Fit for a Queen/Quest from Bajsaljen
+choice resistance/3/In the Queen's Image/Quest from Gerolt
+choice resistance/3/Loathsome Memory of the Dying/Critical engagements in the Bozjan Southern Front
+choice resistance/3/Loathsome Memory of the Dying/Syrcus Tower
+choice resistance/3/Loathsome Memory of the Dying/The Battle of Castrum Lacus Litore
+choice resistance/3/Loathsome Memory of the Dying/The Labyrinth of the Ancients
+choice resistance/3/Loathsome Memory of the Dying/The World of Darkness
+choice resistance/4/Haunting Memory of the Dying/Dun Scaith
+choice resistance/4/Haunting Memory of the Dying/FATEs in The Fringes
+choice resistance/4/Haunting Memory of the Dying/FATEs in The Lochs
+choice resistance/4/Haunting Memory of the Dying/FATEs in The Peaks
+choice resistance/4/Haunting Memory of the Dying/The Void Ark
+choice resistance/4/Haunting Memory of the Dying/The Weeping City of Mhach
+choice resistance/4/The Resistance Remembers/Quest from Gerolt
+choice resistance/4/Timeworn Artifact/Delubrum Reginae
+choice resistance/4/Timeworn Artifact/Palace of the Dead, any 10 floors
+choice resistance/4/Vexatious Memory of the Dying/FATEs in The Azim Steppe
+choice resistance/4/Vexatious Memory of the Dying/FATEs in The Ruby Sea
+choice resistance/4/Vexatious Memory of the Dying/FATEs in Yanxia
+choice resistance/4/Vexatious Memory of the Dying/The Orbonne Monastery
+choice resistance/4/Vexatious Memory of the Dying/The Ridorana Lighthouse
+choice resistance/4/Vexatious Memory of the Dying/The Royal City of Rabanastre
+choice resistance/5/A Day in the Life: Battles for the Realm/Alphascape V1.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Alphascape V2.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Deltascape V1.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Deltascape V2.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Sigmascape V1.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Sigmascape V2.0
+choice resistance/5/A Day in the Life: Battles for the Realm/Skirmishes in Zadnor zone 2
+choice resistance/5/A Day in the Life: Beyond the Rift/Alphascape V3.0
+choice resistance/5/A Day in the Life: Beyond the Rift/Alphascape V4.0
+choice resistance/5/A Day in the Life: Beyond the Rift/Critical engagements in Zadnor zone 2
+choice resistance/5/A Day in the Life: Beyond the Rift/Deltascape V3.0
+choice resistance/5/A Day in the Life: Beyond the Rift/Deltascape V4.0
+choice resistance/5/A Day in the Life: Beyond the Rift/Sigmascape V3.0
+choice resistance/5/A Day in the Life: Beyond the Rift/Sigmascape V4.0
+choice resistance/5/A Done Deal/Quest from Gerolt
+choice resistance/5/A New Playing Field/Quest from Marsak
+choice resistance/5/Bleak Memory of the Dying/Eden's Gate: Descent
+choice resistance/5/Bleak Memory of the Dying/Eden's Gate: Resurrection
+choice resistance/5/Bleak Memory of the Dying/Eden's Promise: Litany
+choice resistance/5/Bleak Memory of the Dying/Eden's Promise: Umbra
+choice resistance/5/Bleak Memory of the Dying/Eden's Verse: Fulmination
+choice resistance/5/Bleak Memory of the Dying/Eden's Verse: Furor
+choice resistance/5/Bleak Memory of the Dying/Skirmishes in Zadnor zone 3
+choice resistance/5/Compact Axle/Alexander - The Breath of the Creator
+choice resistance/5/Compact Axle/Alexander - The Cuff of the Father
+choice resistance/5/Compact Axle/Alexander - The Cuff of the Son
+choice resistance/5/Compact Axle/Alexander - The Eyes of the Creator
+choice resistance/5/Compact Axle/Alexander - The Fist of the Father
+choice resistance/5/Compact Axle/Alexander - The Fist of the Son
+choice resistance/5/Compact Axle/Skirmishes in Zadnor zone 1
+choice resistance/5/Compact Spring/Alexander - The Arm of the Father
+choice resistance/5/Compact Spring/Alexander - The Arm of the Son
+choice resistance/5/Compact Spring/Alexander - The Burden of the Father
+choice resistance/5/Compact Spring/Alexander - The Burden of the Son
+choice resistance/5/Compact Spring/Alexander - The Heart of the Creator
+choice resistance/5/Compact Spring/Alexander - The Soul of the Creator
+choice resistance/5/Compact Spring/Critical engagements in Zadnor zone 1
+choice resistance/5/Lurid Memory of the Dying/Critical engagements in Zadnor zone 3
+choice resistance/5/Lurid Memory of the Dying/Eden's Gate: Inundation
+choice resistance/5/Lurid Memory of the Dying/Eden's Gate: Sepulture
+choice resistance/5/Lurid Memory of the Dying/Eden's Promise: Anamorphosis
+choice resistance/5/Lurid Memory of the Dying/Eden's Promise: Eternity
+choice resistance/5/Lurid Memory of the Dying/Eden's Verse: Iconoclasm
+choice resistance/5/Lurid Memory of the Dying/Eden's Verse: Refulgence
+choice resistance/5/Raw Emotion/Delubrum Reginae
+choice resistance/5/Raw Emotion/Heaven-on-High, any 10 floors
+choice resistance/5/Raw Emotion/Hells' Lid
+choice resistance/5/Raw Emotion/The Dalriada
+choice resistance/5/What Dreams Are Made Of/Quest from Gerolt
+choice zodiac/0/A Relic Reborn/Natalan, Coerthas Central Highlands
+choice zodiac/0/A Relic Reborn/Sapsa Spawning Grounds, Western La Noscea
+choice zodiac/0/A Relic Reborn/Sylphlands, East Shroud
+choice zodiac/0/A Relic Reborn/U'Ghamaro Mines, Outer La Noscea
+choice zodiac/0/A Relic Reborn/Zahar'ak, Southern Thanalan
+choice zodiac/0/Aeolian Scimitar/Craft it
+choice zodiac/0/Aeolian Scimitar/Market board
+choice zodiac/0/Barbarian's Bardiche/Craft it
+choice zodiac/0/Barbarian's Bardiche/Market board
+choice zodiac/0/Battledance Materia III/Market board
+choice zodiac/0/Champion's Lance/Craft it
+choice zodiac/0/Champion's Lance/Market board
+choice zodiac/0/Erudite's Picatrix of Casting/Craft it
+choice zodiac/0/Erudite's Picatrix of Casting/Market board
+choice zodiac/0/Erudite's Picatrix of Healing/Craft it
+choice zodiac/0/Erudite's Picatrix of Healing/Market board
+choice zodiac/0/Heavens' Eye Materia III/Market board
+choice zodiac/0/Longarm's Composite Bow/Craft it
+choice zodiac/0/Longarm's Composite Bow/Market board
+choice zodiac/0/Madman's Whispering Rod/Craft it
+choice zodiac/0/Madman's Whispering Rod/Market board
+choice zodiac/0/Quicktongue Materia III/Market board
+choice zodiac/0/Radz-at-Han Quenching Oil/Auriana
+choice zodiac/0/Radz-at-Han Quenching Oil/Hismena
+choice zodiac/0/Sanguine Scepter/Craft it
+choice zodiac/0/Sanguine Scepter/Market board
+choice zodiac/0/Savage Aim Materia III/Market board
+choice zodiac/0/Savage Might Materia III/Market board
+choice zodiac/0/The Weaponsmith of Legend/Quest from Nedrick Ironheart
+choice zodiac/0/Vamper's Knives/Craft it
+choice zodiac/0/Vamper's Knives/Market board
+choice zodiac/0/Wildling's Cesti/Craft it
+choice zodiac/0/Wildling's Cesti/Market board
+choice zodiac/1/Thavnairian Mist/Auriana
+choice zodiac/1/Thavnairian Mist/Hismena
+choice zodiac/2/Atma of the Archer/FATEs in North Shroud
+choice zodiac/2/Atma of the Bull/FATEs in Eastern Thanalan
+choice zodiac/2/Atma of the Crab/FATEs in Western La Noscea
+choice zodiac/2/Atma of the Fish/FATEs in Lower La Noscea
+choice zodiac/2/Atma of the Goat/FATEs in East Shroud
+choice zodiac/2/Atma of the Lion/FATEs in Outer La Noscea
+choice zodiac/2/Atma of the Maiden/FATEs in Central Shroud
+choice zodiac/2/Atma of the Ram/FATEs in Middle La Noscea
+choice zodiac/2/Atma of the Scales/FATEs in Central Thanalan
+choice zodiac/2/Atma of the Scorpion/FATEs in Southern Thanalan
+choice zodiac/2/Atma of the Twins/FATEs in Western Thanalan
+choice zodiac/2/Atma of the Water-bearer/FATEs in Upper La Noscea
+choice zodiac/2/Up in Arms/Quest from Gerolt
+choice zodiac/3/Trials of the Braves books/G'jusana
+choice zodiac/3/Trials of the Braves/Quest from Jalzahn
+choice zodiac/4/Alexandrite/Gold FATEs with the Animus weapon equipped
+choice zodiac/4/Alexandrite/Hunt billmaster
+choice zodiac/4/Alexandrite/Morbid Motivation (daily)
+choice zodiac/4/Alexandrite/Mysterious Map from Auriana
+choice zodiac/4/Celestial Radiance/Quest from Jalzahn
+choice zodiac/4/Materia infused/Market board, cheap secondary stats
+choice zodiac/4/Star Light, Star Bright/Quest from Hubairtin
+choice zodiac/4/Superior Enchanted Ink/Auriana
+choice zodiac/4/Superior Enchanted Ink/Hismena
+choice zodiac/5/Light/Amdapor Keep
+choice zodiac/5/Light/Amdapor Keep (Hard)
+choice zodiac/5/Light/Any FATE
+choice zodiac/5/Light/Brayflox's Longstop
+choice zodiac/5/Light/Brayflox's Longstop (Hard)
+choice zodiac/5/Light/Castrum Meridianum
+choice zodiac/5/Light/Copperbell Mines
+choice zodiac/5/Light/Copperbell Mines (Hard)
+choice zodiac/5/Light/Cutter's Cry
+choice zodiac/5/Light/Dzemael Darkhold
+choice zodiac/5/Light/Halatali
+choice zodiac/5/Light/Halatali (Hard)
+choice zodiac/5/Light/Haukke Manor
+choice zodiac/5/Light/Haukke Manor (Hard)
+choice zodiac/5/Light/Hullbreaker Isle
+choice zodiac/5/Light/Pharos Sirius
+choice zodiac/5/Light/Sastasha
+choice zodiac/5/Light/Sastasha (Hard)
+choice zodiac/5/Light/Snowcloak
+choice zodiac/5/Light/Syrcus Tower
+choice zodiac/5/Light/The Akh Afah Amphitheatre (Extreme)
+choice zodiac/5/Light/The Akh Afah Amphitheatre (Hard)
+choice zodiac/5/Light/The Aurum Vale
+choice zodiac/5/Light/The Binding Coil of Bahamut - Turn 1
+choice zodiac/5/Light/The Binding Coil of Bahamut - Turn 2
+choice zodiac/5/Light/The Binding Coil of Bahamut - Turn 4
+choice zodiac/5/Light/The Binding Coil of Bahamut - Turn 5
+choice zodiac/5/Light/The Bowl of Embers
+choice zodiac/5/Light/The Bowl of Embers (Extreme)
+choice zodiac/5/Light/The Bowl of Embers (Hard)
+choice zodiac/5/Light/The Final Coil of Bahamut - Turn 1
+choice zodiac/5/Light/The Final Coil of Bahamut - Turn 2
+choice zodiac/5/Light/The Final Coil of Bahamut - Turn 3
+choice zodiac/5/Light/The Final Coil of Bahamut - Turn 4
+choice zodiac/5/Light/The Howling Eye
+choice zodiac/5/Light/The Howling Eye (Extreme)
+choice zodiac/5/Light/The Howling Eye (Hard)
+choice zodiac/5/Light/The Keeper of the Lake
+choice zodiac/5/Light/The Labyrinth of the Ancients
+choice zodiac/5/Light/The Lost City of Amdapor
+choice zodiac/5/Light/The Minstrel's Ballad: Ultima's Bane
+choice zodiac/5/Light/The Navel
+choice zodiac/5/Light/The Navel (Extreme)
+choice zodiac/5/Light/The Navel (Hard)
+choice zodiac/5/Light/The Porta Decumana
+choice zodiac/5/Light/The Praetorium
+choice zodiac/5/Light/The Second Coil of Bahamut (Savage) - Turn 1
+choice zodiac/5/Light/The Second Coil of Bahamut (Savage) - Turn 2
+choice zodiac/5/Light/The Second Coil of Bahamut (Savage) - Turn 3
+choice zodiac/5/Light/The Second Coil of Bahamut (Savage) - Turn 4
+choice zodiac/5/Light/The Second Coil of Bahamut - Turn 1
+choice zodiac/5/Light/The Second Coil of Bahamut - Turn 2
+choice zodiac/5/Light/The Second Coil of Bahamut - Turn 3
+choice zodiac/5/Light/The Second Coil of Bahamut - Turn 4
+choice zodiac/5/Light/The Stone Vigil
+choice zodiac/5/Light/The Stone Vigil (Hard)
+choice zodiac/5/Light/The Striking Tree (Extreme)
+choice zodiac/5/Light/The Striking Tree (Hard)
+choice zodiac/5/Light/The Sunken Temple of Qarn
+choice zodiac/5/Light/The Sunken Temple of Qarn (Hard)
+choice zodiac/5/Light/The Tam-Tara Deepcroft
+choice zodiac/5/Light/The Tam-Tara Deepcroft (Hard)
+choice zodiac/5/Light/The Thousand Maws of Toto-Rak
+choice zodiac/5/Light/The Wanderer's Palace
+choice zodiac/5/Light/The Wanderer's Palace (Hard)
+choice zodiac/5/Light/The Whorleater (Extreme)
+choice zodiac/5/Light/The Whorleater (Hard)
+choice zodiac/5/Light/The World of Darkness
+choice zodiac/5/Light/Thornmarch (Extreme)
+choice zodiac/5/Light/Thornmarch (Hard)
+choice zodiac/5/Light/Urth's Fount
+choice zodiac/5/Mmmmmm, Soulglazed Relics/Quest from Jalzahn
+choice zodiac/6/A Ponze of Flesh/Quest from Papana
+choice zodiac/6/A Treasured Mother/Quest from Brangwine
+choice zodiac/6/Allagan Resin/Merchant & mender
+choice zodiac/6/Amdapor Vellum/The Lost City of Amdapor
+choice zodiac/6/Bombard Core/Grand Company quartermaster
+choice zodiac/6/Brass Kettle/Tool supplier & mender
+choice zodiac/6/Bronze Lake Crystal/Junkmonger
+choice zodiac/6/Furite Sand/Merchant & mender
+choice zodiac/6/Furnace Ring/Goldsmith, from Aged Eye of Fire
+choice zodiac/6/Furnace Ring/Market board
+choice zodiac/6/Gobmachine Bangplate/Brayflox's Longstop (Hard)
+choice zodiac/6/His Dark Materia/Quest from Gerolt
+choice zodiac/6/Horn of the Beast/Dzemael Darkhold
+choice zodiac/6/Indigo Pearl/Sastasha (Hard)
+choice zodiac/6/Kraken Blood/Hullbreaker Isle
+choice zodiac/6/Labor of Love/Quest from Guiding Star
+choice zodiac/6/Lost Treasure of Amdapor/Amdapor Keep
+choice zodiac/6/Lost Treasure of Pharos Sirius/Pharos Sirius
+choice zodiac/6/Lost Treasure of the Stone Vigil/The Stone Vigil (Hard)
+choice zodiac/6/Lost Treasure of the Tam-Tara Deepcroft/The Tam-Tara Deepcroft (Hard)
+choice zodiac/6/Method in His Malice/Quest from Adkin
+choice zodiac/6/Narasimha Hide/Halatali (Hard)
+choice zodiac/6/One Man's Trash/Quest from Ealdwine
+choice zodiac/6/Perfect Cloth/Market board
+choice zodiac/6/Perfect Cloth/Weaver, from Stained Cloth
+choice zodiac/6/Perfect Firewood/Carpenter, from Aged Spear Shaft
+choice zodiac/6/Perfect Firewood/Market board
+choice zodiac/6/Perfect Mortar/Armorer, from Aged Mortar Pieces
+choice zodiac/6/Perfect Mortar/Market board
+choice zodiac/6/Perfect Pestle/Blacksmith, from Aged Pestle Pieces
+choice zodiac/6/Perfect Pestle/Market board
+choice zodiac/6/Perfect Pounce/Alchemist, from Dried Ether
+choice zodiac/6/Perfect Pounce/Market board
+choice zodiac/6/Perfect Vellum/Leatherworker, from Aged Vellum
+choice zodiac/6/Perfect Vellum/Market board
+choice zodiac/6/Royal Gigant Blood/Copperbell Mines (Hard)
+choice zodiac/6/Sacred Spring Water/Auriana
+choice zodiac/6/Sacred Spring Water/Hismena
+choice zodiac/6/Sickle Fang/Snowcloak
+choice zodiac/6/Tailor-made Eel Pie/Culinarian, from Vintage Cooking Sherry
+choice zodiac/6/Tailor-made Eel Pie/Market board
+choice zodiac/6/Tonberry King Blood/The Wanderer's Palace
+choice zodiac/6/Vale Bubo/The Aurum Vale
+choice zodiac/6/Vicegerent Blood/The Sunken Temple of Qarn (Hard)
+choice zodiac/6/Voidweave/Haukke Manor (Hard)
+choice zodiac/6/Wherefore Art Thou, Zodiac/Quest from Jalzahn
+choice zodiac/7/Mahatma points/A Relic Reborn: the Chimera
+choice zodiac/7/Mahatma points/A Relic Reborn: the Hydra
+choice zodiac/7/Mahatma points/Amdapor Keep
+choice zodiac/7/Mahatma points/Amdapor Keep (Hard)
+choice zodiac/7/Mahatma points/Any FATE
+choice zodiac/7/Mahatma points/Battle in the Big Keep
+choice zodiac/7/Mahatma points/Battle on the Big Bridge
+choice zodiac/7/Mahatma points/Brayflox's Longstop
+choice zodiac/7/Mahatma points/Brayflox's Longstop (Hard)
+choice zodiac/7/Mahatma points/Castrum Meridianum
+choice zodiac/7/Mahatma points/Copperbell Mines
+choice zodiac/7/Mahatma points/Copperbell Mines (Hard)
+choice zodiac/7/Mahatma points/Cutter's Cry
+choice zodiac/7/Mahatma points/Dzemael Darkhold
+choice zodiac/7/Mahatma points/Halatali
+choice zodiac/7/Mahatma points/Halatali (Hard)
+choice zodiac/7/Mahatma points/Haukke Manor
+choice zodiac/7/Mahatma points/Haukke Manor (Hard)
+choice zodiac/7/Mahatma points/Hullbreaker Isle
+choice zodiac/7/Mahatma points/Pharos Sirius
+choice zodiac/7/Mahatma points/Sastasha
+choice zodiac/7/Mahatma points/Sastasha (Hard)
+choice zodiac/7/Mahatma points/Snowcloak
+choice zodiac/7/Mahatma points/Syrcus Tower
+choice zodiac/7/Mahatma points/The Akh Afah Amphitheatre (Extreme)
+choice zodiac/7/Mahatma points/The Akh Afah Amphitheatre (Hard)
+choice zodiac/7/Mahatma points/The Aurum Vale
+choice zodiac/7/Mahatma points/The Binding Coil of Bahamut - Turn 1
+choice zodiac/7/Mahatma points/The Binding Coil of Bahamut - Turn 2
+choice zodiac/7/Mahatma points/The Binding Coil of Bahamut - Turn 4
+choice zodiac/7/Mahatma points/The Binding Coil of Bahamut - Turn 5
+choice zodiac/7/Mahatma points/The Bowl of Embers
+choice zodiac/7/Mahatma points/The Bowl of Embers (Extreme)
+choice zodiac/7/Mahatma points/The Bowl of Embers (Hard)
+choice zodiac/7/Mahatma points/The Chrysalis
+choice zodiac/7/Mahatma points/The Dragon's Neck
+choice zodiac/7/Mahatma points/The Final Coil of Bahamut - Turn 1
+choice zodiac/7/Mahatma points/The Final Coil of Bahamut - Turn 2
+choice zodiac/7/Mahatma points/The Final Coil of Bahamut - Turn 3
+choice zodiac/7/Mahatma points/The Final Coil of Bahamut - Turn 4
+choice zodiac/7/Mahatma points/The Howling Eye
+choice zodiac/7/Mahatma points/The Howling Eye (Extreme)
+choice zodiac/7/Mahatma points/The Howling Eye (Hard)
+choice zodiac/7/Mahatma points/The Keeper of the Lake
+choice zodiac/7/Mahatma points/The Labyrinth of the Ancients
+choice zodiac/7/Mahatma points/The Lost City of Amdapor
+choice zodiac/7/Mahatma points/The Minstrel's Ballad: Ultima's Bane
+choice zodiac/7/Mahatma points/The Navel
+choice zodiac/7/Mahatma points/The Navel (Extreme)
+choice zodiac/7/Mahatma points/The Navel (Hard)
+choice zodiac/7/Mahatma points/The Porta Decumana
+choice zodiac/7/Mahatma points/The Praetorium
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut (Savage) - Turn 1
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut (Savage) - Turn 2
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut (Savage) - Turn 3
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut (Savage) - Turn 4
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut - Turn 1
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut - Turn 2
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut - Turn 3
+choice zodiac/7/Mahatma points/The Second Coil of Bahamut - Turn 4
+choice zodiac/7/Mahatma points/The Stone Vigil
+choice zodiac/7/Mahatma points/The Stone Vigil (Hard)
+choice zodiac/7/Mahatma points/The Striking Tree (Extreme)
+choice zodiac/7/Mahatma points/The Striking Tree (Hard)
+choice zodiac/7/Mahatma points/The Sunken Temple of Qarn
+choice zodiac/7/Mahatma points/The Sunken Temple of Qarn (Hard)
+choice zodiac/7/Mahatma points/The Tam-Tara Deepcroft
+choice zodiac/7/Mahatma points/The Tam-Tara Deepcroft (Hard)
+choice zodiac/7/Mahatma points/The Thousand Maws of Toto-Rak
+choice zodiac/7/Mahatma points/The Wanderer's Palace
+choice zodiac/7/Mahatma points/The Wanderer's Palace (Hard)
+choice zodiac/7/Mahatma points/The Whorleater (Extreme)
+choice zodiac/7/Mahatma points/The Whorleater (Hard)
+choice zodiac/7/Mahatma points/The World of Darkness
+choice zodiac/7/Mahatma points/Thornmarch (Extreme)
+choice zodiac/7/Mahatma points/Thornmarch (Hard)
+choice zodiac/7/Mahatma points/Urth's Fount
+choice zodiac/7/Mahatma/Remon
+choice zodiac/7/Rise and Shine/Quest from Jalzahn
+number anima/19/density
+number anima/19/sand
+number anima/20/density
+number anima/20/sand
+number anima/21/density
+number anima/21/sand
+number anima/22/density
+number anima/22/sand
+number anima/23/density
+number anima/23/sand
+number anima/24/density
+number anima/24/sand
+number anima/25/density
+number anima/25/sand
+number anima/27/density
+number anima/27/sand
+number anima/28/density
+number anima/28/sand
+number anima/30/density
+number anima/30/sand
+number anima/31/density
+number anima/31/sand
+number anima/32/density
+number anima/32/sand
+number anima/33/density
+number anima/33/sand
+number eureka/19/logos
+number eureka/20/logos
+number eureka/21/logos
+number eureka/22/logos
+number eureka/23/logos
+number eureka/24/logos
+number eureka/25/logos
+number eureka/27/logos
+number eureka/28/logos
+number eureka/30/logos
+number eureka/31/logos
+number eureka/32/logos
+number eureka/33/logos
+number eureka/34/logos
+number eureka/35/logos
+number phantom/0/blue
+number phantom/0/green
+number phantom/0/paste
+number phantom/0/red
+number phantom/0/yellow
+number zodiac/19/light
+number zodiac/19/mahatma
+number zodiac/19/mahatmaPoints
+number zodiac/19/materia
+number zodiac/20/light
+number zodiac/20/mahatma
+number zodiac/20/mahatmaPoints
+number zodiac/20/materia
+number zodiac/21/light
+number zodiac/21/mahatma
+number zodiac/21/mahatmaPoints
+number zodiac/21/materia
+number zodiac/22/light
+number zodiac/22/mahatma
+number zodiac/22/mahatmaPoints
+number zodiac/22/materia
+number zodiac/23/light
+number zodiac/23/mahatma
+number zodiac/23/mahatmaPoints
+number zodiac/23/materia
+number zodiac/24/light
+number zodiac/24/mahatma
+number zodiac/24/mahatmaPoints
+number zodiac/24/materia
+number zodiac/25/light
+number zodiac/25/mahatma
+number zodiac/25/mahatmaPoints
+number zodiac/25/materia
+number zodiac/27/light
+number zodiac/27/mahatma
+number zodiac/27/mahatmaPoints
+number zodiac/27/materia
+number zodiac/28/light
+number zodiac/28/mahatma
+number zodiac/28/mahatmaPoints
+number zodiac/28/materia
+number zodiac/30/light
+number zodiac/30/mahatma
+number zodiac/30/mahatmaPoints
+number zodiac/30/materia
+step anima/0/Animated
+step anima/1/Awoken
+step anima/2/Anima
+step anima/3/Hyperconductive
+step anima/4/Reconditioned
+step anima/5/Sharpened
+step anima/6/Complete
+step anima/7/Lux
+step eureka/0/Antiquated
+step eureka/1/Base
+step eureka/10/Pyros
+step eureka/11/Hydatos
+step eureka/12/Hydatos +1
+step eureka/13/Base Eureka
+step eureka/14/Eureka
+step eureka/15/Physeos
+step eureka/2/Base +1
+step eureka/3/Base +2
+step eureka/4/Anemos
+step eureka/5/Pagos
+step eureka/6/Pagos +1
+step eureka/7/Elemental
+step eureka/8/Elemental +1
+step eureka/9/Elemental +2
+step manderville/0/Manderville
+step manderville/1/Amazing Manderville
+step manderville/2/Majestic Manderville
+step manderville/3/Mandervillous
+step phantom/0/Penumbrae
+step phantom/1/Umbrae
+step phantom/2/Obscurum
+step phantom/3/Eclipticum
+step phantom/4/Occultum
+step resistance/0/Resistance
+step resistance/1/Augmented Resistance
+step resistance/2/Recollection
+step resistance/3/Law's Order
+step resistance/4/Augmented Law's Order
+step resistance/5/Blade's
+step zodiac/0/Base relic
+step zodiac/1/Zenith
+step zodiac/2/Atma
+step zodiac/3/Animus
+step zodiac/4/Novus
+step zodiac/5/Nexus
+step zodiac/6/Zodiac
+step zodiac/7/Zeta
+tick anima/0/0/An Unexpected Proposal
+tick anima/0/7/Body and Soul
+tick anima/0/7/Words of Wisdom
+tick anima/19/0/Luminous Earth Crystal
+tick anima/19/0/Luminous Fire Crystal
+tick anima/19/0/Luminous Ice Crystal
+tick anima/19/0/Luminous Lightning Crystal
+tick anima/19/0/Luminous Water Crystal
+tick anima/19/0/Luminous Wind Crystal
+tick anima/19/1/Ten dungeons in order
+tick anima/19/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/19/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/19/1/Ten dungeons in order/Snowcloak
+tick anima/19/1/Ten dungeons in order/Sohm Al
+tick anima/19/1/Ten dungeons in order/The Aery
+tick anima/19/1/Ten dungeons in order/The Dusk Vigil
+tick anima/19/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/19/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/19/1/Ten dungeons in order/The Vault
+tick anima/19/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/19/2/Adamantite Francesca
+tick anima/19/2/Dispelling Arrow
+tick anima/19/2/Kingcake
+tick anima/19/2/Titanium Alloy Mirror
+tick anima/19/2/Unidentifiable Bone
+tick anima/19/2/Unidentifiable Ore
+tick anima/19/2/Unidentifiable Seeds
+tick anima/19/2/Unidentifiable Shell
+tick anima/19/3/Aether Oil
+tick anima/19/4/Crystal Sand
+tick anima/19/4/Treatments done
+tick anima/19/4/Umbrite
+tick anima/19/5/Singing Cluster
+tick anima/19/6/Aetheric density
+tick anima/19/6/Pneumite
+tick anima/19/6/Three dungeons on the weapon job
+tick anima/19/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/19/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/19/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/19/7/Archaic Enchanted Ink
+tick anima/19/7/Twelve trials in four groups
+tick anima/19/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/19/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/19/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/19/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/19/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/19/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/19/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/19/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/19/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/19/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/19/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/19/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/20/0/Luminous Earth Crystal
+tick anima/20/0/Luminous Fire Crystal
+tick anima/20/0/Luminous Ice Crystal
+tick anima/20/0/Luminous Lightning Crystal
+tick anima/20/0/Luminous Water Crystal
+tick anima/20/0/Luminous Wind Crystal
+tick anima/20/1/Ten dungeons in order
+tick anima/20/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/20/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/20/1/Ten dungeons in order/Snowcloak
+tick anima/20/1/Ten dungeons in order/Sohm Al
+tick anima/20/1/Ten dungeons in order/The Aery
+tick anima/20/1/Ten dungeons in order/The Dusk Vigil
+tick anima/20/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/20/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/20/1/Ten dungeons in order/The Vault
+tick anima/20/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/20/2/Adamantite Francesca
+tick anima/20/2/Dispelling Arrow
+tick anima/20/2/Kingcake
+tick anima/20/2/Titanium Alloy Mirror
+tick anima/20/2/Unidentifiable Bone
+tick anima/20/2/Unidentifiable Ore
+tick anima/20/2/Unidentifiable Seeds
+tick anima/20/2/Unidentifiable Shell
+tick anima/20/3/Aether Oil
+tick anima/20/4/Crystal Sand
+tick anima/20/4/Treatments done
+tick anima/20/4/Umbrite
+tick anima/20/5/Singing Cluster
+tick anima/20/6/Aetheric density
+tick anima/20/6/Pneumite
+tick anima/20/6/Three dungeons on the weapon job
+tick anima/20/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/20/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/20/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/20/7/Archaic Enchanted Ink
+tick anima/20/7/Twelve trials in four groups
+tick anima/20/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/20/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/20/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/20/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/20/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/20/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/20/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/20/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/20/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/20/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/20/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/20/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/21/0/Luminous Earth Crystal
+tick anima/21/0/Luminous Fire Crystal
+tick anima/21/0/Luminous Ice Crystal
+tick anima/21/0/Luminous Lightning Crystal
+tick anima/21/0/Luminous Water Crystal
+tick anima/21/0/Luminous Wind Crystal
+tick anima/21/1/Ten dungeons in order
+tick anima/21/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/21/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/21/1/Ten dungeons in order/Snowcloak
+tick anima/21/1/Ten dungeons in order/Sohm Al
+tick anima/21/1/Ten dungeons in order/The Aery
+tick anima/21/1/Ten dungeons in order/The Dusk Vigil
+tick anima/21/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/21/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/21/1/Ten dungeons in order/The Vault
+tick anima/21/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/21/2/Adamantite Francesca
+tick anima/21/2/Dispelling Arrow
+tick anima/21/2/Kingcake
+tick anima/21/2/Titanium Alloy Mirror
+tick anima/21/2/Unidentifiable Bone
+tick anima/21/2/Unidentifiable Ore
+tick anima/21/2/Unidentifiable Seeds
+tick anima/21/2/Unidentifiable Shell
+tick anima/21/3/Aether Oil
+tick anima/21/4/Crystal Sand
+tick anima/21/4/Treatments done
+tick anima/21/4/Umbrite
+tick anima/21/5/Singing Cluster
+tick anima/21/6/Aetheric density
+tick anima/21/6/Pneumite
+tick anima/21/6/Three dungeons on the weapon job
+tick anima/21/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/21/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/21/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/21/7/Archaic Enchanted Ink
+tick anima/21/7/Twelve trials in four groups
+tick anima/21/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/21/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/21/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/21/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/21/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/21/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/21/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/21/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/21/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/21/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/21/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/21/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/22/0/Luminous Earth Crystal
+tick anima/22/0/Luminous Fire Crystal
+tick anima/22/0/Luminous Ice Crystal
+tick anima/22/0/Luminous Lightning Crystal
+tick anima/22/0/Luminous Water Crystal
+tick anima/22/0/Luminous Wind Crystal
+tick anima/22/1/Ten dungeons in order
+tick anima/22/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/22/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/22/1/Ten dungeons in order/Snowcloak
+tick anima/22/1/Ten dungeons in order/Sohm Al
+tick anima/22/1/Ten dungeons in order/The Aery
+tick anima/22/1/Ten dungeons in order/The Dusk Vigil
+tick anima/22/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/22/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/22/1/Ten dungeons in order/The Vault
+tick anima/22/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/22/2/Adamantite Francesca
+tick anima/22/2/Dispelling Arrow
+tick anima/22/2/Kingcake
+tick anima/22/2/Titanium Alloy Mirror
+tick anima/22/2/Unidentifiable Bone
+tick anima/22/2/Unidentifiable Ore
+tick anima/22/2/Unidentifiable Seeds
+tick anima/22/2/Unidentifiable Shell
+tick anima/22/3/Aether Oil
+tick anima/22/4/Crystal Sand
+tick anima/22/4/Treatments done
+tick anima/22/4/Umbrite
+tick anima/22/5/Singing Cluster
+tick anima/22/6/Aetheric density
+tick anima/22/6/Pneumite
+tick anima/22/6/Three dungeons on the weapon job
+tick anima/22/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/22/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/22/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/22/7/Archaic Enchanted Ink
+tick anima/22/7/Twelve trials in four groups
+tick anima/22/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/22/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/22/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/22/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/22/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/22/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/22/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/22/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/22/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/22/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/22/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/22/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/23/0/Luminous Earth Crystal
+tick anima/23/0/Luminous Fire Crystal
+tick anima/23/0/Luminous Ice Crystal
+tick anima/23/0/Luminous Lightning Crystal
+tick anima/23/0/Luminous Water Crystal
+tick anima/23/0/Luminous Wind Crystal
+tick anima/23/1/Ten dungeons in order
+tick anima/23/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/23/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/23/1/Ten dungeons in order/Snowcloak
+tick anima/23/1/Ten dungeons in order/Sohm Al
+tick anima/23/1/Ten dungeons in order/The Aery
+tick anima/23/1/Ten dungeons in order/The Dusk Vigil
+tick anima/23/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/23/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/23/1/Ten dungeons in order/The Vault
+tick anima/23/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/23/2/Adamantite Francesca
+tick anima/23/2/Dispelling Arrow
+tick anima/23/2/Kingcake
+tick anima/23/2/Titanium Alloy Mirror
+tick anima/23/2/Unidentifiable Bone
+tick anima/23/2/Unidentifiable Ore
+tick anima/23/2/Unidentifiable Seeds
+tick anima/23/2/Unidentifiable Shell
+tick anima/23/3/Aether Oil
+tick anima/23/4/Crystal Sand
+tick anima/23/4/Treatments done
+tick anima/23/4/Umbrite
+tick anima/23/5/Singing Cluster
+tick anima/23/6/Aetheric density
+tick anima/23/6/Pneumite
+tick anima/23/6/Three dungeons on the weapon job
+tick anima/23/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/23/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/23/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/23/7/Archaic Enchanted Ink
+tick anima/23/7/Twelve trials in four groups
+tick anima/23/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/23/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/23/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/23/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/23/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/23/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/23/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/23/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/23/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/23/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/23/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/23/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/24/0/Luminous Earth Crystal
+tick anima/24/0/Luminous Fire Crystal
+tick anima/24/0/Luminous Ice Crystal
+tick anima/24/0/Luminous Lightning Crystal
+tick anima/24/0/Luminous Water Crystal
+tick anima/24/0/Luminous Wind Crystal
+tick anima/24/1/Ten dungeons in order
+tick anima/24/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/24/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/24/1/Ten dungeons in order/Snowcloak
+tick anima/24/1/Ten dungeons in order/Sohm Al
+tick anima/24/1/Ten dungeons in order/The Aery
+tick anima/24/1/Ten dungeons in order/The Dusk Vigil
+tick anima/24/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/24/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/24/1/Ten dungeons in order/The Vault
+tick anima/24/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/24/2/Adamantite Francesca
+tick anima/24/2/Dispelling Arrow
+tick anima/24/2/Kingcake
+tick anima/24/2/Titanium Alloy Mirror
+tick anima/24/2/Unidentifiable Bone
+tick anima/24/2/Unidentifiable Ore
+tick anima/24/2/Unidentifiable Seeds
+tick anima/24/2/Unidentifiable Shell
+tick anima/24/3/Aether Oil
+tick anima/24/4/Crystal Sand
+tick anima/24/4/Treatments done
+tick anima/24/4/Umbrite
+tick anima/24/5/Singing Cluster
+tick anima/24/6/Aetheric density
+tick anima/24/6/Pneumite
+tick anima/24/6/Three dungeons on the weapon job
+tick anima/24/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/24/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/24/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/24/7/Archaic Enchanted Ink
+tick anima/24/7/Twelve trials in four groups
+tick anima/24/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/24/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/24/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/24/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/24/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/24/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/24/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/24/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/24/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/24/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/24/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/24/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/25/0/Luminous Earth Crystal
+tick anima/25/0/Luminous Fire Crystal
+tick anima/25/0/Luminous Ice Crystal
+tick anima/25/0/Luminous Lightning Crystal
+tick anima/25/0/Luminous Water Crystal
+tick anima/25/0/Luminous Wind Crystal
+tick anima/25/1/Ten dungeons in order
+tick anima/25/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/25/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/25/1/Ten dungeons in order/Snowcloak
+tick anima/25/1/Ten dungeons in order/Sohm Al
+tick anima/25/1/Ten dungeons in order/The Aery
+tick anima/25/1/Ten dungeons in order/The Dusk Vigil
+tick anima/25/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/25/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/25/1/Ten dungeons in order/The Vault
+tick anima/25/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/25/2/Adamantite Francesca
+tick anima/25/2/Dispelling Arrow
+tick anima/25/2/Kingcake
+tick anima/25/2/Titanium Alloy Mirror
+tick anima/25/2/Unidentifiable Bone
+tick anima/25/2/Unidentifiable Ore
+tick anima/25/2/Unidentifiable Seeds
+tick anima/25/2/Unidentifiable Shell
+tick anima/25/3/Aether Oil
+tick anima/25/4/Crystal Sand
+tick anima/25/4/Treatments done
+tick anima/25/4/Umbrite
+tick anima/25/5/Singing Cluster
+tick anima/25/6/Aetheric density
+tick anima/25/6/Pneumite
+tick anima/25/6/Three dungeons on the weapon job
+tick anima/25/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/25/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/25/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/25/7/Archaic Enchanted Ink
+tick anima/25/7/Twelve trials in four groups
+tick anima/25/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/25/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/25/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/25/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/25/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/25/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/25/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/25/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/25/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/25/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/25/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/25/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/27/0/Luminous Earth Crystal
+tick anima/27/0/Luminous Fire Crystal
+tick anima/27/0/Luminous Ice Crystal
+tick anima/27/0/Luminous Lightning Crystal
+tick anima/27/0/Luminous Water Crystal
+tick anima/27/0/Luminous Wind Crystal
+tick anima/27/1/Ten dungeons in order
+tick anima/27/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/27/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/27/1/Ten dungeons in order/Snowcloak
+tick anima/27/1/Ten dungeons in order/Sohm Al
+tick anima/27/1/Ten dungeons in order/The Aery
+tick anima/27/1/Ten dungeons in order/The Dusk Vigil
+tick anima/27/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/27/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/27/1/Ten dungeons in order/The Vault
+tick anima/27/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/27/2/Adamantite Francesca
+tick anima/27/2/Dispelling Arrow
+tick anima/27/2/Kingcake
+tick anima/27/2/Titanium Alloy Mirror
+tick anima/27/2/Unidentifiable Bone
+tick anima/27/2/Unidentifiable Ore
+tick anima/27/2/Unidentifiable Seeds
+tick anima/27/2/Unidentifiable Shell
+tick anima/27/3/Aether Oil
+tick anima/27/4/Crystal Sand
+tick anima/27/4/Treatments done
+tick anima/27/4/Umbrite
+tick anima/27/5/Singing Cluster
+tick anima/27/6/Aetheric density
+tick anima/27/6/Pneumite
+tick anima/27/6/Three dungeons on the weapon job
+tick anima/27/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/27/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/27/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/27/7/Archaic Enchanted Ink
+tick anima/27/7/Twelve trials in four groups
+tick anima/27/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/27/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/27/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/27/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/27/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/27/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/27/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/27/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/27/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/27/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/27/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/27/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/28/0/Luminous Earth Crystal
+tick anima/28/0/Luminous Fire Crystal
+tick anima/28/0/Luminous Ice Crystal
+tick anima/28/0/Luminous Lightning Crystal
+tick anima/28/0/Luminous Water Crystal
+tick anima/28/0/Luminous Wind Crystal
+tick anima/28/1/Ten dungeons in order
+tick anima/28/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/28/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/28/1/Ten dungeons in order/Snowcloak
+tick anima/28/1/Ten dungeons in order/Sohm Al
+tick anima/28/1/Ten dungeons in order/The Aery
+tick anima/28/1/Ten dungeons in order/The Dusk Vigil
+tick anima/28/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/28/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/28/1/Ten dungeons in order/The Vault
+tick anima/28/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/28/2/Adamantite Francesca
+tick anima/28/2/Dispelling Arrow
+tick anima/28/2/Kingcake
+tick anima/28/2/Titanium Alloy Mirror
+tick anima/28/2/Unidentifiable Bone
+tick anima/28/2/Unidentifiable Ore
+tick anima/28/2/Unidentifiable Seeds
+tick anima/28/2/Unidentifiable Shell
+tick anima/28/3/Aether Oil
+tick anima/28/4/Crystal Sand
+tick anima/28/4/Treatments done
+tick anima/28/4/Umbrite
+tick anima/28/5/Singing Cluster
+tick anima/28/6/Aetheric density
+tick anima/28/6/Pneumite
+tick anima/28/6/Three dungeons on the weapon job
+tick anima/28/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/28/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/28/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/28/7/Archaic Enchanted Ink
+tick anima/28/7/Twelve trials in four groups
+tick anima/28/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/28/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/28/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/28/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/28/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/28/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/28/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/28/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/28/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/28/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/28/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/28/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/30/0/Luminous Earth Crystal
+tick anima/30/0/Luminous Fire Crystal
+tick anima/30/0/Luminous Ice Crystal
+tick anima/30/0/Luminous Lightning Crystal
+tick anima/30/0/Luminous Water Crystal
+tick anima/30/0/Luminous Wind Crystal
+tick anima/30/1/Ten dungeons in order
+tick anima/30/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/30/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/30/1/Ten dungeons in order/Snowcloak
+tick anima/30/1/Ten dungeons in order/Sohm Al
+tick anima/30/1/Ten dungeons in order/The Aery
+tick anima/30/1/Ten dungeons in order/The Dusk Vigil
+tick anima/30/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/30/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/30/1/Ten dungeons in order/The Vault
+tick anima/30/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/30/2/Adamantite Francesca
+tick anima/30/2/Dispelling Arrow
+tick anima/30/2/Kingcake
+tick anima/30/2/Titanium Alloy Mirror
+tick anima/30/2/Unidentifiable Bone
+tick anima/30/2/Unidentifiable Ore
+tick anima/30/2/Unidentifiable Seeds
+tick anima/30/2/Unidentifiable Shell
+tick anima/30/3/Aether Oil
+tick anima/30/4/Crystal Sand
+tick anima/30/4/Treatments done
+tick anima/30/4/Umbrite
+tick anima/30/5/Singing Cluster
+tick anima/30/6/Aetheric density
+tick anima/30/6/Pneumite
+tick anima/30/6/Three dungeons on the weapon job
+tick anima/30/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/30/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/30/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/30/7/Archaic Enchanted Ink
+tick anima/30/7/Twelve trials in four groups
+tick anima/30/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/30/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/30/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/30/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/30/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/30/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/30/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/30/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/30/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/30/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/30/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/30/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/31/0/Luminous Earth Crystal
+tick anima/31/0/Luminous Fire Crystal
+tick anima/31/0/Luminous Ice Crystal
+tick anima/31/0/Luminous Lightning Crystal
+tick anima/31/0/Luminous Water Crystal
+tick anima/31/0/Luminous Wind Crystal
+tick anima/31/1/Ten dungeons in order
+tick anima/31/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/31/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/31/1/Ten dungeons in order/Snowcloak
+tick anima/31/1/Ten dungeons in order/Sohm Al
+tick anima/31/1/Ten dungeons in order/The Aery
+tick anima/31/1/Ten dungeons in order/The Dusk Vigil
+tick anima/31/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/31/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/31/1/Ten dungeons in order/The Vault
+tick anima/31/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/31/2/Adamantite Francesca
+tick anima/31/2/Dispelling Arrow
+tick anima/31/2/Kingcake
+tick anima/31/2/Titanium Alloy Mirror
+tick anima/31/2/Unidentifiable Bone
+tick anima/31/2/Unidentifiable Ore
+tick anima/31/2/Unidentifiable Seeds
+tick anima/31/2/Unidentifiable Shell
+tick anima/31/3/Aether Oil
+tick anima/31/4/Crystal Sand
+tick anima/31/4/Treatments done
+tick anima/31/4/Umbrite
+tick anima/31/5/Singing Cluster
+tick anima/31/6/Aetheric density
+tick anima/31/6/Pneumite
+tick anima/31/6/Three dungeons on the weapon job
+tick anima/31/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/31/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/31/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/31/7/Archaic Enchanted Ink
+tick anima/31/7/Twelve trials in four groups
+tick anima/31/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/31/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/31/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/31/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/31/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/31/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/31/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/31/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/31/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/31/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/31/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/31/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/32/0/Luminous Earth Crystal
+tick anima/32/0/Luminous Fire Crystal
+tick anima/32/0/Luminous Ice Crystal
+tick anima/32/0/Luminous Lightning Crystal
+tick anima/32/0/Luminous Water Crystal
+tick anima/32/0/Luminous Wind Crystal
+tick anima/32/1/Ten dungeons in order
+tick anima/32/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/32/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/32/1/Ten dungeons in order/Snowcloak
+tick anima/32/1/Ten dungeons in order/Sohm Al
+tick anima/32/1/Ten dungeons in order/The Aery
+tick anima/32/1/Ten dungeons in order/The Dusk Vigil
+tick anima/32/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/32/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/32/1/Ten dungeons in order/The Vault
+tick anima/32/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/32/2/Adamantite Francesca
+tick anima/32/2/Dispelling Arrow
+tick anima/32/2/Kingcake
+tick anima/32/2/Titanium Alloy Mirror
+tick anima/32/2/Unidentifiable Bone
+tick anima/32/2/Unidentifiable Ore
+tick anima/32/2/Unidentifiable Seeds
+tick anima/32/2/Unidentifiable Shell
+tick anima/32/3/Aether Oil
+tick anima/32/4/Crystal Sand
+tick anima/32/4/Treatments done
+tick anima/32/4/Umbrite
+tick anima/32/5/Singing Cluster
+tick anima/32/6/Aetheric density
+tick anima/32/6/Pneumite
+tick anima/32/6/Three dungeons on the weapon job
+tick anima/32/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/32/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/32/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/32/7/Archaic Enchanted Ink
+tick anima/32/7/Twelve trials in four groups
+tick anima/32/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/32/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/32/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/32/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/32/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/32/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/32/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/32/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/32/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/32/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/32/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/32/7/Twelve trials in four groups/Thornmarch (Hard)
+tick anima/33/0/Luminous Earth Crystal
+tick anima/33/0/Luminous Fire Crystal
+tick anima/33/0/Luminous Ice Crystal
+tick anima/33/0/Luminous Lightning Crystal
+tick anima/33/0/Luminous Water Crystal
+tick anima/33/0/Luminous Wind Crystal
+tick anima/33/1/Ten dungeons in order
+tick anima/33/1/Ten dungeons in order/Amdapor Keep (Hard)
+tick anima/33/1/Ten dungeons in order/Sastasha (Hard)
+tick anima/33/1/Ten dungeons in order/Snowcloak
+tick anima/33/1/Ten dungeons in order/Sohm Al
+tick anima/33/1/Ten dungeons in order/The Aery
+tick anima/33/1/Ten dungeons in order/The Dusk Vigil
+tick anima/33/1/Ten dungeons in order/The Keeper of the Lake
+tick anima/33/1/Ten dungeons in order/The Sunken Temple of Qarn (Hard)
+tick anima/33/1/Ten dungeons in order/The Vault
+tick anima/33/1/Ten dungeons in order/The Wanderer's Palace (Hard)
+tick anima/33/2/Adamantite Francesca
+tick anima/33/2/Dispelling Arrow
+tick anima/33/2/Kingcake
+tick anima/33/2/Titanium Alloy Mirror
+tick anima/33/2/Unidentifiable Bone
+tick anima/33/2/Unidentifiable Ore
+tick anima/33/2/Unidentifiable Seeds
+tick anima/33/2/Unidentifiable Shell
+tick anima/33/3/Aether Oil
+tick anima/33/4/Crystal Sand
+tick anima/33/4/Treatments done
+tick anima/33/4/Umbrite
+tick anima/33/5/Singing Cluster
+tick anima/33/6/Aetheric density
+tick anima/33/6/Pneumite
+tick anima/33/6/Three dungeons on the weapon job
+tick anima/33/6/Three dungeons on the weapon job/Sohm Al (Hard)
+tick anima/33/6/Three dungeons on the weapon job/The Great Gubal Library (Hard)
+tick anima/33/6/Three dungeons on the weapon job/The Lost City of Amdapor (Hard)
+tick anima/33/7/Archaic Enchanted Ink
+tick anima/33/7/Twelve trials in four groups
+tick anima/33/7/Twelve trials in four groups/Containment Bay P1T6
+tick anima/33/7/Twelve trials in four groups/Containment Bay S1T7
+tick anima/33/7/Twelve trials in four groups/Containment Bay Z1T9
+tick anima/33/7/Twelve trials in four groups/The Akh Afah Amphitheatre (Hard)
+tick anima/33/7/Twelve trials in four groups/The Bowl of Embers (Hard)
+tick anima/33/7/Twelve trials in four groups/The Howling Eye (Hard)
+tick anima/33/7/Twelve trials in four groups/The Limitless Blue (Hard)
+tick anima/33/7/Twelve trials in four groups/The Navel (Hard)
+tick anima/33/7/Twelve trials in four groups/The Striking Tree (Hard)
+tick anima/33/7/Twelve trials in four groups/The Whorleater (Hard)
+tick anima/33/7/Twelve trials in four groups/Thok ast Thok (Hard)
+tick anima/33/7/Twelve trials in four groups/Thornmarch (Hard)
+tick eureka/0/0/And We Shall Call It Eureka
+tick eureka/0/11/And We Shall Call It Hydatos
+tick eureka/0/5/And We Shall Call It Pagos
+tick eureka/0/8/And We Shall Call It Pyros
+tick eureka/19/0/Antiquated weapon
+tick eureka/19/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/19/1/Protean Crystal
+tick eureka/19/10/30 logos actions recorded
+tick eureka/19/10/Penthesilea's Flame
+tick eureka/19/10/Pyros Crystal
+tick eureka/19/11/Hydatos Crystal
+tick eureka/19/12/Hydatos Crystal
+tick eureka/19/13/Hydatos Crystal
+tick eureka/19/14/Crystalline Scale
+tick eureka/19/14/Hydatos Crystal
+tick eureka/19/15/Eureka Fragment
+tick eureka/19/2/Protean Crystal
+tick eureka/19/3/Protean Crystal
+tick eureka/19/4/Pazuzu's Feather
+tick eureka/19/5/Frosted Protean Crystal
+tick eureka/19/6/Frosted Protean Crystal
+tick eureka/19/6/Pagos Crystal
+tick eureka/19/7/Frosted Protean Crystal
+tick eureka/19/7/Louhi's Ice
+tick eureka/19/8/10 logos actions recorded
+tick eureka/19/8/Pyros Crystal
+tick eureka/19/9/20 logos actions recorded
+tick eureka/19/9/Pyros Crystal
+tick eureka/20/0/Antiquated weapon
+tick eureka/20/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/20/1/Protean Crystal
+tick eureka/20/10/30 logos actions recorded
+tick eureka/20/10/Penthesilea's Flame
+tick eureka/20/10/Pyros Crystal
+tick eureka/20/11/Hydatos Crystal
+tick eureka/20/12/Hydatos Crystal
+tick eureka/20/13/Hydatos Crystal
+tick eureka/20/14/Crystalline Scale
+tick eureka/20/14/Hydatos Crystal
+tick eureka/20/15/Eureka Fragment
+tick eureka/20/2/Protean Crystal
+tick eureka/20/3/Protean Crystal
+tick eureka/20/4/Pazuzu's Feather
+tick eureka/20/5/Frosted Protean Crystal
+tick eureka/20/6/Frosted Protean Crystal
+tick eureka/20/6/Pagos Crystal
+tick eureka/20/7/Frosted Protean Crystal
+tick eureka/20/7/Louhi's Ice
+tick eureka/20/8/10 logos actions recorded
+tick eureka/20/8/Pyros Crystal
+tick eureka/20/9/20 logos actions recorded
+tick eureka/20/9/Pyros Crystal
+tick eureka/21/0/Antiquated weapon
+tick eureka/21/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/21/1/Protean Crystal
+tick eureka/21/10/30 logos actions recorded
+tick eureka/21/10/Penthesilea's Flame
+tick eureka/21/10/Pyros Crystal
+tick eureka/21/11/Hydatos Crystal
+tick eureka/21/12/Hydatos Crystal
+tick eureka/21/13/Hydatos Crystal
+tick eureka/21/14/Crystalline Scale
+tick eureka/21/14/Hydatos Crystal
+tick eureka/21/15/Eureka Fragment
+tick eureka/21/2/Protean Crystal
+tick eureka/21/3/Protean Crystal
+tick eureka/21/4/Pazuzu's Feather
+tick eureka/21/5/Frosted Protean Crystal
+tick eureka/21/6/Frosted Protean Crystal
+tick eureka/21/6/Pagos Crystal
+tick eureka/21/7/Frosted Protean Crystal
+tick eureka/21/7/Louhi's Ice
+tick eureka/21/8/10 logos actions recorded
+tick eureka/21/8/Pyros Crystal
+tick eureka/21/9/20 logos actions recorded
+tick eureka/21/9/Pyros Crystal
+tick eureka/22/0/Antiquated weapon
+tick eureka/22/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/22/1/Protean Crystal
+tick eureka/22/10/30 logos actions recorded
+tick eureka/22/10/Penthesilea's Flame
+tick eureka/22/10/Pyros Crystal
+tick eureka/22/11/Hydatos Crystal
+tick eureka/22/12/Hydatos Crystal
+tick eureka/22/13/Hydatos Crystal
+tick eureka/22/14/Crystalline Scale
+tick eureka/22/14/Hydatos Crystal
+tick eureka/22/15/Eureka Fragment
+tick eureka/22/2/Protean Crystal
+tick eureka/22/3/Protean Crystal
+tick eureka/22/4/Pazuzu's Feather
+tick eureka/22/5/Frosted Protean Crystal
+tick eureka/22/6/Frosted Protean Crystal
+tick eureka/22/6/Pagos Crystal
+tick eureka/22/7/Frosted Protean Crystal
+tick eureka/22/7/Louhi's Ice
+tick eureka/22/8/10 logos actions recorded
+tick eureka/22/8/Pyros Crystal
+tick eureka/22/9/20 logos actions recorded
+tick eureka/22/9/Pyros Crystal
+tick eureka/23/0/Antiquated weapon
+tick eureka/23/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/23/1/Protean Crystal
+tick eureka/23/10/30 logos actions recorded
+tick eureka/23/10/Penthesilea's Flame
+tick eureka/23/10/Pyros Crystal
+tick eureka/23/11/Hydatos Crystal
+tick eureka/23/12/Hydatos Crystal
+tick eureka/23/13/Hydatos Crystal
+tick eureka/23/14/Crystalline Scale
+tick eureka/23/14/Hydatos Crystal
+tick eureka/23/15/Eureka Fragment
+tick eureka/23/2/Protean Crystal
+tick eureka/23/3/Protean Crystal
+tick eureka/23/4/Pazuzu's Feather
+tick eureka/23/5/Frosted Protean Crystal
+tick eureka/23/6/Frosted Protean Crystal
+tick eureka/23/6/Pagos Crystal
+tick eureka/23/7/Frosted Protean Crystal
+tick eureka/23/7/Louhi's Ice
+tick eureka/23/8/10 logos actions recorded
+tick eureka/23/8/Pyros Crystal
+tick eureka/23/9/20 logos actions recorded
+tick eureka/23/9/Pyros Crystal
+tick eureka/24/0/Antiquated weapon
+tick eureka/24/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/24/1/Protean Crystal
+tick eureka/24/10/30 logos actions recorded
+tick eureka/24/10/Penthesilea's Flame
+tick eureka/24/10/Pyros Crystal
+tick eureka/24/11/Hydatos Crystal
+tick eureka/24/12/Hydatos Crystal
+tick eureka/24/13/Hydatos Crystal
+tick eureka/24/14/Crystalline Scale
+tick eureka/24/14/Hydatos Crystal
+tick eureka/24/15/Eureka Fragment
+tick eureka/24/2/Protean Crystal
+tick eureka/24/3/Protean Crystal
+tick eureka/24/4/Pazuzu's Feather
+tick eureka/24/5/Frosted Protean Crystal
+tick eureka/24/6/Frosted Protean Crystal
+tick eureka/24/6/Pagos Crystal
+tick eureka/24/7/Frosted Protean Crystal
+tick eureka/24/7/Louhi's Ice
+tick eureka/24/8/10 logos actions recorded
+tick eureka/24/8/Pyros Crystal
+tick eureka/24/9/20 logos actions recorded
+tick eureka/24/9/Pyros Crystal
+tick eureka/25/0/Antiquated weapon
+tick eureka/25/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/25/1/Protean Crystal
+tick eureka/25/10/30 logos actions recorded
+tick eureka/25/10/Penthesilea's Flame
+tick eureka/25/10/Pyros Crystal
+tick eureka/25/11/Hydatos Crystal
+tick eureka/25/12/Hydatos Crystal
+tick eureka/25/13/Hydatos Crystal
+tick eureka/25/14/Crystalline Scale
+tick eureka/25/14/Hydatos Crystal
+tick eureka/25/15/Eureka Fragment
+tick eureka/25/2/Protean Crystal
+tick eureka/25/3/Protean Crystal
+tick eureka/25/4/Pazuzu's Feather
+tick eureka/25/5/Frosted Protean Crystal
+tick eureka/25/6/Frosted Protean Crystal
+tick eureka/25/6/Pagos Crystal
+tick eureka/25/7/Frosted Protean Crystal
+tick eureka/25/7/Louhi's Ice
+tick eureka/25/8/10 logos actions recorded
+tick eureka/25/8/Pyros Crystal
+tick eureka/25/9/20 logos actions recorded
+tick eureka/25/9/Pyros Crystal
+tick eureka/27/0/Antiquated weapon
+tick eureka/27/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/27/1/Protean Crystal
+tick eureka/27/10/30 logos actions recorded
+tick eureka/27/10/Penthesilea's Flame
+tick eureka/27/10/Pyros Crystal
+tick eureka/27/11/Hydatos Crystal
+tick eureka/27/12/Hydatos Crystal
+tick eureka/27/13/Hydatos Crystal
+tick eureka/27/14/Crystalline Scale
+tick eureka/27/14/Hydatos Crystal
+tick eureka/27/15/Eureka Fragment
+tick eureka/27/2/Protean Crystal
+tick eureka/27/3/Protean Crystal
+tick eureka/27/4/Pazuzu's Feather
+tick eureka/27/5/Frosted Protean Crystal
+tick eureka/27/6/Frosted Protean Crystal
+tick eureka/27/6/Pagos Crystal
+tick eureka/27/7/Frosted Protean Crystal
+tick eureka/27/7/Louhi's Ice
+tick eureka/27/8/10 logos actions recorded
+tick eureka/27/8/Pyros Crystal
+tick eureka/27/9/20 logos actions recorded
+tick eureka/27/9/Pyros Crystal
+tick eureka/28/0/Antiquated weapon
+tick eureka/28/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/28/1/Protean Crystal
+tick eureka/28/10/30 logos actions recorded
+tick eureka/28/10/Penthesilea's Flame
+tick eureka/28/10/Pyros Crystal
+tick eureka/28/11/Hydatos Crystal
+tick eureka/28/12/Hydatos Crystal
+tick eureka/28/13/Hydatos Crystal
+tick eureka/28/14/Crystalline Scale
+tick eureka/28/14/Hydatos Crystal
+tick eureka/28/15/Eureka Fragment
+tick eureka/28/2/Protean Crystal
+tick eureka/28/3/Protean Crystal
+tick eureka/28/4/Pazuzu's Feather
+tick eureka/28/5/Frosted Protean Crystal
+tick eureka/28/6/Frosted Protean Crystal
+tick eureka/28/6/Pagos Crystal
+tick eureka/28/7/Frosted Protean Crystal
+tick eureka/28/7/Louhi's Ice
+tick eureka/28/8/10 logos actions recorded
+tick eureka/28/8/Pyros Crystal
+tick eureka/28/9/20 logos actions recorded
+tick eureka/28/9/Pyros Crystal
+tick eureka/30/0/Antiquated weapon
+tick eureka/30/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/30/1/Protean Crystal
+tick eureka/30/10/30 logos actions recorded
+tick eureka/30/10/Penthesilea's Flame
+tick eureka/30/10/Pyros Crystal
+tick eureka/30/11/Hydatos Crystal
+tick eureka/30/12/Hydatos Crystal
+tick eureka/30/13/Hydatos Crystal
+tick eureka/30/14/Crystalline Scale
+tick eureka/30/14/Hydatos Crystal
+tick eureka/30/15/Eureka Fragment
+tick eureka/30/2/Protean Crystal
+tick eureka/30/3/Protean Crystal
+tick eureka/30/4/Pazuzu's Feather
+tick eureka/30/5/Frosted Protean Crystal
+tick eureka/30/6/Frosted Protean Crystal
+tick eureka/30/6/Pagos Crystal
+tick eureka/30/7/Frosted Protean Crystal
+tick eureka/30/7/Louhi's Ice
+tick eureka/30/8/10 logos actions recorded
+tick eureka/30/8/Pyros Crystal
+tick eureka/30/9/20 logos actions recorded
+tick eureka/30/9/Pyros Crystal
+tick eureka/31/0/Antiquated weapon
+tick eureka/31/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/31/1/Protean Crystal
+tick eureka/31/10/30 logos actions recorded
+tick eureka/31/10/Penthesilea's Flame
+tick eureka/31/10/Pyros Crystal
+tick eureka/31/11/Hydatos Crystal
+tick eureka/31/12/Hydatos Crystal
+tick eureka/31/13/Hydatos Crystal
+tick eureka/31/14/Crystalline Scale
+tick eureka/31/14/Hydatos Crystal
+tick eureka/31/15/Eureka Fragment
+tick eureka/31/2/Protean Crystal
+tick eureka/31/3/Protean Crystal
+tick eureka/31/4/Pazuzu's Feather
+tick eureka/31/5/Frosted Protean Crystal
+tick eureka/31/6/Frosted Protean Crystal
+tick eureka/31/6/Pagos Crystal
+tick eureka/31/7/Frosted Protean Crystal
+tick eureka/31/7/Louhi's Ice
+tick eureka/31/8/10 logos actions recorded
+tick eureka/31/8/Pyros Crystal
+tick eureka/31/9/20 logos actions recorded
+tick eureka/31/9/Pyros Crystal
+tick eureka/32/0/Antiquated weapon
+tick eureka/32/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/32/1/Protean Crystal
+tick eureka/32/10/30 logos actions recorded
+tick eureka/32/10/Penthesilea's Flame
+tick eureka/32/10/Pyros Crystal
+tick eureka/32/11/Hydatos Crystal
+tick eureka/32/12/Hydatos Crystal
+tick eureka/32/13/Hydatos Crystal
+tick eureka/32/14/Crystalline Scale
+tick eureka/32/14/Hydatos Crystal
+tick eureka/32/15/Eureka Fragment
+tick eureka/32/2/Protean Crystal
+tick eureka/32/3/Protean Crystal
+tick eureka/32/4/Pazuzu's Feather
+tick eureka/32/5/Frosted Protean Crystal
+tick eureka/32/6/Frosted Protean Crystal
+tick eureka/32/6/Pagos Crystal
+tick eureka/32/7/Frosted Protean Crystal
+tick eureka/32/7/Louhi's Ice
+tick eureka/32/8/10 logos actions recorded
+tick eureka/32/8/Pyros Crystal
+tick eureka/32/9/20 logos actions recorded
+tick eureka/32/9/Pyros Crystal
+tick eureka/33/0/Antiquated weapon
+tick eureka/33/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/33/1/Protean Crystal
+tick eureka/33/10/30 logos actions recorded
+tick eureka/33/10/Penthesilea's Flame
+tick eureka/33/10/Pyros Crystal
+tick eureka/33/11/Hydatos Crystal
+tick eureka/33/12/Hydatos Crystal
+tick eureka/33/13/Hydatos Crystal
+tick eureka/33/14/Crystalline Scale
+tick eureka/33/14/Hydatos Crystal
+tick eureka/33/15/Eureka Fragment
+tick eureka/33/2/Protean Crystal
+tick eureka/33/3/Protean Crystal
+tick eureka/33/4/Pazuzu's Feather
+tick eureka/33/5/Frosted Protean Crystal
+tick eureka/33/6/Frosted Protean Crystal
+tick eureka/33/6/Pagos Crystal
+tick eureka/33/7/Frosted Protean Crystal
+tick eureka/33/7/Louhi's Ice
+tick eureka/33/8/10 logos actions recorded
+tick eureka/33/8/Pyros Crystal
+tick eureka/33/9/20 logos actions recorded
+tick eureka/33/9/Pyros Crystal
+tick eureka/34/0/Antiquated weapon
+tick eureka/34/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/34/1/Protean Crystal
+tick eureka/34/10/30 logos actions recorded
+tick eureka/34/10/Penthesilea's Flame
+tick eureka/34/10/Pyros Crystal
+tick eureka/34/11/Hydatos Crystal
+tick eureka/34/12/Hydatos Crystal
+tick eureka/34/13/Hydatos Crystal
+tick eureka/34/14/Crystalline Scale
+tick eureka/34/14/Hydatos Crystal
+tick eureka/34/15/Eureka Fragment
+tick eureka/34/2/Protean Crystal
+tick eureka/34/3/Protean Crystal
+tick eureka/34/4/Pazuzu's Feather
+tick eureka/34/5/Frosted Protean Crystal
+tick eureka/34/6/Frosted Protean Crystal
+tick eureka/34/6/Pagos Crystal
+tick eureka/34/7/Frosted Protean Crystal
+tick eureka/34/7/Louhi's Ice
+tick eureka/34/8/10 logos actions recorded
+tick eureka/34/8/Pyros Crystal
+tick eureka/34/9/20 logos actions recorded
+tick eureka/34/9/Pyros Crystal
+tick eureka/35/0/Antiquated weapon
+tick eureka/35/0/Antiquated weapon/Finish the level 70 job quest, or rebuy it from a Calamity Salvager
+tick eureka/35/1/Protean Crystal
+tick eureka/35/10/30 logos actions recorded
+tick eureka/35/10/Penthesilea's Flame
+tick eureka/35/10/Pyros Crystal
+tick eureka/35/11/Hydatos Crystal
+tick eureka/35/12/Hydatos Crystal
+tick eureka/35/13/Hydatos Crystal
+tick eureka/35/14/Crystalline Scale
+tick eureka/35/14/Hydatos Crystal
+tick eureka/35/15/Eureka Fragment
+tick eureka/35/2/Protean Crystal
+tick eureka/35/3/Protean Crystal
+tick eureka/35/4/Pazuzu's Feather
+tick eureka/35/5/Frosted Protean Crystal
+tick eureka/35/6/Frosted Protean Crystal
+tick eureka/35/6/Pagos Crystal
+tick eureka/35/7/Frosted Protean Crystal
+tick eureka/35/7/Louhi's Ice
+tick eureka/35/8/10 logos actions recorded
+tick eureka/35/8/Pyros Crystal
+tick eureka/35/9/20 logos actions recorded
+tick eureka/35/9/Pyros Crystal
+tick manderville/0/0/The Imperfect Gentleman
+tick manderville/0/1/Generational Bonding
+tick manderville/0/2/Not from Around Here
+tick manderville/0/3/Gentlemen at Heart
+tick manderville/19/0/Manderium Meteorite
+tick manderville/19/1/Complementary Chondrite
+tick manderville/19/2/Amplifying Achondrite
+tick manderville/19/3/Cosmic Crystallite
+tick manderville/20/0/Manderium Meteorite
+tick manderville/20/1/Complementary Chondrite
+tick manderville/20/2/Amplifying Achondrite
+tick manderville/20/3/Cosmic Crystallite
+tick manderville/21/0/Manderium Meteorite
+tick manderville/21/1/Complementary Chondrite
+tick manderville/21/2/Amplifying Achondrite
+tick manderville/21/3/Cosmic Crystallite
+tick manderville/22/0/Manderium Meteorite
+tick manderville/22/1/Complementary Chondrite
+tick manderville/22/2/Amplifying Achondrite
+tick manderville/22/3/Cosmic Crystallite
+tick manderville/23/0/Manderium Meteorite
+tick manderville/23/1/Complementary Chondrite
+tick manderville/23/2/Amplifying Achondrite
+tick manderville/23/3/Cosmic Crystallite
+tick manderville/24/0/Manderium Meteorite
+tick manderville/24/1/Complementary Chondrite
+tick manderville/24/2/Amplifying Achondrite
+tick manderville/24/3/Cosmic Crystallite
+tick manderville/25/0/Manderium Meteorite
+tick manderville/25/1/Complementary Chondrite
+tick manderville/25/2/Amplifying Achondrite
+tick manderville/25/3/Cosmic Crystallite
+tick manderville/27/0/Manderium Meteorite
+tick manderville/27/1/Complementary Chondrite
+tick manderville/27/2/Amplifying Achondrite
+tick manderville/27/3/Cosmic Crystallite
+tick manderville/28/0/Manderium Meteorite
+tick manderville/28/1/Complementary Chondrite
+tick manderville/28/2/Amplifying Achondrite
+tick manderville/28/3/Cosmic Crystallite
+tick manderville/30/0/Manderium Meteorite
+tick manderville/30/1/Complementary Chondrite
+tick manderville/30/2/Amplifying Achondrite
+tick manderville/30/3/Cosmic Crystallite
+tick manderville/31/0/Manderium Meteorite
+tick manderville/31/1/Complementary Chondrite
+tick manderville/31/2/Amplifying Achondrite
+tick manderville/31/3/Cosmic Crystallite
+tick manderville/32/0/Manderium Meteorite
+tick manderville/32/1/Complementary Chondrite
+tick manderville/32/2/Amplifying Achondrite
+tick manderville/32/3/Cosmic Crystallite
+tick manderville/33/0/Manderium Meteorite
+tick manderville/33/1/Complementary Chondrite
+tick manderville/33/2/Amplifying Achondrite
+tick manderville/33/3/Cosmic Crystallite
+tick manderville/34/0/Manderium Meteorite
+tick manderville/34/1/Complementary Chondrite
+tick manderville/34/2/Amplifying Achondrite
+tick manderville/34/3/Cosmic Crystallite
+tick manderville/35/0/Manderium Meteorite
+tick manderville/35/1/Complementary Chondrite
+tick manderville/35/2/Amplifying Achondrite
+tick manderville/35/3/Cosmic Crystallite
+tick manderville/37/0/Manderium Meteorite
+tick manderville/37/1/Complementary Chondrite
+tick manderville/37/2/Amplifying Achondrite
+tick manderville/37/3/Cosmic Crystallite
+tick manderville/38/0/Manderium Meteorite
+tick manderville/38/1/Complementary Chondrite
+tick manderville/38/2/Amplifying Achondrite
+tick manderville/38/3/Cosmic Crystallite
+tick manderville/39/0/Manderium Meteorite
+tick manderville/39/1/Complementary Chondrite
+tick manderville/39/2/Amplifying Achondrite
+tick manderville/39/3/Cosmic Crystallite
+tick manderville/40/0/Manderium Meteorite
+tick manderville/40/1/Complementary Chondrite
+tick manderville/40/2/Amplifying Achondrite
+tick manderville/40/3/Cosmic Crystallite
+tick phantom/0/0/Arcane Artistry
+tick phantom/0/0/Azurite Demiatma
+tick phantom/0/0/Caput Mortuum Demiatma
+tick phantom/0/0/Malachite Demiatma
+tick phantom/0/0/One Last Hurrah
+tick phantom/0/0/Orpiment Demiatma
+tick phantom/0/0/Realgar Demiatma
+tick phantom/0/0/The Phantom Village
+tick phantom/0/0/Unfamiliar Territory
+tick phantom/0/0/Verdigris Demiatma
+tick phantom/0/1/Aether, Aether, Everywhere
+tick phantom/0/1/Blue aetherwell
+tick phantom/0/1/Green aetherwell
+tick phantom/0/1/Keeping the Old Ways Alive
+tick phantom/0/1/Red aetherwell
+tick phantom/0/1/Rroneek Glue
+tick phantom/0/1/Synthetic Dark Matter Alpha
+tick phantom/0/1/Synthetic Dark Matter Beta
+tick phantom/0/1/Synthetic Dark Matter Gamma
+tick phantom/0/1/Ut'ohmu Siderite
+tick phantom/0/1/Yellow aetherwell
+tick phantom/0/2/Aspected Aether Agglomerate
+tick phantom/0/2/Aspected Aetherocatalyst
+tick phantom/0/2/Aspected Aetheroconductor
+tick phantom/0/2/Crystal Paste
+tick phantom/0/2/In Pursuit of Perfection
+tick phantom/0/2/Timeworn Techniques
+tick phantom/0/2/Umbral Clay
+tick phantom/0/3/Ancestral Alloy Ingot
+tick phantom/0/3/Ascendant Twine
+tick phantom/0/3/Majestic Polish
+tick phantom/0/3/Monarch Whetstone
+tick phantom/0/3/Phantom Dispeller α
+tick phantom/0/3/Phantom Dispeller β
+tick phantom/0/3/Phantom Dispeller γ
+tick phantom/0/3/Phantoms to Fillet
+tick phantom/0/3/Under No Illusion
+tick phantom/0/4/Alliance raids
+tick phantom/0/4/Alliance raids/Jeuno: The First Walk
+tick phantom/0/4/Alliance raids/San d'Oria: The Second Walk
+tick phantom/0/4/Alliance raids/Windurst: The Third Walk
+tick phantom/0/4/Expert dungeons
+tick phantom/0/4/Expert dungeons/Alexandria
+tick phantom/0/4/Expert dungeons/Mistwake
+tick phantom/0/4/Expert dungeons/Tender Valley
+tick phantom/0/4/Expert dungeons/The Clyteum
+tick phantom/0/4/Expert dungeons/The Meso Terminal
+tick phantom/0/4/Expert dungeons/The Strayborough Deadwalk
+tick phantom/0/4/Expert dungeons/The Underkeep
+tick phantom/0/4/Expert dungeons/Yuweyawata Field Station
+tick phantom/0/4/Leveling dungeons
+tick phantom/0/4/Leveling dungeons/Ihuykatumu
+tick phantom/0/4/Leveling dungeons/Origenics
+tick phantom/0/4/Leveling dungeons/The Skydeep Cenote
+tick phantom/0/4/Leveling dungeons/Vanguard
+tick phantom/0/4/Leveling dungeons/Worqor Zormor
+tick phantom/0/4/Overworld memories
+tick phantom/0/4/Overworld memories/Heritage Found: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Heritage Found: cauahealoa, katobleps, gomphotherium, woolback
+tick phantom/0/4/Overworld memories/Kozama'uka: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Kozama'uka: uolon, ocelot, paper wasp, lesser apollyon
+tick phantom/0/4/Overworld memories/Living Memory: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Living Memory: acrocat, matchlock scorpion, everlasting yew, fluid soul
+tick phantom/0/4/Overworld memories/Shaaloani: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Shaaloani: tumbleclaw, ceratoraptor, rroneek, nopalitender
+tick phantom/0/4/Overworld memories/Urqopacha: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Urqopacha: Turali ratel, megamaguey, longjaw, Chirwagur engraver
+tick phantom/0/4/Overworld memories/Yak T'el: 5 gold FATEs
+tick phantom/0/4/Overworld memories/Yak T'el: vawtsaral br'aax, t'ohsoq, branchbearer, blue leafkin
+tick phantom/0/4/The Arcadion
+tick phantom/0/4/The Arcadion/AAC Cruiserweight M1
+tick phantom/0/4/The Arcadion/AAC Cruiserweight M2
+tick phantom/0/4/The Arcadion/AAC Cruiserweight M3
+tick phantom/0/4/The Arcadion/AAC Cruiserweight M4
+tick phantom/0/4/The Arcadion/AAC Heavyweight M1
+tick phantom/0/4/The Arcadion/AAC Heavyweight M2
+tick phantom/0/4/The Arcadion/AAC Heavyweight M3
+tick phantom/0/4/The Arcadion/AAC Heavyweight M4
+tick phantom/0/4/The Arcadion/AAC Light-heavyweight M1
+tick phantom/0/4/The Arcadion/AAC Light-heavyweight M2
+tick phantom/0/4/The Arcadion/AAC Light-heavyweight M3
+tick phantom/0/4/The Arcadion/AAC Light-heavyweight M4
+tick phantom/0/4/Trials
+tick phantom/0/4/Trials/Everkeep
+tick phantom/0/4/Trials/Hell on Rails
+tick phantom/0/4/Trials/Recollection
+tick phantom/0/4/Trials/The Ageless Necropolis
+tick phantom/0/4/Trials/The Interphos
+tick phantom/0/4/Trials/The Unmaking
+tick phantom/0/4/Trials/Worqor Lar Dor
+tick phantom/19/0/Arcanite
+tick phantom/19/1/Waxing Arcanite
+tick phantom/19/2/Waning Arcanite
+tick phantom/19/3/Ecliptic Arcanite
+tick phantom/20/0/Arcanite
+tick phantom/20/1/Waxing Arcanite
+tick phantom/20/2/Waning Arcanite
+tick phantom/20/3/Ecliptic Arcanite
+tick phantom/21/0/Arcanite
+tick phantom/21/1/Waxing Arcanite
+tick phantom/21/2/Waning Arcanite
+tick phantom/21/3/Ecliptic Arcanite
+tick phantom/22/0/Arcanite
+tick phantom/22/1/Waxing Arcanite
+tick phantom/22/2/Waning Arcanite
+tick phantom/22/3/Ecliptic Arcanite
+tick phantom/23/0/Arcanite
+tick phantom/23/1/Waxing Arcanite
+tick phantom/23/2/Waning Arcanite
+tick phantom/23/3/Ecliptic Arcanite
+tick phantom/24/0/Arcanite
+tick phantom/24/1/Waxing Arcanite
+tick phantom/24/2/Waning Arcanite
+tick phantom/24/3/Ecliptic Arcanite
+tick phantom/25/0/Arcanite
+tick phantom/25/1/Waxing Arcanite
+tick phantom/25/2/Waning Arcanite
+tick phantom/25/3/Ecliptic Arcanite
+tick phantom/27/0/Arcanite
+tick phantom/27/1/Waxing Arcanite
+tick phantom/27/2/Waning Arcanite
+tick phantom/27/3/Ecliptic Arcanite
+tick phantom/28/0/Arcanite
+tick phantom/28/1/Waxing Arcanite
+tick phantom/28/2/Waning Arcanite
+tick phantom/28/3/Ecliptic Arcanite
+tick phantom/30/0/Arcanite
+tick phantom/30/1/Waxing Arcanite
+tick phantom/30/2/Waning Arcanite
+tick phantom/30/3/Ecliptic Arcanite
+tick phantom/31/0/Arcanite
+tick phantom/31/1/Waxing Arcanite
+tick phantom/31/2/Waning Arcanite
+tick phantom/31/3/Ecliptic Arcanite
+tick phantom/32/0/Arcanite
+tick phantom/32/1/Waxing Arcanite
+tick phantom/32/2/Waning Arcanite
+tick phantom/32/3/Ecliptic Arcanite
+tick phantom/33/0/Arcanite
+tick phantom/33/1/Waxing Arcanite
+tick phantom/33/2/Waning Arcanite
+tick phantom/33/3/Ecliptic Arcanite
+tick phantom/34/0/Arcanite
+tick phantom/34/1/Waxing Arcanite
+tick phantom/34/2/Waning Arcanite
+tick phantom/34/3/Ecliptic Arcanite
+tick phantom/35/0/Arcanite
+tick phantom/35/1/Waxing Arcanite
+tick phantom/35/2/Waning Arcanite
+tick phantom/35/3/Ecliptic Arcanite
+tick phantom/37/0/Arcanite
+tick phantom/37/1/Waxing Arcanite
+tick phantom/37/2/Waning Arcanite
+tick phantom/37/3/Ecliptic Arcanite
+tick phantom/38/0/Arcanite
+tick phantom/38/1/Waxing Arcanite
+tick phantom/38/2/Waning Arcanite
+tick phantom/38/3/Ecliptic Arcanite
+tick phantom/39/0/Arcanite
+tick phantom/39/1/Waxing Arcanite
+tick phantom/39/2/Waning Arcanite
+tick phantom/39/3/Ecliptic Arcanite
+tick phantom/40/0/Arcanite
+tick phantom/40/1/Waxing Arcanite
+tick phantom/40/2/Waning Arcanite
+tick phantom/40/3/Ecliptic Arcanite
+tick phantom/41/0/Arcanite
+tick phantom/41/1/Waxing Arcanite
+tick phantom/41/2/Waning Arcanite
+tick phantom/41/3/Ecliptic Arcanite
+tick phantom/42/0/Arcanite
+tick phantom/42/1/Waxing Arcanite
+tick phantom/42/2/Waning Arcanite
+tick phantom/42/3/Ecliptic Arcanite
+tick resistance/0/0/Fire in the Forge
+tick resistance/0/0/Hail to the Queen
+tick resistance/0/0/Path to the Past
+tick resistance/0/0/The Bozja Incident
+tick resistance/0/1/A Sober Proposal
+tick resistance/0/1/Where Eagles Nest
+tick resistance/0/3/A Sign of What's to Come
+tick resistance/0/3/Fit for a Queen
+tick resistance/0/3/In the Queen's Image
+tick resistance/0/4/Haunting Memory of the Dying
+tick resistance/0/4/The Resistance Remembers
+tick resistance/0/4/Vexatious Memory of the Dying
+tick resistance/0/5/A Day in the Life: Battles for the Realm
+tick resistance/0/5/A Day in the Life: Beyond the Rift
+tick resistance/0/5/A Done Deal
+tick resistance/0/5/A New Playing Field
+tick resistance/0/5/Bleak Memory of the Dying
+tick resistance/0/5/Compact Axle
+tick resistance/0/5/Compact Spring
+tick resistance/0/5/Lurid Memory of the Dying
+tick resistance/0/5/What Dreams Are Made Of
+tick resistance/19/0/Thavnairian Scalepowder
+tick resistance/19/1/Harrowing Memory of the Dying
+tick resistance/19/1/Sorrowful Memory of the Dying
+tick resistance/19/1/Tortured Memory of the Dying
+tick resistance/19/2/Bitter Memory of the Dying
+tick resistance/19/3/Loathsome Memory of the Dying
+tick resistance/19/4/Timeworn Artifact
+tick resistance/19/5/Raw Emotion
+tick resistance/20/0/Thavnairian Scalepowder
+tick resistance/20/1/Harrowing Memory of the Dying
+tick resistance/20/1/Sorrowful Memory of the Dying
+tick resistance/20/1/Tortured Memory of the Dying
+tick resistance/20/2/Bitter Memory of the Dying
+tick resistance/20/3/Loathsome Memory of the Dying
+tick resistance/20/4/Timeworn Artifact
+tick resistance/20/5/Raw Emotion
+tick resistance/21/0/Thavnairian Scalepowder
+tick resistance/21/1/Harrowing Memory of the Dying
+tick resistance/21/1/Sorrowful Memory of the Dying
+tick resistance/21/1/Tortured Memory of the Dying
+tick resistance/21/2/Bitter Memory of the Dying
+tick resistance/21/3/Loathsome Memory of the Dying
+tick resistance/21/4/Timeworn Artifact
+tick resistance/21/5/Raw Emotion
+tick resistance/22/0/Thavnairian Scalepowder
+tick resistance/22/1/Harrowing Memory of the Dying
+tick resistance/22/1/Sorrowful Memory of the Dying
+tick resistance/22/1/Tortured Memory of the Dying
+tick resistance/22/2/Bitter Memory of the Dying
+tick resistance/22/3/Loathsome Memory of the Dying
+tick resistance/22/4/Timeworn Artifact
+tick resistance/22/5/Raw Emotion
+tick resistance/23/0/Thavnairian Scalepowder
+tick resistance/23/1/Harrowing Memory of the Dying
+tick resistance/23/1/Sorrowful Memory of the Dying
+tick resistance/23/1/Tortured Memory of the Dying
+tick resistance/23/2/Bitter Memory of the Dying
+tick resistance/23/3/Loathsome Memory of the Dying
+tick resistance/23/4/Timeworn Artifact
+tick resistance/23/5/Raw Emotion
+tick resistance/24/0/Thavnairian Scalepowder
+tick resistance/24/1/Harrowing Memory of the Dying
+tick resistance/24/1/Sorrowful Memory of the Dying
+tick resistance/24/1/Tortured Memory of the Dying
+tick resistance/24/2/Bitter Memory of the Dying
+tick resistance/24/3/Loathsome Memory of the Dying
+tick resistance/24/4/Timeworn Artifact
+tick resistance/24/5/Raw Emotion
+tick resistance/25/0/Thavnairian Scalepowder
+tick resistance/25/1/Harrowing Memory of the Dying
+tick resistance/25/1/Sorrowful Memory of the Dying
+tick resistance/25/1/Tortured Memory of the Dying
+tick resistance/25/2/Bitter Memory of the Dying
+tick resistance/25/3/Loathsome Memory of the Dying
+tick resistance/25/4/Timeworn Artifact
+tick resistance/25/5/Raw Emotion
+tick resistance/27/0/Thavnairian Scalepowder
+tick resistance/27/1/Harrowing Memory of the Dying
+tick resistance/27/1/Sorrowful Memory of the Dying
+tick resistance/27/1/Tortured Memory of the Dying
+tick resistance/27/2/Bitter Memory of the Dying
+tick resistance/27/3/Loathsome Memory of the Dying
+tick resistance/27/4/Timeworn Artifact
+tick resistance/27/5/Raw Emotion
+tick resistance/28/0/Thavnairian Scalepowder
+tick resistance/28/1/Harrowing Memory of the Dying
+tick resistance/28/1/Sorrowful Memory of the Dying
+tick resistance/28/1/Tortured Memory of the Dying
+tick resistance/28/2/Bitter Memory of the Dying
+tick resistance/28/3/Loathsome Memory of the Dying
+tick resistance/28/4/Timeworn Artifact
+tick resistance/28/5/Raw Emotion
+tick resistance/30/0/Thavnairian Scalepowder
+tick resistance/30/1/Harrowing Memory of the Dying
+tick resistance/30/1/Sorrowful Memory of the Dying
+tick resistance/30/1/Tortured Memory of the Dying
+tick resistance/30/2/Bitter Memory of the Dying
+tick resistance/30/3/Loathsome Memory of the Dying
+tick resistance/30/4/Timeworn Artifact
+tick resistance/30/5/Raw Emotion
+tick resistance/31/0/Thavnairian Scalepowder
+tick resistance/31/1/Harrowing Memory of the Dying
+tick resistance/31/1/Sorrowful Memory of the Dying
+tick resistance/31/1/Tortured Memory of the Dying
+tick resistance/31/2/Bitter Memory of the Dying
+tick resistance/31/3/Loathsome Memory of the Dying
+tick resistance/31/4/Timeworn Artifact
+tick resistance/31/5/Raw Emotion
+tick resistance/32/0/Thavnairian Scalepowder
+tick resistance/32/1/Harrowing Memory of the Dying
+tick resistance/32/1/Sorrowful Memory of the Dying
+tick resistance/32/1/Tortured Memory of the Dying
+tick resistance/32/2/Bitter Memory of the Dying
+tick resistance/32/3/Loathsome Memory of the Dying
+tick resistance/32/4/Timeworn Artifact
+tick resistance/32/5/Raw Emotion
+tick resistance/33/0/Thavnairian Scalepowder
+tick resistance/33/1/Harrowing Memory of the Dying
+tick resistance/33/1/Sorrowful Memory of the Dying
+tick resistance/33/1/Tortured Memory of the Dying
+tick resistance/33/2/Bitter Memory of the Dying
+tick resistance/33/3/Loathsome Memory of the Dying
+tick resistance/33/4/Timeworn Artifact
+tick resistance/33/5/Raw Emotion
+tick resistance/34/0/Thavnairian Scalepowder
+tick resistance/34/1/Harrowing Memory of the Dying
+tick resistance/34/1/Sorrowful Memory of the Dying
+tick resistance/34/1/Tortured Memory of the Dying
+tick resistance/34/2/Bitter Memory of the Dying
+tick resistance/34/3/Loathsome Memory of the Dying
+tick resistance/34/4/Timeworn Artifact
+tick resistance/34/5/Raw Emotion
+tick resistance/35/0/Thavnairian Scalepowder
+tick resistance/35/1/Harrowing Memory of the Dying
+tick resistance/35/1/Sorrowful Memory of the Dying
+tick resistance/35/1/Tortured Memory of the Dying
+tick resistance/35/2/Bitter Memory of the Dying
+tick resistance/35/3/Loathsome Memory of the Dying
+tick resistance/35/4/Timeworn Artifact
+tick resistance/35/5/Raw Emotion
+tick resistance/37/0/Thavnairian Scalepowder
+tick resistance/37/1/Harrowing Memory of the Dying
+tick resistance/37/1/Sorrowful Memory of the Dying
+tick resistance/37/1/Tortured Memory of the Dying
+tick resistance/37/2/Bitter Memory of the Dying
+tick resistance/37/3/Loathsome Memory of the Dying
+tick resistance/37/4/Timeworn Artifact
+tick resistance/37/5/Raw Emotion
+tick resistance/38/0/Thavnairian Scalepowder
+tick resistance/38/1/Harrowing Memory of the Dying
+tick resistance/38/1/Sorrowful Memory of the Dying
+tick resistance/38/1/Tortured Memory of the Dying
+tick resistance/38/2/Bitter Memory of the Dying
+tick resistance/38/3/Loathsome Memory of the Dying
+tick resistance/38/4/Timeworn Artifact
+tick resistance/38/5/Raw Emotion
+tick zodiac/0/0/The Weaponsmith of Legend
+tick zodiac/0/2/Up in Arms
+tick zodiac/0/3/Trials of the Braves
+tick zodiac/0/4/Celestial Radiance
+tick zodiac/0/4/Star Light, Star Bright
+tick zodiac/0/5/Mmmmmm, Soulglazed Relics
+tick zodiac/0/6/His Dark Materia
+tick zodiac/0/6/One Man's Trash
+tick zodiac/0/6/Wherefore Art Thou, Zodiac
+tick zodiac/0/7/Rise and Shine
+tick zodiac/19/0/A Relic Reborn
+tick zodiac/19/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/19/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/19/0/A Relic Reborn/Amdapor Keep
+tick zodiac/19/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/19/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Zahar'ak
+tick zodiac/19/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/19/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/19/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/19/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/19/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/19/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Thaumaturge
+tick zodiac/19/0/Aeolian Scimitar
+tick zodiac/19/0/Battledance Materia III
+tick zodiac/19/0/Radz-at-Han Quenching Oil
+tick zodiac/19/1/Thavnairian Mist
+tick zodiac/19/2/Atma of the Archer
+tick zodiac/19/2/Atma of the Bull
+tick zodiac/19/2/Atma of the Crab
+tick zodiac/19/2/Atma of the Fish
+tick zodiac/19/2/Atma of the Goat
+tick zodiac/19/2/Atma of the Lion
+tick zodiac/19/2/Atma of the Maiden
+tick zodiac/19/2/Atma of the Ram
+tick zodiac/19/2/Atma of the Scales
+tick zodiac/19/2/Atma of the Scorpion
+tick zodiac/19/2/Atma of the Twins
+tick zodiac/19/2/Atma of the Water-bearer
+tick zodiac/19/3/Trials of the Braves books
+tick zodiac/19/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/19/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/19/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/19/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/19/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/19/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/19/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/19/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/19/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/19/4/Alexandrite
+tick zodiac/19/4/Materia infused
+tick zodiac/19/4/Superior Enchanted Ink
+tick zodiac/19/5/Light
+tick zodiac/19/6/A Ponze of Flesh
+tick zodiac/19/6/A Ponze of Flesh/Quest finished
+tick zodiac/19/6/A Treasured Mother
+tick zodiac/19/6/A Treasured Mother/Quest finished
+tick zodiac/19/6/Allagan Resin
+tick zodiac/19/6/Amdapor Vellum
+tick zodiac/19/6/Bombard Core
+tick zodiac/19/6/Brass Kettle
+tick zodiac/19/6/Bronze Lake Crystal
+tick zodiac/19/6/Furite Sand
+tick zodiac/19/6/Furnace Ring
+tick zodiac/19/6/Gobmachine Bangplate
+tick zodiac/19/6/Horn of the Beast
+tick zodiac/19/6/Indigo Pearl
+tick zodiac/19/6/Kraken Blood
+tick zodiac/19/6/Labor of Love
+tick zodiac/19/6/Labor of Love/Quest finished
+tick zodiac/19/6/Lost Treasure of Amdapor
+tick zodiac/19/6/Lost Treasure of Pharos Sirius
+tick zodiac/19/6/Lost Treasure of the Stone Vigil
+tick zodiac/19/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/19/6/Method in His Malice
+tick zodiac/19/6/Method in His Malice/Quest finished
+tick zodiac/19/6/Narasimha Hide
+tick zodiac/19/6/Perfect Cloth
+tick zodiac/19/6/Perfect Firewood
+tick zodiac/19/6/Perfect Mortar
+tick zodiac/19/6/Perfect Pestle
+tick zodiac/19/6/Perfect Pounce
+tick zodiac/19/6/Perfect Vellum
+tick zodiac/19/6/Royal Gigant Blood
+tick zodiac/19/6/Sacred Spring Water
+tick zodiac/19/6/Sickle Fang
+tick zodiac/19/6/Tailor-made Eel Pie
+tick zodiac/19/6/Tonberry King Blood
+tick zodiac/19/6/Vale Bubo
+tick zodiac/19/6/Vicegerent Blood
+tick zodiac/19/6/Voidweave
+tick zodiac/19/7/Mahatma
+tick zodiac/19/7/Mahatma points
+tick zodiac/20/0/A Relic Reborn
+tick zodiac/20/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/20/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/20/0/A Relic Reborn/Amdapor Keep
+tick zodiac/20/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/20/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Zahar'ak
+tick zodiac/20/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/20/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/20/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/20/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/20/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/20/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Archer
+tick zodiac/20/0/Radz-at-Han Quenching Oil
+tick zodiac/20/0/Savage Aim Materia III
+tick zodiac/20/0/Wildling's Cesti
+tick zodiac/20/1/Thavnairian Mist
+tick zodiac/20/2/Atma of the Archer
+tick zodiac/20/2/Atma of the Bull
+tick zodiac/20/2/Atma of the Crab
+tick zodiac/20/2/Atma of the Fish
+tick zodiac/20/2/Atma of the Goat
+tick zodiac/20/2/Atma of the Lion
+tick zodiac/20/2/Atma of the Maiden
+tick zodiac/20/2/Atma of the Ram
+tick zodiac/20/2/Atma of the Scales
+tick zodiac/20/2/Atma of the Scorpion
+tick zodiac/20/2/Atma of the Twins
+tick zodiac/20/2/Atma of the Water-bearer
+tick zodiac/20/3/Trials of the Braves books
+tick zodiac/20/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/20/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/20/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/20/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/20/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/20/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/20/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/20/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/20/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/20/4/Alexandrite
+tick zodiac/20/4/Materia infused
+tick zodiac/20/4/Superior Enchanted Ink
+tick zodiac/20/5/Light
+tick zodiac/20/6/A Ponze of Flesh
+tick zodiac/20/6/A Ponze of Flesh/Quest finished
+tick zodiac/20/6/A Treasured Mother
+tick zodiac/20/6/A Treasured Mother/Quest finished
+tick zodiac/20/6/Allagan Resin
+tick zodiac/20/6/Amdapor Vellum
+tick zodiac/20/6/Bombard Core
+tick zodiac/20/6/Brass Kettle
+tick zodiac/20/6/Bronze Lake Crystal
+tick zodiac/20/6/Furite Sand
+tick zodiac/20/6/Furnace Ring
+tick zodiac/20/6/Gobmachine Bangplate
+tick zodiac/20/6/Horn of the Beast
+tick zodiac/20/6/Indigo Pearl
+tick zodiac/20/6/Kraken Blood
+tick zodiac/20/6/Labor of Love
+tick zodiac/20/6/Labor of Love/Quest finished
+tick zodiac/20/6/Lost Treasure of Amdapor
+tick zodiac/20/6/Lost Treasure of Pharos Sirius
+tick zodiac/20/6/Lost Treasure of the Stone Vigil
+tick zodiac/20/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/20/6/Method in His Malice
+tick zodiac/20/6/Method in His Malice/Quest finished
+tick zodiac/20/6/Narasimha Hide
+tick zodiac/20/6/Perfect Cloth
+tick zodiac/20/6/Perfect Firewood
+tick zodiac/20/6/Perfect Mortar
+tick zodiac/20/6/Perfect Pestle
+tick zodiac/20/6/Perfect Pounce
+tick zodiac/20/6/Perfect Vellum
+tick zodiac/20/6/Royal Gigant Blood
+tick zodiac/20/6/Sacred Spring Water
+tick zodiac/20/6/Sickle Fang
+tick zodiac/20/6/Tailor-made Eel Pie
+tick zodiac/20/6/Tonberry King Blood
+tick zodiac/20/6/Vale Bubo
+tick zodiac/20/6/Vicegerent Blood
+tick zodiac/20/6/Voidweave
+tick zodiac/20/7/Mahatma
+tick zodiac/20/7/Mahatma points
+tick zodiac/21/0/A Relic Reborn
+tick zodiac/21/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/21/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/21/0/A Relic Reborn/Amdapor Keep
+tick zodiac/21/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/21/0/A Relic Reborn/Loot the timeworn weapon from a coffer in U'Ghamaro Mines
+tick zodiac/21/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/21/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/21/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/21/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/21/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/21/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Roundsman, Bedesman
+tick zodiac/21/0/Barbarian's Bardiche
+tick zodiac/21/0/Battledance Materia III
+tick zodiac/21/0/Radz-at-Han Quenching Oil
+tick zodiac/21/1/Thavnairian Mist
+tick zodiac/21/2/Atma of the Archer
+tick zodiac/21/2/Atma of the Bull
+tick zodiac/21/2/Atma of the Crab
+tick zodiac/21/2/Atma of the Fish
+tick zodiac/21/2/Atma of the Goat
+tick zodiac/21/2/Atma of the Lion
+tick zodiac/21/2/Atma of the Maiden
+tick zodiac/21/2/Atma of the Ram
+tick zodiac/21/2/Atma of the Scales
+tick zodiac/21/2/Atma of the Scorpion
+tick zodiac/21/2/Atma of the Twins
+tick zodiac/21/2/Atma of the Water-bearer
+tick zodiac/21/3/Trials of the Braves books
+tick zodiac/21/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/21/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/21/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/21/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/21/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/21/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/21/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/21/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/21/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/21/4/Alexandrite
+tick zodiac/21/4/Materia infused
+tick zodiac/21/4/Superior Enchanted Ink
+tick zodiac/21/5/Light
+tick zodiac/21/6/A Ponze of Flesh
+tick zodiac/21/6/A Ponze of Flesh/Quest finished
+tick zodiac/21/6/A Treasured Mother
+tick zodiac/21/6/A Treasured Mother/Quest finished
+tick zodiac/21/6/Allagan Resin
+tick zodiac/21/6/Amdapor Vellum
+tick zodiac/21/6/Bombard Core
+tick zodiac/21/6/Brass Kettle
+tick zodiac/21/6/Bronze Lake Crystal
+tick zodiac/21/6/Furite Sand
+tick zodiac/21/6/Furnace Ring
+tick zodiac/21/6/Gobmachine Bangplate
+tick zodiac/21/6/Horn of the Beast
+tick zodiac/21/6/Indigo Pearl
+tick zodiac/21/6/Kraken Blood
+tick zodiac/21/6/Labor of Love
+tick zodiac/21/6/Labor of Love/Quest finished
+tick zodiac/21/6/Lost Treasure of Amdapor
+tick zodiac/21/6/Lost Treasure of Pharos Sirius
+tick zodiac/21/6/Lost Treasure of the Stone Vigil
+tick zodiac/21/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/21/6/Method in His Malice
+tick zodiac/21/6/Method in His Malice/Quest finished
+tick zodiac/21/6/Narasimha Hide
+tick zodiac/21/6/Perfect Cloth
+tick zodiac/21/6/Perfect Firewood
+tick zodiac/21/6/Perfect Mortar
+tick zodiac/21/6/Perfect Pestle
+tick zodiac/21/6/Perfect Pounce
+tick zodiac/21/6/Perfect Vellum
+tick zodiac/21/6/Royal Gigant Blood
+tick zodiac/21/6/Sacred Spring Water
+tick zodiac/21/6/Sickle Fang
+tick zodiac/21/6/Tailor-made Eel Pie
+tick zodiac/21/6/Tonberry King Blood
+tick zodiac/21/6/Vale Bubo
+tick zodiac/21/6/Vicegerent Blood
+tick zodiac/21/6/Voidweave
+tick zodiac/21/7/Mahatma
+tick zodiac/21/7/Mahatma points
+tick zodiac/22/0/A Relic Reborn
+tick zodiac/22/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/22/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/22/0/A Relic Reborn/Amdapor Keep
+tick zodiac/22/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/22/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Natalan
+tick zodiac/22/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/22/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/22/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/22/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/22/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/22/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Swiftbeak
+tick zodiac/22/0/Champion's Lance
+tick zodiac/22/0/Radz-at-Han Quenching Oil
+tick zodiac/22/0/Savage Aim Materia III
+tick zodiac/22/1/Thavnairian Mist
+tick zodiac/22/2/Atma of the Archer
+tick zodiac/22/2/Atma of the Bull
+tick zodiac/22/2/Atma of the Crab
+tick zodiac/22/2/Atma of the Fish
+tick zodiac/22/2/Atma of the Goat
+tick zodiac/22/2/Atma of the Lion
+tick zodiac/22/2/Atma of the Maiden
+tick zodiac/22/2/Atma of the Ram
+tick zodiac/22/2/Atma of the Scales
+tick zodiac/22/2/Atma of the Scorpion
+tick zodiac/22/2/Atma of the Twins
+tick zodiac/22/2/Atma of the Water-bearer
+tick zodiac/22/3/Trials of the Braves books
+tick zodiac/22/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/22/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/22/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/22/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/22/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/22/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/22/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/22/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/22/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/22/4/Alexandrite
+tick zodiac/22/4/Materia infused
+tick zodiac/22/4/Superior Enchanted Ink
+tick zodiac/22/5/Light
+tick zodiac/22/6/A Ponze of Flesh
+tick zodiac/22/6/A Ponze of Flesh/Quest finished
+tick zodiac/22/6/A Treasured Mother
+tick zodiac/22/6/A Treasured Mother/Quest finished
+tick zodiac/22/6/Allagan Resin
+tick zodiac/22/6/Amdapor Vellum
+tick zodiac/22/6/Bombard Core
+tick zodiac/22/6/Brass Kettle
+tick zodiac/22/6/Bronze Lake Crystal
+tick zodiac/22/6/Furite Sand
+tick zodiac/22/6/Furnace Ring
+tick zodiac/22/6/Gobmachine Bangplate
+tick zodiac/22/6/Horn of the Beast
+tick zodiac/22/6/Indigo Pearl
+tick zodiac/22/6/Kraken Blood
+tick zodiac/22/6/Labor of Love
+tick zodiac/22/6/Labor of Love/Quest finished
+tick zodiac/22/6/Lost Treasure of Amdapor
+tick zodiac/22/6/Lost Treasure of Pharos Sirius
+tick zodiac/22/6/Lost Treasure of the Stone Vigil
+tick zodiac/22/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/22/6/Method in His Malice
+tick zodiac/22/6/Method in His Malice/Quest finished
+tick zodiac/22/6/Narasimha Hide
+tick zodiac/22/6/Perfect Cloth
+tick zodiac/22/6/Perfect Firewood
+tick zodiac/22/6/Perfect Mortar
+tick zodiac/22/6/Perfect Pestle
+tick zodiac/22/6/Perfect Pounce
+tick zodiac/22/6/Perfect Vellum
+tick zodiac/22/6/Royal Gigant Blood
+tick zodiac/22/6/Sacred Spring Water
+tick zodiac/22/6/Sickle Fang
+tick zodiac/22/6/Tailor-made Eel Pie
+tick zodiac/22/6/Tonberry King Blood
+tick zodiac/22/6/Vale Bubo
+tick zodiac/22/6/Vicegerent Blood
+tick zodiac/22/6/Voidweave
+tick zodiac/22/7/Mahatma
+tick zodiac/22/7/Mahatma points
+tick zodiac/23/0/A Relic Reborn
+tick zodiac/23/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/23/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/23/0/A Relic Reborn/Amdapor Keep
+tick zodiac/23/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/23/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Natalan
+tick zodiac/23/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/23/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/23/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/23/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/23/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/23/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Windtalon
+tick zodiac/23/0/Heavens' Eye Materia III
+tick zodiac/23/0/Longarm's Composite Bow
+tick zodiac/23/0/Radz-at-Han Quenching Oil
+tick zodiac/23/1/Thavnairian Mist
+tick zodiac/23/2/Atma of the Archer
+tick zodiac/23/2/Atma of the Bull
+tick zodiac/23/2/Atma of the Crab
+tick zodiac/23/2/Atma of the Fish
+tick zodiac/23/2/Atma of the Goat
+tick zodiac/23/2/Atma of the Lion
+tick zodiac/23/2/Atma of the Maiden
+tick zodiac/23/2/Atma of the Ram
+tick zodiac/23/2/Atma of the Scales
+tick zodiac/23/2/Atma of the Scorpion
+tick zodiac/23/2/Atma of the Twins
+tick zodiac/23/2/Atma of the Water-bearer
+tick zodiac/23/3/Trials of the Braves books
+tick zodiac/23/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/23/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/23/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/23/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/23/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/23/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/23/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/23/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/23/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/23/4/Alexandrite
+tick zodiac/23/4/Materia infused
+tick zodiac/23/4/Superior Enchanted Ink
+tick zodiac/23/5/Light
+tick zodiac/23/6/A Ponze of Flesh
+tick zodiac/23/6/A Ponze of Flesh/Quest finished
+tick zodiac/23/6/A Treasured Mother
+tick zodiac/23/6/A Treasured Mother/Quest finished
+tick zodiac/23/6/Allagan Resin
+tick zodiac/23/6/Amdapor Vellum
+tick zodiac/23/6/Bombard Core
+tick zodiac/23/6/Brass Kettle
+tick zodiac/23/6/Bronze Lake Crystal
+tick zodiac/23/6/Furite Sand
+tick zodiac/23/6/Furnace Ring
+tick zodiac/23/6/Gobmachine Bangplate
+tick zodiac/23/6/Horn of the Beast
+tick zodiac/23/6/Indigo Pearl
+tick zodiac/23/6/Kraken Blood
+tick zodiac/23/6/Labor of Love
+tick zodiac/23/6/Labor of Love/Quest finished
+tick zodiac/23/6/Lost Treasure of Amdapor
+tick zodiac/23/6/Lost Treasure of Pharos Sirius
+tick zodiac/23/6/Lost Treasure of the Stone Vigil
+tick zodiac/23/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/23/6/Method in His Malice
+tick zodiac/23/6/Method in His Malice/Quest finished
+tick zodiac/23/6/Narasimha Hide
+tick zodiac/23/6/Perfect Cloth
+tick zodiac/23/6/Perfect Firewood
+tick zodiac/23/6/Perfect Mortar
+tick zodiac/23/6/Perfect Pestle
+tick zodiac/23/6/Perfect Pounce
+tick zodiac/23/6/Perfect Vellum
+tick zodiac/23/6/Royal Gigant Blood
+tick zodiac/23/6/Sacred Spring Water
+tick zodiac/23/6/Sickle Fang
+tick zodiac/23/6/Tailor-made Eel Pie
+tick zodiac/23/6/Tonberry King Blood
+tick zodiac/23/6/Vale Bubo
+tick zodiac/23/6/Vicegerent Blood
+tick zodiac/23/6/Voidweave
+tick zodiac/23/7/Mahatma
+tick zodiac/23/7/Mahatma points
+tick zodiac/24/0/A Relic Reborn
+tick zodiac/24/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/24/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/24/0/A Relic Reborn/Amdapor Keep
+tick zodiac/24/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/24/0/A Relic Reborn/Loot the timeworn weapon from a coffer in U'Ghamaro Mines
+tick zodiac/24/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/24/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/24/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/24/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/24/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/24/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman
+tick zodiac/24/0/Madman's Whispering Rod
+tick zodiac/24/0/Quicktongue Materia III
+tick zodiac/24/0/Radz-at-Han Quenching Oil
+tick zodiac/24/1/Thavnairian Mist
+tick zodiac/24/2/Atma of the Archer
+tick zodiac/24/2/Atma of the Bull
+tick zodiac/24/2/Atma of the Crab
+tick zodiac/24/2/Atma of the Fish
+tick zodiac/24/2/Atma of the Goat
+tick zodiac/24/2/Atma of the Lion
+tick zodiac/24/2/Atma of the Maiden
+tick zodiac/24/2/Atma of the Ram
+tick zodiac/24/2/Atma of the Scales
+tick zodiac/24/2/Atma of the Scorpion
+tick zodiac/24/2/Atma of the Twins
+tick zodiac/24/2/Atma of the Water-bearer
+tick zodiac/24/3/Trials of the Braves books
+tick zodiac/24/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/24/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/24/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/24/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/24/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/24/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/24/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/24/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/24/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/24/4/Alexandrite
+tick zodiac/24/4/Materia infused
+tick zodiac/24/4/Superior Enchanted Ink
+tick zodiac/24/5/Light
+tick zodiac/24/6/A Ponze of Flesh
+tick zodiac/24/6/A Ponze of Flesh/Quest finished
+tick zodiac/24/6/A Treasured Mother
+tick zodiac/24/6/A Treasured Mother/Quest finished
+tick zodiac/24/6/Allagan Resin
+tick zodiac/24/6/Amdapor Vellum
+tick zodiac/24/6/Bombard Core
+tick zodiac/24/6/Brass Kettle
+tick zodiac/24/6/Bronze Lake Crystal
+tick zodiac/24/6/Furite Sand
+tick zodiac/24/6/Furnace Ring
+tick zodiac/24/6/Gobmachine Bangplate
+tick zodiac/24/6/Horn of the Beast
+tick zodiac/24/6/Indigo Pearl
+tick zodiac/24/6/Kraken Blood
+tick zodiac/24/6/Labor of Love
+tick zodiac/24/6/Labor of Love/Quest finished
+tick zodiac/24/6/Lost Treasure of Amdapor
+tick zodiac/24/6/Lost Treasure of Pharos Sirius
+tick zodiac/24/6/Lost Treasure of the Stone Vigil
+tick zodiac/24/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/24/6/Method in His Malice
+tick zodiac/24/6/Method in His Malice/Quest finished
+tick zodiac/24/6/Narasimha Hide
+tick zodiac/24/6/Perfect Cloth
+tick zodiac/24/6/Perfect Firewood
+tick zodiac/24/6/Perfect Mortar
+tick zodiac/24/6/Perfect Pestle
+tick zodiac/24/6/Perfect Pounce
+tick zodiac/24/6/Perfect Vellum
+tick zodiac/24/6/Royal Gigant Blood
+tick zodiac/24/6/Sacred Spring Water
+tick zodiac/24/6/Sickle Fang
+tick zodiac/24/6/Tailor-made Eel Pie
+tick zodiac/24/6/Tonberry King Blood
+tick zodiac/24/6/Vale Bubo
+tick zodiac/24/6/Vicegerent Blood
+tick zodiac/24/6/Voidweave
+tick zodiac/24/7/Mahatma
+tick zodiac/24/7/Mahatma points
+tick zodiac/25/0/A Relic Reborn
+tick zodiac/25/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/25/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/25/0/A Relic Reborn/Amdapor Keep
+tick zodiac/25/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/25/0/A Relic Reborn/Loot the timeworn weapon from a coffer in U'Ghamaro Mines
+tick zodiac/25/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/25/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/25/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/25/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/25/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/25/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman
+tick zodiac/25/0/Radz-at-Han Quenching Oil
+tick zodiac/25/0/Sanguine Scepter
+tick zodiac/25/0/Savage Might Materia III
+tick zodiac/25/1/Thavnairian Mist
+tick zodiac/25/2/Atma of the Archer
+tick zodiac/25/2/Atma of the Bull
+tick zodiac/25/2/Atma of the Crab
+tick zodiac/25/2/Atma of the Fish
+tick zodiac/25/2/Atma of the Goat
+tick zodiac/25/2/Atma of the Lion
+tick zodiac/25/2/Atma of the Maiden
+tick zodiac/25/2/Atma of the Ram
+tick zodiac/25/2/Atma of the Scales
+tick zodiac/25/2/Atma of the Scorpion
+tick zodiac/25/2/Atma of the Twins
+tick zodiac/25/2/Atma of the Water-bearer
+tick zodiac/25/3/Trials of the Braves books
+tick zodiac/25/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/25/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/25/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/25/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/25/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/25/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/25/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/25/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/25/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/25/4/Alexandrite
+tick zodiac/25/4/Materia infused
+tick zodiac/25/4/Superior Enchanted Ink
+tick zodiac/25/5/Light
+tick zodiac/25/6/A Ponze of Flesh
+tick zodiac/25/6/A Ponze of Flesh/Quest finished
+tick zodiac/25/6/A Treasured Mother
+tick zodiac/25/6/A Treasured Mother/Quest finished
+tick zodiac/25/6/Allagan Resin
+tick zodiac/25/6/Amdapor Vellum
+tick zodiac/25/6/Bombard Core
+tick zodiac/25/6/Brass Kettle
+tick zodiac/25/6/Bronze Lake Crystal
+tick zodiac/25/6/Furite Sand
+tick zodiac/25/6/Furnace Ring
+tick zodiac/25/6/Gobmachine Bangplate
+tick zodiac/25/6/Horn of the Beast
+tick zodiac/25/6/Indigo Pearl
+tick zodiac/25/6/Kraken Blood
+tick zodiac/25/6/Labor of Love
+tick zodiac/25/6/Labor of Love/Quest finished
+tick zodiac/25/6/Lost Treasure of Amdapor
+tick zodiac/25/6/Lost Treasure of Pharos Sirius
+tick zodiac/25/6/Lost Treasure of the Stone Vigil
+tick zodiac/25/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/25/6/Method in His Malice
+tick zodiac/25/6/Method in His Malice/Quest finished
+tick zodiac/25/6/Narasimha Hide
+tick zodiac/25/6/Perfect Cloth
+tick zodiac/25/6/Perfect Firewood
+tick zodiac/25/6/Perfect Mortar
+tick zodiac/25/6/Perfect Pestle
+tick zodiac/25/6/Perfect Pounce
+tick zodiac/25/6/Perfect Vellum
+tick zodiac/25/6/Royal Gigant Blood
+tick zodiac/25/6/Sacred Spring Water
+tick zodiac/25/6/Sickle Fang
+tick zodiac/25/6/Tailor-made Eel Pie
+tick zodiac/25/6/Tonberry King Blood
+tick zodiac/25/6/Vale Bubo
+tick zodiac/25/6/Vicegerent Blood
+tick zodiac/25/6/Voidweave
+tick zodiac/25/7/Mahatma
+tick zodiac/25/7/Mahatma points
+tick zodiac/27/0/A Relic Reborn
+tick zodiac/27/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/27/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/27/0/A Relic Reborn/Amdapor Keep
+tick zodiac/27/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/27/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Sylphlands
+tick zodiac/27/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/27/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/27/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/27/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/27/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/27/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Sylpheed Snarl, Sigh, Screech
+tick zodiac/27/0/Erudite's Picatrix of Casting
+tick zodiac/27/0/Radz-at-Han Quenching Oil
+tick zodiac/27/0/Savage Might Materia III
+tick zodiac/27/1/Thavnairian Mist
+tick zodiac/27/2/Atma of the Archer
+tick zodiac/27/2/Atma of the Bull
+tick zodiac/27/2/Atma of the Crab
+tick zodiac/27/2/Atma of the Fish
+tick zodiac/27/2/Atma of the Goat
+tick zodiac/27/2/Atma of the Lion
+tick zodiac/27/2/Atma of the Maiden
+tick zodiac/27/2/Atma of the Ram
+tick zodiac/27/2/Atma of the Scales
+tick zodiac/27/2/Atma of the Scorpion
+tick zodiac/27/2/Atma of the Twins
+tick zodiac/27/2/Atma of the Water-bearer
+tick zodiac/27/3/Trials of the Braves books
+tick zodiac/27/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/27/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/27/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/27/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/27/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/27/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/27/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/27/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/27/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/27/4/Alexandrite
+tick zodiac/27/4/Materia infused
+tick zodiac/27/4/Superior Enchanted Ink
+tick zodiac/27/5/Light
+tick zodiac/27/6/A Ponze of Flesh
+tick zodiac/27/6/A Ponze of Flesh/Quest finished
+tick zodiac/27/6/A Treasured Mother
+tick zodiac/27/6/A Treasured Mother/Quest finished
+tick zodiac/27/6/Allagan Resin
+tick zodiac/27/6/Amdapor Vellum
+tick zodiac/27/6/Bombard Core
+tick zodiac/27/6/Brass Kettle
+tick zodiac/27/6/Bronze Lake Crystal
+tick zodiac/27/6/Furite Sand
+tick zodiac/27/6/Furnace Ring
+tick zodiac/27/6/Gobmachine Bangplate
+tick zodiac/27/6/Horn of the Beast
+tick zodiac/27/6/Indigo Pearl
+tick zodiac/27/6/Kraken Blood
+tick zodiac/27/6/Labor of Love
+tick zodiac/27/6/Labor of Love/Quest finished
+tick zodiac/27/6/Lost Treasure of Amdapor
+tick zodiac/27/6/Lost Treasure of Pharos Sirius
+tick zodiac/27/6/Lost Treasure of the Stone Vigil
+tick zodiac/27/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/27/6/Method in His Malice
+tick zodiac/27/6/Method in His Malice/Quest finished
+tick zodiac/27/6/Narasimha Hide
+tick zodiac/27/6/Perfect Cloth
+tick zodiac/27/6/Perfect Firewood
+tick zodiac/27/6/Perfect Mortar
+tick zodiac/27/6/Perfect Pestle
+tick zodiac/27/6/Perfect Pounce
+tick zodiac/27/6/Perfect Vellum
+tick zodiac/27/6/Royal Gigant Blood
+tick zodiac/27/6/Sacred Spring Water
+tick zodiac/27/6/Sickle Fang
+tick zodiac/27/6/Tailor-made Eel Pie
+tick zodiac/27/6/Tonberry King Blood
+tick zodiac/27/6/Vale Bubo
+tick zodiac/27/6/Vicegerent Blood
+tick zodiac/27/6/Voidweave
+tick zodiac/27/7/Mahatma
+tick zodiac/27/7/Mahatma points
+tick zodiac/28/0/A Relic Reborn
+tick zodiac/28/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/28/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/28/0/A Relic Reborn/Amdapor Keep
+tick zodiac/28/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/28/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds
+tick zodiac/28/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/28/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/28/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/28/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/28/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/28/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth
+tick zodiac/28/0/Erudite's Picatrix of Healing
+tick zodiac/28/0/Quicktongue Materia III
+tick zodiac/28/0/Radz-at-Han Quenching Oil
+tick zodiac/28/1/Thavnairian Mist
+tick zodiac/28/2/Atma of the Archer
+tick zodiac/28/2/Atma of the Bull
+tick zodiac/28/2/Atma of the Crab
+tick zodiac/28/2/Atma of the Fish
+tick zodiac/28/2/Atma of the Goat
+tick zodiac/28/2/Atma of the Lion
+tick zodiac/28/2/Atma of the Maiden
+tick zodiac/28/2/Atma of the Ram
+tick zodiac/28/2/Atma of the Scales
+tick zodiac/28/2/Atma of the Scorpion
+tick zodiac/28/2/Atma of the Twins
+tick zodiac/28/2/Atma of the Water-bearer
+tick zodiac/28/3/Trials of the Braves books
+tick zodiac/28/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/28/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/28/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/28/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/28/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/28/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/28/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/28/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/28/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/28/4/Alexandrite
+tick zodiac/28/4/Materia infused
+tick zodiac/28/4/Superior Enchanted Ink
+tick zodiac/28/5/Light
+tick zodiac/28/6/A Ponze of Flesh
+tick zodiac/28/6/A Ponze of Flesh/Quest finished
+tick zodiac/28/6/A Treasured Mother
+tick zodiac/28/6/A Treasured Mother/Quest finished
+tick zodiac/28/6/Allagan Resin
+tick zodiac/28/6/Amdapor Vellum
+tick zodiac/28/6/Bombard Core
+tick zodiac/28/6/Brass Kettle
+tick zodiac/28/6/Bronze Lake Crystal
+tick zodiac/28/6/Furite Sand
+tick zodiac/28/6/Furnace Ring
+tick zodiac/28/6/Gobmachine Bangplate
+tick zodiac/28/6/Horn of the Beast
+tick zodiac/28/6/Indigo Pearl
+tick zodiac/28/6/Kraken Blood
+tick zodiac/28/6/Labor of Love
+tick zodiac/28/6/Labor of Love/Quest finished
+tick zodiac/28/6/Lost Treasure of Amdapor
+tick zodiac/28/6/Lost Treasure of Pharos Sirius
+tick zodiac/28/6/Lost Treasure of the Stone Vigil
+tick zodiac/28/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/28/6/Method in His Malice
+tick zodiac/28/6/Method in His Malice/Quest finished
+tick zodiac/28/6/Narasimha Hide
+tick zodiac/28/6/Perfect Cloth
+tick zodiac/28/6/Perfect Firewood
+tick zodiac/28/6/Perfect Mortar
+tick zodiac/28/6/Perfect Pestle
+tick zodiac/28/6/Perfect Pounce
+tick zodiac/28/6/Perfect Vellum
+tick zodiac/28/6/Royal Gigant Blood
+tick zodiac/28/6/Sacred Spring Water
+tick zodiac/28/6/Sickle Fang
+tick zodiac/28/6/Tailor-made Eel Pie
+tick zodiac/28/6/Tonberry King Blood
+tick zodiac/28/6/Vale Bubo
+tick zodiac/28/6/Vicegerent Blood
+tick zodiac/28/6/Voidweave
+tick zodiac/28/7/Mahatma
+tick zodiac/28/7/Mahatma points
+tick zodiac/30/0/A Relic Reborn
+tick zodiac/30/0/A Relic Reborn/A Relic Reborn: the Chimera
+tick zodiac/30/0/A Relic Reborn/A Relic Reborn: the Hydra
+tick zodiac/30/0/A Relic Reborn/Amdapor Keep
+tick zodiac/30/0/A Relic Reborn/Give Gerolt the timeworn weapon and the melded one
+tick zodiac/30/0/A Relic Reborn/Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds
+tick zodiac/30/0/A Relic Reborn/Talk to Rowena in Mor Dhona, before Amdapor Keep
+tick zodiac/30/0/A Relic Reborn/The Bowl of Embers (Hard)
+tick zodiac/30/0/A Relic Reborn/The Howling Eye (Hard)
+tick zodiac/30/0/A Relic Reborn/The Navel (Hard)
+tick zodiac/30/0/A Relic Reborn/Trade the glyph to Rowena in Mor Dhona for the job book
+tick zodiac/30/0/A Relic Reborn/With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth
+tick zodiac/30/0/Heavens' Eye Materia III
+tick zodiac/30/0/Radz-at-Han Quenching Oil
+tick zodiac/30/0/Vamper's Knives
+tick zodiac/30/1/Thavnairian Mist
+tick zodiac/30/2/Atma of the Archer
+tick zodiac/30/2/Atma of the Bull
+tick zodiac/30/2/Atma of the Crab
+tick zodiac/30/2/Atma of the Fish
+tick zodiac/30/2/Atma of the Goat
+tick zodiac/30/2/Atma of the Lion
+tick zodiac/30/2/Atma of the Maiden
+tick zodiac/30/2/Atma of the Ram
+tick zodiac/30/2/Atma of the Scales
+tick zodiac/30/2/Atma of the Scorpion
+tick zodiac/30/2/Atma of the Twins
+tick zodiac/30/2/Atma of the Water-bearer
+tick zodiac/30/3/Trials of the Braves books
+tick zodiac/30/3/Trials of the Braves books/Book of Netherfall I
+tick zodiac/30/3/Trials of the Braves books/Book of Netherfire I
+tick zodiac/30/3/Trials of the Braves books/Book of Skyearth I
+tick zodiac/30/3/Trials of the Braves books/Book of Skyfall I
+tick zodiac/30/3/Trials of the Braves books/Book of Skyfall II
+tick zodiac/30/3/Trials of the Braves books/Book of Skyfire I
+tick zodiac/30/3/Trials of the Braves books/Book of Skyfire II
+tick zodiac/30/3/Trials of the Braves books/Book of Skywind I
+tick zodiac/30/3/Trials of the Braves books/Book of Skywind II
+tick zodiac/30/4/Alexandrite
+tick zodiac/30/4/Materia infused
+tick zodiac/30/4/Superior Enchanted Ink
+tick zodiac/30/5/Light
+tick zodiac/30/6/A Ponze of Flesh
+tick zodiac/30/6/A Ponze of Flesh/Quest finished
+tick zodiac/30/6/A Treasured Mother
+tick zodiac/30/6/A Treasured Mother/Quest finished
+tick zodiac/30/6/Allagan Resin
+tick zodiac/30/6/Amdapor Vellum
+tick zodiac/30/6/Bombard Core
+tick zodiac/30/6/Brass Kettle
+tick zodiac/30/6/Bronze Lake Crystal
+tick zodiac/30/6/Furite Sand
+tick zodiac/30/6/Furnace Ring
+tick zodiac/30/6/Gobmachine Bangplate
+tick zodiac/30/6/Horn of the Beast
+tick zodiac/30/6/Indigo Pearl
+tick zodiac/30/6/Kraken Blood
+tick zodiac/30/6/Labor of Love
+tick zodiac/30/6/Labor of Love/Quest finished
+tick zodiac/30/6/Lost Treasure of Amdapor
+tick zodiac/30/6/Lost Treasure of Pharos Sirius
+tick zodiac/30/6/Lost Treasure of the Stone Vigil
+tick zodiac/30/6/Lost Treasure of the Tam-Tara Deepcroft
+tick zodiac/30/6/Method in His Malice
+tick zodiac/30/6/Method in His Malice/Quest finished
+tick zodiac/30/6/Narasimha Hide
+tick zodiac/30/6/Perfect Cloth
+tick zodiac/30/6/Perfect Firewood
+tick zodiac/30/6/Perfect Mortar
+tick zodiac/30/6/Perfect Pestle
+tick zodiac/30/6/Perfect Pounce
+tick zodiac/30/6/Perfect Vellum
+tick zodiac/30/6/Royal Gigant Blood
+tick zodiac/30/6/Sacred Spring Water
+tick zodiac/30/6/Sickle Fang
+tick zodiac/30/6/Tailor-made Eel Pie
+tick zodiac/30/6/Tonberry King Blood
+tick zodiac/30/6/Vale Bubo
+tick zodiac/30/6/Vicegerent Blood
+tick zodiac/30/6/Voidweave
+tick zodiac/30/7/Mahatma
+tick zodiac/30/7/Mahatma points

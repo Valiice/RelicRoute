@@ -9,6 +9,14 @@ public sealed record RelicData(
     IReadOnlyList<Gateway> Gateways,
     IReadOnlyList<Spot> Quartermasters)
 {
+    // Every FATE in the data, including the ones that only start another.
+    [JsonIgnore]
+    public IReadOnlyList<FateSpot> Fates => field ??=
+    [
+        .. this.Books.SelectMany(b => b.Fates).SelectMany(f => new[] { f, f.After }).OfType<FateSpot>(),
+        .. this.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources).SelectMany(s => s.Fates),
+    ];
+
     public static RelicData Load()
     {
         using var stream = typeof(RelicData).Assembly.GetManifestResourceStream("relics.json")
@@ -44,8 +52,8 @@ public sealed record RelicTask(string Name)
 
     public int Count { get; init; } = 1;
 
-    // An item that proves this one was already handed in, such as the nodule made from three crystals.
-    public uint Alt { get; init; }
+    // Items that prove this one was already handed in, such as the nodule made from three crystals. Each stands for an equal share.
+    public uint[] Proofs { get; init; } = [];
 
     public bool Hq { get; init; }
 
@@ -65,6 +73,12 @@ public sealed record RelicTask(string Name)
 
     // Drops need this quest in the journal. Vendors keep selling once it was done.
     public uint During { get; init; }
+
+    // The quest whose steps tell which parts of this task are over.
+    public uint Progress { get; init; }
+
+    // The task is over once that quest is beyond this step.
+    public int Past { get; init; }
 
     // Set when completing this quest is the whole task.
     public uint QuestStep { get; init; }
@@ -95,10 +109,42 @@ public sealed record RelicTask(string Name)
 
     public IReadOnlyList<Source> Sources { get; init; } = [];
 
+    // How to bring the weapon when using this source, or for the checklist when there is none.
+    public string? WeaponAdvice(Source? source)
+    {
+        // A book is bought, but its checklist still has to be done with the weapon.
+        if (this.Checks.Count > 0)
+            source = null;
+        if (source is { Price: > 0 })
+            return null;
+        var rule = this.Weapon switch
+        {
+            WeaponRule.Equipped => $"Weapon equipped {this.WeaponNote ?? "when the last boss dies"}.",
+            WeaponRule.Bags => $"Weapon can stay in your bags{(this.WeaponNote is null ? string.Empty : $", {this.WeaponNote}")}.",
+            WeaponRule.NotNeeded => $"Weapon not needed, {this.WeaponNote ?? "any job works"}.",
+            _ => null,
+        };
+        if (source is { IsDuty: false })
+            return rule;
+        return this.Unsync switch
+        {
+            true => $"{rule} Unsynced is fine.",
+            false => $"{rule} Synced only.",
+            null => rule,
+        };
+    }
+
     public bool IsDoneIn(uint duty) => this.Checks.Any(c => c.Duty == duty) || this.Sources.Any(s => s.Duty == duty);
 }
 
-public sealed record Check(string Name, uint Duty, uint Book);
+public sealed record Check(string Name, uint Duty, uint Book)
+{
+    // Done once the quest in RelicTask.Progress is beyond this step.
+    public int Past { get; init; }
+
+    // For checks that share a step: which half byte of the quest's variables turns 1 when this one is done.
+    public int? Part { get; init; }
+}
 
 public sealed record Source(string Via, string Name)
 {
@@ -120,6 +166,9 @@ public sealed record Source(string Via, string Name)
 
     public uint Duty { get; init; }
 
+    [JsonIgnore]
+    public bool IsDuty => this.Duty != 0 || this.Via == "duties";
+
     public string? Note { get; init; }
 
     public IReadOnlyList<FateSpot> Fates { get; init; } = [];
@@ -130,7 +179,13 @@ public sealed record Spot(string Name, string Zone, uint Territory, uint Map, fl
     public bool HasCoordinates => this.X > 0;
 }
 
-public sealed record FateSpot(ushort Id, Spot At);
+public sealed record FateSpot(ushort Id, Spot At)
+{
+    // This FATE only starts once that one succeeded.
+    public FateSpot? After { get; init; }
+
+    public string? Tip { get; init; }
+}
 
 public sealed record TrialsBook(
     uint Id,

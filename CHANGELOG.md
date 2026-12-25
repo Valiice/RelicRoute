@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.0.1 (2026-12-26)
+- New: Things you did before installing are now ticked off where the game remembers them: relic quests, their duties, handed-in items and finished Zodiac books.
+- New: Shows the exact aetheric density for the Complete Anima weapon.
+- New: Tick boxes for steps, quests and duties, so you can check things off yourself.
+- New: Zodiac books show where each FATE is and if another FATE has to be done first.
+- Improved: Clearer notes on when to wear the relic and when to keep it in your bags.
+- Improved: The window opens without a hitch the first time.
+- Fixed: Duties now also count for relics you do not have selected.
+- Fixed: A mistyped number can be corrected after the step is done.
+- Fixed: Wrong tooltips on quest items and map pins.
+- Fixed: Several wrong locations and notes.
+
 ## 1.0.0 (2026-12-25)
 First release, in beta.
 - New: Shows your next step for every relic weapon, from Zodiac to Phantom, based on what you own.

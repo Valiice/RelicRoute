@@ -32,4 +32,14 @@ public class WeaponProgressTests
         Assert.Equal(new Gain("light", 48), WeaponProgress.FromLogMessage(4652));
         Assert.Null(WeaponProgress.FromLogMessage(1));
     }
+
+    [Fact]
+    public void FinishedBooksAreCountedPerKindInTheOrderTheyAreSold()
+    {
+        uint[][] books = [[1, 2, 3], [4, 5, 6], [7, 8], [9]];
+
+        Assert.Equal([1u, 2u, 7u], WeaponProgress.BooksDone([39, 0, 44, 0], [1, 0, 0, 0], books));
+        Assert.Empty(WeaponProgress.BooksDone([0, 0, 0, 0], [0, 0, 0, 0], books));
+        Assert.Equal([3u], WeaponProgress.BooksDone([39, 0, 0, 0], [0, 0, 0, 0], [[3, 0, 0], [6, 0, 0], [0, 0], [0]]));
+    }
 }

@@ -9,7 +9,7 @@
           "name": "Base relic",
           "itemLevel": 80,
           "turnIn": {"text": "Finish A Relic Reborn with Gerolt", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}},
-          "tip": "Needs the level 50 job quest.",
+          "tip": "Needs the level 50 job quest, the main quest The Ultimate Weapon and Amdapor Keep unlocked. The first time, look at the entrance before the trial shows up in the Duty Finder: the Chimera at 32.1, 7.2 in the Coerthas Central Highlands, the Hydra at 14.7, 30.2 in Eastern Thanalan.",
           "weapons": {"19": [1675, 2306], "20": [1746], "21": [1816], "22": [1885], "23": [1955], "24": [2052], "25": [2140], "27": [2213], "28": [2214], "30": [7888]},
           "tasks": [
             {
@@ -22,26 +22,40 @@
             {
               "name": "Aeolian Scimitar",
               "jobs": [19],
+              "progress": 66656,
+              "past": 3,
               "item": 1670,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Battledance Materia III", "jobs": [19], "tip": "Meld both into the Aeolian Scimitar", "item": 5681, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Battledance Materia III",
+              "jobs": [19],
+              "progress": 66656,
+              "past": 3,
+              "tip": "Meld both into the Aeolian Scimitar",
+              "item": 5681,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [19],
+              "during": 66656,
+              "progress": 66656,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Thaumaturge"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Thaumaturge", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
@@ -53,26 +67,40 @@
             {
               "name": "Wildling's Cesti",
               "jobs": [20],
+              "progress": 66657,
+              "past": 3,
               "item": 1740,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Savage Aim Materia III", "jobs": [20], "tip": "Meld both into the Wildling's Cesti", "item": 5671, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Savage Aim Materia III",
+              "jobs": [20],
+              "progress": 66657,
+              "past": 3,
+              "tip": "Meld both into the Wildling's Cesti",
+              "item": 5671,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [20],
+              "during": 66657,
+              "progress": 66657,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Archer"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Archer", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
@@ -84,26 +112,40 @@
             {
               "name": "Barbarian's Bardiche",
               "jobs": [21],
+              "progress": 66655,
+              "past": 3,
               "item": 1810,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Battledance Materia III", "jobs": [21], "tip": "Meld both into the Barbarian's Bardiche", "item": 5681, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Battledance Materia III",
+              "jobs": [21],
+              "progress": 66655,
+              "past": 3,
+              "tip": "Meld both into the Barbarian's Bardiche",
+              "item": 5681,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [21],
+              "during": 66655,
+              "progress": 66655,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Roundsman, Bedesman"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Roundsman, Bedesman", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -115,26 +157,40 @@
             {
               "name": "Sanguine Scepter",
               "jobs": [25],
+              "progress": 66659,
+              "past": 3,
               "item": 2102,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Savage Might Materia III", "jobs": [25], "tip": "Meld both into the Sanguine Scepter", "item": 5676, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Savage Might Materia III",
+              "jobs": [25],
+              "progress": 66659,
+              "past": 3,
+              "tip": "Meld both into the Sanguine Scepter",
+              "item": 5676,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [25],
+              "during": 66659,
+              "progress": 66659,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -146,26 +202,40 @@
             {
               "name": "Madman's Whispering Rod",
               "jobs": [24],
+              "progress": 66660,
+              "past": 3,
               "item": 2049,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Quicktongue Materia III", "jobs": [24], "tip": "Meld both into the Madman's Whispering Rod", "item": 5721, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Quicktongue Materia III",
+              "jobs": [24],
+              "progress": 66660,
+              "past": 3,
+              "tip": "Meld both into the Madman's Whispering Rod",
+              "item": 5721,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [24],
+              "during": 66660,
+              "progress": 66660,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -177,26 +247,40 @@
             {
               "name": "Champion's Lance",
               "jobs": [22],
+              "progress": 66658,
+              "past": 3,
               "item": 1879,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Savage Aim Materia III", "jobs": [22], "tip": "Meld both into the Champion's Lance", "item": 5671, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Savage Aim Materia III",
+              "jobs": [22],
+              "progress": 66658,
+              "past": 3,
+              "tip": "Meld both into the Champion's Lance",
+              "item": 5671,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [22],
+              "during": 66658,
+              "progress": 66658,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Natalan"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Swiftbeak"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Natalan", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Swiftbeak", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
@@ -208,26 +292,40 @@
             {
               "name": "Longarm's Composite Bow",
               "jobs": [23],
+              "progress": 66661,
+              "past": 3,
               "item": 1949,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Heavens' Eye Materia III", "jobs": [23], "tip": "Meld both into the Longarm's Composite Bow", "item": 5666, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Heavens' Eye Materia III",
+              "jobs": [23],
+              "progress": 66661,
+              "past": 3,
+              "tip": "Meld both into the Longarm's Composite Bow",
+              "item": 5666,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [23],
+              "during": 66661,
+              "progress": 66661,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Natalan"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Windtalon"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Natalan", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Windtalon", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
@@ -239,26 +337,40 @@
             {
               "name": "Vamper's Knives",
               "jobs": [30],
+              "progress": 67115,
+              "past": 3,
               "item": 9224,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
             },
-            {"name": "Heavens' Eye Materia III", "jobs": [30], "tip": "Meld both into the Vamper's Knives", "item": 5666, "count": 2, "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]},
+            {
+              "name": "Heavens' Eye Materia III",
+              "jobs": [30],
+              "progress": 67115,
+              "past": 3,
+              "tip": "Meld both into the Vamper's Knives",
+              "item": 5666,
+              "count": 2,
+              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
+            },
             {
               "name": "A Relic Reborn",
               "jobs": [30],
+              "during": 67115,
+              "progress": 67115,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
@@ -270,6 +382,8 @@
             {
               "name": "Erudite's Picatrix of Healing",
               "jobs": [28],
+              "progress": 66663,
+              "past": 3,
               "item": 2201,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -277,6 +391,8 @@
             {
               "name": "Quicktongue Materia III",
               "jobs": [28],
+              "progress": 66663,
+              "past": 3,
               "tip": "Meld both into the Erudite's Picatrix of Healing",
               "item": 5721,
               "count": 2,
@@ -285,18 +401,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [28],
+              "during": 66663,
+              "progress": 66663,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
@@ -308,6 +427,8 @@
             {
               "name": "Erudite's Picatrix of Casting",
               "jobs": [27],
+              "progress": 66662,
+              "past": 3,
               "item": 2202,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -315,6 +436,8 @@
             {
               "name": "Savage Might Materia III",
               "jobs": [27],
+              "progress": 66662,
+              "past": 3,
               "tip": "Meld both into the Erudite's Picatrix of Casting",
               "item": 5676,
               "count": 2,
@@ -323,18 +446,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [27],
+              "during": 66662,
+              "progress": 66662,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sylphlands"},
-                {"name": "Give Gerolt the timeworn weapon and the melded one"},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74},
-                {"name": "Amdapor Keep", "duty": 14},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book"},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sylpheed Snarl, Sigh, Screech"},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60}
+                {"name": "Loot the timeworn weapon from a coffer in Sylphlands", "past": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
+                {"name": "Amdapor Keep", "duty": 14, "past": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sylpheed Snarl, Sigh, Screech", "past": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sylphlands, East Shroud", "at": {"name": "East Shroud", "zone": "East Shroud", "territory": 152, "map": 5}}],
@@ -378,8 +504,11 @@
         {
           "name": "Atma",
           "itemLevel": 100,
-          "turnIn": {"text": "Hand all 12 atmas to Jalzahn. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}},
-          "tip": "Keep the Zenith weapon equipped. About one FATE in five drops an atma, and level sync is fine.",
+          "turnIn": {
+            "text": "Hand all 12 atmas to Jalzahn. Wear the Zenith weapon to accept and continue the quests. For the hand-in keep it in your bags, not equipped",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+          },
+          "tip": "Atmas only drop after Up in Arms, with the Zenith weapon equipped. About one FATE in five drops one, and level sync is fine. Paladins can wear either piece, but need both for the hand-in.",
           "weapons": {"19": [7824, 7833], "20": [7825], "21": [7826], "22": [7827], "23": [7828], "24": [7829], "25": [7830], "27": [7831], "28": [7832], "30": [9251]},
           "tasks": [
             {
@@ -490,8 +619,11 @@
         {
           "name": "Animus",
           "itemLevel": 100,
-          "turnIn": {"text": "Hand the last book to Jalzahn. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}},
-          "tip": "One book at a time, with the Atma weapon equipped. Buying another book drops the unfinished one. The leves need the Chief Sergeant rank. Dungeons here can double as Zodiac Braves drops.",
+          "turnIn": {
+            "text": "Bring the Atma weapon to Jalzahn when all nine books are done. Wear the Atma weapon to accept and continue the quests. For the hand-in keep it in your bags, not equipped",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+          },
+          "tip": "Wear the Atma weapon to buy a book too. One book at a time: finish it first, because an unfinished book loses its progress. Not all nine are on sale at first. The Grand Company leves in Mor Dhona need the Chief Sergeant rank. Paladins do seven books with the sword and two with the shield. From your second weapon on, these dungeons can double as Zodiac Braves drops.",
           "weapons": {"19": [7834, 7843], "20": [7835], "21": [7836], "22": [7837], "23": [7838], "24": [7839], "25": [7840], "27": [7841], "28": [7842], "30": [9252]},
           "tasks": [
             {
@@ -525,7 +657,10 @@
         {
           "name": "Novus",
           "itemLevel": 110,
-          "turnIn": {"text": "Bring the full sphere scroll to Jalzahn. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}},
+          "turnIn": {
+            "text": "Bring the full sphere scroll to Jalzahn. Wear the Animus weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+          },
           "weapons": {"19": [7863, 7872], "20": [7864], "21": [7865], "22": [7866], "23": [7867], "24": [7868], "25": [7869], "27": [7870], "28": [7871], "30": [9253]},
           "tasks": [
             {
@@ -575,7 +710,7 @@
                   "unit": "day",
                   "note": "One free map after a High-level Dungeons roulette. Unlocked by One Man's Trash from Ealdwine"
                 },
-                {"via": "fates", "name": "Gold FATEs with the Animus weapon equipped", "note": "Random drop, rate unknown"}
+                {"via": "fates", "name": "Gold FATEs with the Animus weapon equipped", "note": "Random drop, rate unknown. A Novus or Nexus weapon works too"}
               ],
               "weapon": "NotNeeded",
               "weaponNote": "except for the FATEs, where you must wear an Animus, Novus or Nexus weapon"
@@ -586,14 +721,23 @@
               "manual": true,
               "tip": "Trade the three inks to Hubairtin for the sphere scroll first. Use at most five stats, and most stop at 44. A failed meld eats the materia, never the alexandrite.",
               "count": 75,
-              "sources": [{"via": "gil", "name": "Market board, cheap secondary stats", "note": "Grade I first. A stat opens its next grade after 11 successes. Buy about 20 of each grade per stat"}]
+              "sources": [
+                {
+                  "via": "gil",
+                  "name": "Market board, cheap secondary stats",
+                  "note": "Grade I first. A stat opens its next grade after 11 successes. Buy about 20 of each grade per stat. Paladins have a scroll for the sword (53) and one for the shield (22), with lower limits per stat"
+                }
+              ]
             }
           ]
         },
         {
           "name": "Nexus",
           "itemLevel": 115,
-          "turnIn": {"text": "Hand the soulglazed Novus to Jalzahn. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}},
+          "turnIn": {
+            "text": "Hand the soulglazed Novus to Jalzahn. Wear the Novus weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+          },
           "tip": "Jalzahn must soulglaze the Novus before light counts. A bonus duty gives one tier more light and changes every two hours. Paladins need sword and shield.",
           "weapons": {"19": [8649, 8658], "20": [8650], "21": [8651], "22": [8652], "23": [8653], "24": [8654], "25": [8655], "27": [8656], "28": [8657], "30": [9254]},
           "tasks": [
@@ -613,7 +757,8 @@
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 4", "duty": 110, "yield": 32, "note": "10 to 30 seconds unsynced at 100"},
                 {"via": "duties", "name": "The Aurum Vale", "duty": 5, "yield": 48, "note": "2 to 3 minutes unsynced"},
                 {"via": "duties", "name": "Syrcus Tower", "duty": 102, "yield": 96, "note": "Also gives a Loathsome Memory for the Resistance weapon"},
-                {"via": "duties", "name": "The World of Darkness", "duty": 111, "yield": 96},
+                {"via": "duties", "name": "The World of Darkness", "duty": 111, "yield": 96, "note": "Also gives a Loathsome Memory for the Resistance weapon"},
+                {"via": "duties", "name": "The Labyrinth of the Ancients", "duty": 92, "yield": 48, "note": "Also gives a Loathsome Memory for the Resistance weapon"},
                 {"via": "duties", "name": "The Thousand Maws of Toto-Rak", "duty": 1, "yield": 48},
                 {"via": "duties", "name": "The Tam-Tara Deepcroft", "duty": 2, "yield": 48},
                 {"via": "duties", "name": "Sastasha", "duty": 4, "yield": 48},
@@ -634,7 +779,9 @@
                 {"via": "duties", "name": "Snowcloak", "duty": 27, "yield": 48},
                 {"via": "duties", "name": "Sastasha (Hard)", "duty": 28, "yield": 48},
                 {"via": "duties", "name": "The Keeper of the Lake", "duty": 32, "yield": 48},
-                {"via": "duties", "name": "The Labyrinth of the Ancients", "duty": 92, "yield": 48},
+                {"via": "duties", "name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "yield": 48},
+                {"via": "duties", "name": "The Wanderer's Palace (Hard)", "duty": 30, "yield": 48},
+                {"via": "duties", "name": "Amdapor Keep (Hard)", "duty": 29, "yield": 48},
                 {"via": "duties", "name": "Thornmarch (Extreme)", "duty": 67, "yield": 32},
                 {"via": "duties", "name": "The Navel (Extreme)", "duty": 64, "yield": 32},
                 {"via": "duties", "name": "The Whorleater (Extreme)", "duty": 73, "yield": 32},
@@ -647,6 +794,10 @@
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 2", "duty": 99, "yield": 32},
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 3", "duty": 100, "yield": 32},
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 4", "duty": 101, "yield": 32},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 1", "duty": 103, "yield": 32},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 2", "duty": 104, "yield": 32},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 3", "duty": 105, "yield": 32},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 4", "duty": 106, "yield": 32},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 1", "duty": 107, "yield": 32},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 2", "duty": 108, "yield": 32},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 3", "duty": 109, "yield": 32},
@@ -669,6 +820,9 @@
                 {"via": "duties", "name": "The Minstrel's Ballad: Ultima's Bane", "duty": 68, "yield": 16},
                 {"via": "duties", "name": "The Howling Eye (Extreme)", "duty": 65, "yield": 16},
                 {"via": "duties", "name": "The Binding Coil of Bahamut - Turn 4", "duty": 96, "yield": 16},
+                {"via": "duties", "name": "The Bowl of Embers", "duty": 56, "yield": 8},
+                {"via": "duties", "name": "The Navel", "duty": 57, "yield": 8},
+                {"via": "duties", "name": "The Howling Eye", "duty": 58, "yield": 8},
                 {"via": "fates", "name": "Any FATE", "yield": 8}
               ],
               "weapon": "Equipped",
@@ -680,8 +834,11 @@
         {
           "name": "Zodiac",
           "itemLevel": 125,
-          "turnIn": {"text": "Hand everything to Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}},
-          "tip": "A dungeon run before its quest asks for the item gives nothing, so follow the order in each quest. All four quests can run side by side.",
+          "turnIn": {
+            "text": "Hand everything to Jalzahn. Wear the Nexus weapon to accept and continue the quests, Paladins with sword and shield",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+          },
+          "tip": "A dungeon run before its quest asks for the item gives nothing, so follow the order in each quest. All four quests can run side by side. His Dark Materia comes last, it needs the results of all four.",
           "weapons": {"19": [9491, 9500], "20": [9492], "21": [9493], "22": [9494], "23": [9495], "24": [9496], "25": [9497], "27": [9498], "28": [9499], "30": [9501]},
           "tasks": [
             {
@@ -707,6 +864,7 @@
             },
             {
               "name": "Bombard Core",
+              "proofs": [9506, 9507, 9508, 9509],
               "tip": "One for each of the four quests. Needs the Second Lieutenant rank.",
               "item": 9539,
               "count": 4,
@@ -714,6 +872,7 @@
             },
             {
               "name": "Sacred Spring Water",
+              "proofs": [9506, 9507, 9508, 9509],
               "tip": "One for each of the four quests",
               "item": 9540,
               "count": 4,
@@ -725,6 +884,7 @@
             },
             {
               "name": "A Ponze of Flesh",
+              "proofs": [9506],
               "checks": [{"name": "Quest finished"}],
               "tip": "Order: bombard core, spring water and crystal, then the four dungeons in two pairs, then the crafted items.",
               "count": 1,
@@ -733,14 +893,16 @@
             {
               "name": "Bronze Lake Crystal",
               "quest": 65893,
+              "proofs": [9506],
               "item": 9538,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Junkmonger", "currency": 1, "price": 100000, "at": {"name": "Junkmonger", "zone": "Upper La Noscea", "territory": 139, "map": 19, "x": 14.9, "y": 24.2}}],
+              "sources": [{"via": "gil", "name": "Junkmonger", "currency": 1, "price": 100000, "at": {"name": "Junkmonger", "zone": "Upper La Noscea", "territory": 139, "map": 19, "x": 26.2, "y": 26.5}}],
               "unlock": 65892
             },
             {
               "name": "Perfect Firewood",
               "quest": 65893,
+              "proofs": [9506],
               "hq": true,
               "item": 9511,
               "count": 1,
@@ -757,6 +919,7 @@
             {
               "name": "Furnace Ring",
               "quest": 65893,
+              "proofs": [9506],
               "hq": true,
               "item": 9510,
               "count": 1,
@@ -773,6 +936,7 @@
             {
               "name": "Horn of the Beast",
               "quest": 65893,
+              "proofs": [9506],
               "during": 65893,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001528,
@@ -785,6 +949,7 @@
             {
               "name": "Gobmachine Bangplate",
               "quest": 65893,
+              "proofs": [9506],
               "during": 65893,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001529,
@@ -797,6 +962,7 @@
             {
               "name": "Narasimha Hide",
               "quest": 65893,
+              "proofs": [9506],
               "during": 65893,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001530,
@@ -809,6 +975,7 @@
             {
               "name": "Sickle Fang",
               "quest": 65893,
+              "proofs": [9506],
               "during": 65893,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001531,
@@ -820,6 +987,7 @@
             },
             {
               "name": "Labor of Love",
+              "proofs": [9507],
               "checks": [{"name": "Quest finished"}],
               "tip": "Order: resin, then the four dungeons in two pairs, then the crafted items, then bombard core and spring water.",
               "count": 1,
@@ -828,14 +996,16 @@
             {
               "name": "Allagan Resin",
               "quest": 65894,
+              "proofs": [9507],
               "item": 9542,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 18.3, "y": 12.8}}],
+              "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 15.9, "y": 29.1}}],
               "unlock": 65892
             },
             {
               "name": "Perfect Pestle",
               "quest": 65894,
+              "proofs": [9507],
               "hq": true,
               "item": 9513,
               "count": 1,
@@ -852,6 +1022,7 @@
             {
               "name": "Perfect Mortar",
               "quest": 65894,
+              "proofs": [9507],
               "hq": true,
               "item": 9512,
               "count": 1,
@@ -868,6 +1039,7 @@
             {
               "name": "Vale Bubo",
               "quest": 65894,
+              "proofs": [9507],
               "during": 65894,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001532,
@@ -880,6 +1052,7 @@
             {
               "name": "Voidweave",
               "quest": 65894,
+              "proofs": [9507],
               "during": 65894,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001533,
@@ -892,6 +1065,7 @@
             {
               "name": "Amdapor Vellum",
               "quest": 65894,
+              "proofs": [9507],
               "during": 65894,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001534,
@@ -904,6 +1078,7 @@
             {
               "name": "Indigo Pearl",
               "quest": 65894,
+              "proofs": [9507],
               "during": 65894,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001535,
@@ -915,6 +1090,7 @@
             },
             {
               "name": "Method in His Malice",
+              "proofs": [9508],
               "checks": [{"name": "Quest finished"}],
               "tip": "Order: the four dungeons one at a time, then the crafted items, then bombard core, spring water and sand.",
               "count": 1,
@@ -923,14 +1099,16 @@
             {
               "name": "Furite Sand",
               "quest": 65895,
+              "proofs": [9508],
               "item": 9543,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 26.4, "y": 16.4}}],
+              "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.3, "y": 16.0}}],
               "unlock": 65892
             },
             {
               "name": "Perfect Vellum",
               "quest": 65895,
+              "proofs": [9508],
               "hq": true,
               "item": 9514,
               "count": 1,
@@ -947,6 +1125,7 @@
             {
               "name": "Perfect Pounce",
               "quest": 65895,
+              "proofs": [9508],
               "hq": true,
               "item": 9515,
               "count": 1,
@@ -963,6 +1142,7 @@
             {
               "name": "Tonberry King Blood",
               "quest": 65895,
+              "proofs": [9508],
               "during": 65895,
               "tip": "Only drops when the quest asks for it: first.",
               "item": 2001536,
@@ -975,6 +1155,7 @@
             {
               "name": "Royal Gigant Blood",
               "quest": 65895,
+              "proofs": [9508],
               "during": 65895,
               "tip": "Only drops when the quest asks for it: second.",
               "item": 2001537,
@@ -987,6 +1168,7 @@
             {
               "name": "Kraken Blood",
               "quest": 65895,
+              "proofs": [9508],
               "during": 65895,
               "tip": "Only drops when the quest asks for it: third.",
               "item": 2001538,
@@ -999,6 +1181,7 @@
             {
               "name": "Vicegerent Blood",
               "quest": 65895,
+              "proofs": [9508],
               "during": 65895,
               "tip": "Only drops when the quest asks for it: fourth.",
               "item": 2001539,
@@ -1010,14 +1193,16 @@
             },
             {
               "name": "A Treasured Mother",
+              "proofs": [9509],
               "checks": [{"name": "Quest finished"}],
-              "tip": "Order: bombard core, spring water and kettle, then three dungeons, then The Stone Vigil (Hard), then the crafted items.",
+              "tip": "Order: bombard core, spring water and kettle, then talk to Ealdwine in Swiftperch, then three dungeons, back to him, The Stone Vigil (Hard), back to him, then the crafted items. Brangwine may not offer this quest while Morbid Motivation is active.",
               "count": 1,
               "sources": [{"via": "other", "name": "Quest from Brangwine", "at": {"name": "Brangwine", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.0, "y": 6.7}}]
             },
             {
               "name": "Brass Kettle",
               "quest": 65896,
+              "proofs": [9509],
               "item": 9544,
               "count": 1,
               "sources": [{"via": "gil", "name": "Tool supplier & mender", "currency": 1, "price": 100000, "at": {"name": "Tool supplier & mender", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.9, "y": 19.0}}],
@@ -1026,6 +1211,7 @@
             {
               "name": "Perfect Cloth",
               "quest": 65896,
+              "proofs": [9509],
               "hq": true,
               "item": 9517,
               "count": 1,
@@ -1042,6 +1228,7 @@
             {
               "name": "Tailor-made Eel Pie",
               "quest": 65896,
+              "proofs": [9509],
               "hq": true,
               "item": 9516,
               "count": 1,
@@ -1058,6 +1245,7 @@
             {
               "name": "Lost Treasure of Amdapor",
               "quest": 65896,
+              "proofs": [9509],
               "during": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001540,
@@ -1070,6 +1258,7 @@
             {
               "name": "Lost Treasure of Pharos Sirius",
               "quest": 65896,
+              "proofs": [9509],
               "during": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001541,
@@ -1082,6 +1271,7 @@
             {
               "name": "Lost Treasure of the Tam-Tara Deepcroft",
               "quest": 65896,
+              "proofs": [9509],
               "during": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001542,
@@ -1094,6 +1284,7 @@
             {
               "name": "Lost Treasure of the Stone Vigil",
               "quest": 65896,
+              "proofs": [9509],
               "during": 65896,
               "tip": "Only drops when the quest asks for it: last.",
               "item": 2001543,
@@ -1109,10 +1300,10 @@
           "name": "Zeta",
           "itemLevel": 135,
           "turnIn": {
-            "text": "Hand the weapon with 12 awakened mahatma to Jalzahn. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Hand the weapon with 12 awakened mahatma to Jalzahn. Wear the Zodiac weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
             "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
           },
-          "tip": "Go back to Remon for the next mahatma each time one is full. Each needs 40 points, and extra points are probably lost, so plan 3 runs of 16 points or 2 runs of 24 per mahatma.",
+          "tip": "Go back to Remon for the next mahatma each time one is full. Each needs 40 points, and extra points are probably lost, so plan 3 runs of 16 points or 2 runs of 24 per mahatma. Paladins attach the mahatma to the sword only, the shield fills with it.",
           "weapons": {"19": [10054, 10063], "20": [10055], "21": [10056], "22": [10057], "23": [10058], "24": [10059], "25": [10060], "27": [10061], "28": [10062], "30": [10064]},
           "tasks": [
             {
@@ -1159,11 +1350,11 @@
                 {"via": "duties", "name": "Sastasha (Hard)", "duty": 28, "yield": 24},
                 {"via": "duties", "name": "The Keeper of the Lake", "duty": 32, "yield": 24},
                 {"via": "duties", "name": "The Labyrinth of the Ancients", "duty": 92, "yield": 24},
-                {"via": "duties", "name": "Pharos Sirius", "duty": 17, "yield": 24},
-                {"via": "duties", "name": "Halatali (Hard)", "duty": 21, "yield": 24},
                 {"via": "duties", "name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "yield": 24},
                 {"via": "duties", "name": "The Wanderer's Palace (Hard)", "duty": 30, "yield": 24},
                 {"via": "duties", "name": "Amdapor Keep (Hard)", "duty": 29, "yield": 24},
+                {"via": "duties", "name": "Pharos Sirius", "duty": 17, "yield": 24},
+                {"via": "duties", "name": "Halatali (Hard)", "duty": 21, "yield": 24},
                 {"via": "duties", "name": "Thornmarch (Extreme)", "duty": 67, "yield": 16},
                 {"via": "duties", "name": "The Navel (Extreme)", "duty": 64, "yield": 16},
                 {"via": "duties", "name": "The Whorleater (Extreme)", "duty": 73, "yield": 16},
@@ -1173,6 +1364,10 @@
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 2", "duty": 99, "yield": 16},
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 3", "duty": 100, "yield": 16},
                 {"via": "duties", "name": "The Second Coil of Bahamut - Turn 4", "duty": 101, "yield": 16},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 1", "duty": 103, "yield": 16},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 2", "duty": 104, "yield": 16},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 3", "duty": 105, "yield": 16},
+                {"via": "duties", "name": "The Second Coil of Bahamut (Savage) - Turn 4", "duty": 106, "yield": 16},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 1", "duty": 107, "yield": 16},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 2", "duty": 108, "yield": 16},
                 {"via": "duties", "name": "The Final Coil of Bahamut - Turn 3", "duty": 109, "yield": 16},
@@ -1200,6 +1395,12 @@
                 {"via": "duties", "name": "The Porta Decumana", "duty": 830, "yield": 8},
                 {"via": "duties", "name": "The Minstrel's Ballad: Ultima's Bane", "duty": 68, "yield": 8},
                 {"via": "duties", "name": "The Howling Eye (Extreme)", "duty": 65, "yield": 8},
+                {"via": "duties", "name": "The Bowl of Embers", "duty": 56, "yield": 4},
+                {"via": "duties", "name": "The Navel", "duty": 57, "yield": 4},
+                {"via": "duties", "name": "The Howling Eye", "duty": 58, "yield": 4},
+                {"via": "duties", "name": "The Dragon's Neck", "duty": 81, "yield": 4},
+                {"via": "duties", "name": "A Relic Reborn: the Chimera", "duty": 74, "yield": 4},
+                {"via": "duties", "name": "A Relic Reborn: the Hydra", "duty": 75, "yield": 4},
                 {"via": "fates", "name": "Any FATE", "yield": 4}
               ],
               "weapon": "Equipped",
@@ -1218,7 +1419,7 @@
         {
           "name": "Animated",
           "itemLevel": 170,
-          "turnIn": {"quest": 67748, "text": "Trade the crystals for nodules at Syndony in Mor Dhona, then see Ardashir", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
+          "turnIn": {"quest": 67748, "text": "See Rowena in Mor Dhona, trade the crystals for nodules at Syndony there, then see Ardashir", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
           "tip": "Needs level 60 and the main quest Heavensward. A Zodiac Zeta weapon can be traded for both nodules, but that destroys it. These FATEs also drop Resistance memories, so run both at once.",
           "weapons": {"19": [13611, 13624], "20": [13612], "21": [13613], "22": [13614], "23": [13615], "24": [13619], "25": [13620], "27": [13621], "28": [13622], "30": [13616], "31": [13618], "32": [13617], "33": [13623]},
           "tasks": [
@@ -1232,7 +1433,7 @@
             {
               "name": "Luminous Wind Crystal",
               "during": 67748,
-              "alt": 13575,
+              "proofs": [13575],
               "item": 13570,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in The Sea of Clouds", "at": {"name": "The Sea of Clouds", "zone": "The Sea of Clouds", "territory": 401, "map": 215}, "yield": 0.33}],
@@ -1242,7 +1443,7 @@
             {
               "name": "Luminous Fire Crystal",
               "during": 67748,
-              "alt": 13575,
+              "proofs": [13575],
               "item": 13571,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Azys Lla", "at": {"name": "Azys Lla", "zone": "Azys Lla", "territory": 402, "map": 216}, "yield": 0.33}],
@@ -1252,7 +1453,7 @@
             {
               "name": "Luminous Lightning Crystal",
               "during": 67748,
-              "alt": 13575,
+              "proofs": [13575],
               "item": 13573,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in The Churning Mists", "at": {"name": "The Churning Mists", "zone": "The Churning Mists", "territory": 400, "map": 214}, "yield": 0.33}],
@@ -1262,7 +1463,7 @@
             {
               "name": "Luminous Ice Crystal",
               "during": 67748,
-              "alt": 13576,
+              "proofs": [13576],
               "item": 13569,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Coerthas Western Highlands", "at": {"name": "Coerthas Western Highlands", "zone": "Coerthas Western Highlands", "territory": 397, "map": 211}, "yield": 0.33}],
@@ -1272,7 +1473,7 @@
             {
               "name": "Luminous Earth Crystal",
               "during": 67748,
-              "alt": 13576,
+              "proofs": [13576],
               "item": 13572,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in The Dravanian Forelands", "at": {"name": "The Dravanian Forelands", "zone": "The Dravanian Forelands", "territory": 398, "map": 212}, "yield": 0.33}],
@@ -1282,7 +1483,7 @@
             {
               "name": "Luminous Water Crystal",
               "during": 67748,
-              "alt": 13576,
+              "proofs": [13576],
               "item": 13574,
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in The Dravanian Hinterlands", "at": {"name": "The Dravanian Hinterlands", "zone": "The Dravanian Hinterlands", "territory": 399, "map": 213}, "yield": 0.33}],
@@ -1296,7 +1497,7 @@
           "itemLevel": 200,
           "turnIn": {
             "quest": 67749,
-            "text": "Talk to Ardashir between the sets. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Talk to Ardashir between the sets. Wear the weapon the whole time, except for the last talk in Azys Lla. Then keep it in your bags",
             "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
           },
           "tip": "Must be done in order with the Animated weapon equipped. Several of these dungeons need their own unlock quest. Talk to Ardashir after dungeons 3, 6 and 10. He waits in Southern Thanalan, the South Shroud, the Pillars and then Azys Lla.",
@@ -1304,17 +1505,19 @@
           "tasks": [
             {
               "name": "Ten dungeons in order",
+              "during": 67749,
+              "progress": 67749,
               "checks": [
-                {"name": "Snowcloak", "duty": 27},
-                {"name": "Sastasha (Hard)", "duty": 28},
-                {"name": "The Sunken Temple of Qarn (Hard)", "duty": 26},
-                {"name": "The Keeper of the Lake", "duty": 32},
-                {"name": "The Wanderer's Palace (Hard)", "duty": 30},
-                {"name": "Amdapor Keep (Hard)", "duty": 29},
-                {"name": "The Dusk Vigil", "duty": 36},
-                {"name": "Sohm Al", "duty": 37},
-                {"name": "The Aery", "duty": 39},
-                {"name": "The Vault", "duty": 34}
+                {"name": "Snowcloak", "duty": 27, "past": 1},
+                {"name": "Sastasha (Hard)", "duty": 28, "past": 2},
+                {"name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "past": 3},
+                {"name": "The Keeper of the Lake", "duty": 32, "past": 5},
+                {"name": "The Wanderer's Palace (Hard)", "duty": 30, "past": 6},
+                {"name": "Amdapor Keep (Hard)", "duty": 29, "past": 7},
+                {"name": "The Dusk Vigil", "duty": 36, "past": 9},
+                {"name": "Sohm Al", "duty": 37, "past": 10},
+                {"name": "The Aery", "duty": 39, "past": 11},
+                {"name": "The Vault", "duty": 34, "past": 12}
               ],
               "count": 1,
               "weapon": "Equipped",
@@ -1328,13 +1531,14 @@
           "itemLevel": 210,
           "turnIn": {
             "quest": 67750,
-            "text": "Trade 10 + 4 of each pair at Cristiana in Mor Dhona, then hand the four materials to Gerolt in Azys Lla. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Trade 10 + 4 of each pair at Cristiana in Mor Dhona, then hand the four materials to Gerolt in Azys Lla. Cristiana only trades after you accept the quest from Ardashir. For the hand-in keep the old weapon in your bags, not equipped. Only wear it to accept the quest",
             "at": {"name": "Cristiana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 21.4, "y": 5.5}
           },
           "weapons": {"19": [13223, 13236], "20": [13224], "21": [13225], "22": [13226], "23": [13227], "24": [13231], "25": [13232], "27": [13233], "28": [13234], "30": [13228], "31": [13230], "32": [13229], "33": [13235]},
           "tasks": [
             {
               "name": "Unidentifiable Bone",
+              "proofs": [13577],
               "item": 13582,
               "count": 10,
               "sources": [
@@ -1352,6 +1556,7 @@
             },
             {
               "name": "Unidentifiable Shell",
+              "proofs": [13578],
               "item": 13584,
               "count": 10,
               "sources": [
@@ -1361,13 +1566,15 @@
                 {"via": "other", "name": "Luna Vanu", "currency": 21074, "price": 6, "at": {"name": "Luna Vanu", "zone": "The Sea of Clouds", "territory": 401, "map": 215, "x": 7.0, "y": 14.3}},
                 {"via": "other", "name": "Vath stickpeddler", "currency": 21079, "price": 6, "at": {"name": "Vath stickpeddler", "zone": "The Dravanian Forelands", "territory": 398, "map": 212, "x": 23.7, "y": 19.1}},
                 {"via": "other", "name": "Mogmul Mogbelly", "currency": 21080, "price": 18, "at": {"name": "Mogmul Mogbelly", "zone": "The Churning Mists", "territory": 400, "map": 214, "x": 16.0, "y": 28.5}},
-                {"via": "duties", "name": "Alexander - The Cuff of the Father", "duty": 113, "yield": 0.333, "note": "3 Precision Gordian Lens trade for one at Sabina in Idyllshire"}
+                {"via": "duties", "name": "Alexander - The Cuff of the Father", "duty": 113, "yield": 0.333, "note": "3 Precision Gordian Lens trade for one at Sabina in Idyllshire"},
+                {"via": "other", "name": "Treasure maps", "note": "Dragonskin or Wyvernskin"}
               ],
               "weapon": "NotNeeded",
               "unsync": true
             },
             {
               "name": "Unidentifiable Ore",
+              "proofs": [13579],
               "item": 13586,
               "count": 10,
               "sources": [
@@ -1377,13 +1584,15 @@
                 {"via": "other", "name": "Luna Vanu", "currency": 21074, "price": 6, "at": {"name": "Luna Vanu", "zone": "The Sea of Clouds", "territory": 401, "map": 215, "x": 7.0, "y": 14.3}},
                 {"via": "other", "name": "Vath stickpeddler", "currency": 21079, "price": 6, "at": {"name": "Vath stickpeddler", "zone": "The Dravanian Forelands", "territory": 398, "map": 212, "x": 23.7, "y": 19.1}},
                 {"via": "other", "name": "Mogmul Mogbelly", "currency": 21080, "price": 18, "at": {"name": "Mogmul Mogbelly", "zone": "The Churning Mists", "territory": 400, "map": 214, "x": 16.0, "y": 28.5}},
-                {"via": "duties", "name": "Alexander - The Arm of the Father", "duty": 114, "yield": 0.333, "note": "3 Precision Gordian Spring trade for one at Sabina in Idyllshire"}
+                {"via": "duties", "name": "Alexander - The Arm of the Father", "duty": 114, "yield": 0.333, "note": "3 Precision Gordian Spring trade for one at Sabina in Idyllshire"},
+                {"via": "other", "name": "Treasure maps", "note": "Archaeoskin, Dragonskin or Wyvernskin"}
               ],
               "weapon": "NotNeeded",
               "unsync": true
             },
             {
               "name": "Unidentifiable Seeds",
+              "proofs": [13580],
               "item": 13588,
               "count": 10,
               "sources": [
@@ -1401,6 +1610,7 @@
             },
             {
               "name": "Adamantite Francesca",
+              "proofs": [13577],
               "item": 13589,
               "count": 4,
               "sources": [
@@ -1411,6 +1621,7 @@
             },
             {
               "name": "Titanium Alloy Mirror",
+              "proofs": [13578],
               "item": 13591,
               "count": 4,
               "sources": [
@@ -1421,6 +1632,7 @@
             },
             {
               "name": "Dispelling Arrow",
+              "proofs": [13579],
               "item": 13593,
               "count": 4,
               "sources": [
@@ -1431,6 +1643,7 @@
             },
             {
               "name": "Kingcake",
+              "proofs": [13580],
               "item": 13595,
               "count": 4,
               "sources": [
@@ -1476,6 +1689,8 @@
             {
               "name": "Umbrite",
               "counter": "sand",
+              "progress": 67864,
+              "past": 2,
               "item": 15840,
               "count": 60,
               "sources": [
@@ -1486,6 +1701,8 @@
             {
               "name": "Crystal Sand",
               "counter": "sand",
+              "progress": 67864,
+              "past": 2,
               "item": 15841,
               "count": 60,
               "sources": [
@@ -1508,12 +1725,37 @@
                   "yield": 2,
                   "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
                   "ungated": true,
-                  "note": "The Grand Company quartermaster sells moonstone for 4,000 seals"
+                  "note": "The Grand Company quartermaster sells moonstone for 4,000 seals. Needs Second Lieutenant"
                 },
-                {"via": "other", "name": "Inferno Horn + Crag Heart + Diamond Tear", "yield": 2, "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7}, "note": "From primals"},
-                {"via": "other", "name": "Vortex Feather + Barb of the Whorl + Large Levin Orb", "yield": 2, "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7}, "note": "From primals"},
+                {
+                  "via": "other",
+                  "name": "Inferno Horn + Crag Heart + Diamond Tear",
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "From Ifrit, Titan and Shiva (Extreme), or the market board"
+                },
+                {
+                  "via": "other",
+                  "name": "Vortex Feather + Barb of the Whorl + Large Levin Orb",
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "From Garuda, Leviathan and Ramuh (Extreme), or the market board"
+                },
                 {"via": "crafting", "name": "Garlond Steel + Celestine + High Allagan Chimera Leather", "yield": 2, "note": "Or buy the set on the market board"},
-                {"via": "other", "name": "Amber-encased Vilekin from Heavensward levequests", "yield": 2},
+                {
+                  "via": "other",
+                  "name": "Battlecraft and Fieldcraft Demimateria, 3 of grade I and 2 of grade II each",
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "From desynthesis"
+                },
+                {
+                  "via": "other",
+                  "name": "Amber-encased Vilekin from Heavensward levequests",
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "From random chests in battlecraft Temple Leves"
+                },
                 {
                   "via": "tomestones",
                   "name": "One each of Unidentifiable Bone, Shell, Ore and Seeds",
@@ -1527,6 +1769,8 @@
             {
               "name": "Treatments done",
               "counter": "sand",
+              "progress": 67864,
+              "past": 2,
               "manual": true,
               "count": 60,
               "sources": [
@@ -1547,13 +1791,15 @@
           "itemLevel": 260,
           "turnIn": {
             "quest": 67915,
-            "text": "Accept it from Ardashir, hand 50 Singing Clusters to Blamprest in Idyllshire, then return to Ardashir. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Accept it from Ardashir, hand 50 Singing Clusters to Blamprest in Idyllshire, then return to Ardashir. For the hand-in keep the old weapon in your bags, not equipped. Only wear it to accept the quest",
             "at": {"name": "Blamprest", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 8.0, "y": 6.1}
           },
           "weapons": {"19": [15237, 15250], "20": [15238], "21": [15239], "22": [15240], "23": [15241], "24": [15245], "25": [15246], "27": [15247], "28": [15248], "30": [15242], "31": [15244], "32": [15243], "33": [15249]},
           "tasks": [
             {
               "name": "Singing Cluster",
+              "progress": 67915,
+              "past": 2,
               "item": 16064,
               "count": 50,
               "sources": [
@@ -1565,7 +1811,7 @@
                   "yield": 18,
                   "unit": "week",
                   "at": {"name": "Amphelice", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 8.0, "y": 5.9},
-                  "note": "Three Leveling roulettes. Opens after your first Sharpened weapon"
+                  "note": "Three Leveling roulettes. Opens during Future Proof, once you have talked to Blamprest"
                 },
                 {
                   "via": "other",
@@ -1573,7 +1819,7 @@
                   "yield": 1,
                   "unit": "day",
                   "at": {"name": "Angelet", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 8.0, "y": 5.9},
-                  "note": "High-level Dungeons roulette. Opens after your first Sharpened weapon"
+                  "note": "High-level Dungeons roulette. Opens during Future Proof, once you have talked to Blamprest"
                 }
               ],
               "weapon": "NotNeeded"
@@ -1585,16 +1831,22 @@
           "itemLevel": 270,
           "turnIn": {
             "quest": 67932,
-            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. Wear the weapon to accept the quest and for density. Keep it in your bags for the first visit to the Verification Node and for the hand-in",
             "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6}
           },
-          "tip": "Order: the three dungeons, their items to Gerolt, the Processing Node with 15 pneumite, the Verification Node, density, then the node again. For density the Sharpened weapon must be equipped when the last boss dies. All three dungeons need their own unlock quest.",
+          "tip": "Order: the three dungeons, their items to Gerolt, the Processing Node, then the Verification Node. From there the pneumite and the density can be done at the same time, then the node again. For density the Sharpened weapon must be equipped when the last boss dies. All three dungeons need their own unlock quest.",
           "weapons": {"19": [15251, 15264], "20": [15252], "21": [15253], "22": [15254], "23": [15255], "24": [15259], "25": [15260], "27": [15261], "28": [15262], "30": [15256], "31": [15258], "32": [15257], "33": [15263]},
           "tasks": [
             {
               "name": "Three dungeons on the weapon job",
-              "checks": [{"name": "The Lost City of Amdapor (Hard)", "duty": 140}, {"name": "The Great Gubal Library (Hard)", "duty": 196}, {"name": "Sohm Al (Hard)", "duty": 221}],
+              "checks": [
+                {"name": "The Lost City of Amdapor (Hard)", "duty": 140, "past": 1, "part": 5},
+                {"name": "The Great Gubal Library (Hard)", "duty": 196, "past": 1, "part": 4},
+                {"name": "Sohm Al (Hard)", "duty": 221, "past": 1, "part": 7}
+              ],
               "quest": 67932,
+              "progress": 67932,
+              "during": 67932,
               "count": 1,
               "weapon": "Bags",
               "ownJob": true,
@@ -1603,7 +1855,7 @@
             },
             {
               "name": "Pneumite",
-              "alt": 16932,
+              "proofs": [16932],
               "quest": 67933,
               "item": 16933,
               "count": 15,
@@ -1619,16 +1871,18 @@
               "name": "Aetheric density",
               "counter": "density",
               "manual": true,
-              "tip": "Runs only count once Ardashir gives you the Enhanced Anima Glass at the Verification Node, after the pneumite. The glass only gives hints. RelicRoute adds up every gain it sees, so type in a start value if you were already on the way.",
+              "progress": 67932,
+              "past": 5,
+              "tip": "Runs only count once you have the Enhanced Anima Glass from the Verification Node. You do not need the pneumite for that.",
               "count": 2000,
               "sources": [
                 {"via": "duties", "name": "Alexander - The Eyes of the Creator (Savage)", "duty": 190, "yield": 96, "note": "21 clears, solo unsynced"},
                 {"via": "duties", "name": "Alexander - The Breath of the Creator (Savage)", "duty": 191, "yield": 96, "note": "Faster with two or more players"},
-                {"via": "duties", "name": "The Void Ark", "duty": 120, "yield": 64, "note": "Also gives a Haunting Memory for the Resistance weapon"},
+                {"via": "duties", "name": "The Void Ark", "duty": 120, "yield": 64, "note": "Also gives Haunting Memories for the Resistance weapon"},
+                {"via": "duties", "name": "The Weeping City of Mhach", "duty": 168, "yield": 64, "note": "Also gives Haunting Memories for the Resistance weapon"},
+                {"via": "duties", "name": "Dun Scaith", "duty": 220, "yield": 64, "note": "Also gives Haunting Memories for the Resistance weapon"},
                 {"via": "duties", "name": "Alexander - The Heart of the Creator (Savage)", "duty": 192, "yield": 96},
                 {"via": "duties", "name": "Alexander - The Soul of the Creator (Savage)", "duty": 193, "yield": 96},
-                {"via": "duties", "name": "The Weeping City of Mhach", "duty": 168, "yield": 64},
-                {"via": "duties", "name": "Dun Scaith", "duty": 220, "yield": 64},
                 {"via": "duties", "name": "Alexander - The Fist of the Son (Savage)", "duty": 147, "yield": 64},
                 {"via": "duties", "name": "Alexander - The Cuff of the Son (Savage)", "duty": 148, "yield": 64},
                 {"via": "duties", "name": "Alexander - The Arm of the Son (Savage)", "duty": 149, "yield": 64},
@@ -1657,6 +1911,23 @@
                 {"via": "duties", "name": "Alexander - The Burden of the Father (Savage)", "duty": 119, "yield": 32},
                 {"via": "duties", "name": "Containment Bay P1T6 (Extreme)", "duty": 184, "yield": 32},
                 {"via": "duties", "name": "Containment Bay Z1T9 (Extreme)", "duty": 224, "yield": 32},
+                {"via": "duties", "name": "The Wanderer's Palace", "duty": 10, "yield": 32},
+                {"via": "duties", "name": "Amdapor Keep", "duty": 14, "yield": 32},
+                {"via": "duties", "name": "Pharos Sirius", "duty": 17, "yield": 32},
+                {"via": "duties", "name": "Copperbell Mines (Hard)", "duty": 18, "yield": 32},
+                {"via": "duties", "name": "Haukke Manor (Hard)", "duty": 19, "yield": 32},
+                {"via": "duties", "name": "Brayflox's Longstop (Hard)", "duty": 20, "yield": 32},
+                {"via": "duties", "name": "Halatali (Hard)", "duty": 21, "yield": 32},
+                {"via": "duties", "name": "The Lost City of Amdapor", "duty": 22, "yield": 32},
+                {"via": "duties", "name": "Hullbreaker Isle", "duty": 23, "yield": 32},
+                {"via": "duties", "name": "The Tam-Tara Deepcroft (Hard)", "duty": 24, "yield": 32},
+                {"via": "duties", "name": "The Stone Vigil (Hard)", "duty": 25, "yield": 32},
+                {"via": "duties", "name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "yield": 32},
+                {"via": "duties", "name": "Snowcloak", "duty": 27, "yield": 32},
+                {"via": "duties", "name": "Sastasha (Hard)", "duty": 28, "yield": 32},
+                {"via": "duties", "name": "Amdapor Keep (Hard)", "duty": 29, "yield": 32},
+                {"via": "duties", "name": "The Wanderer's Palace (Hard)", "duty": 30, "yield": 32},
+                {"via": "duties", "name": "The Keeper of the Lake", "duty": 32, "yield": 32},
                 {"via": "duties", "name": "Containment Bay S1T7 (Extreme)", "duty": 135, "yield": 16},
                 {"via": "duties", "name": "The Minstrel's Ballad: Thordan's Reign", "duty": 91, "yield": 16},
                 {"via": "duties", "name": "The Minstrel's Ballad: Nidhogg's Rage", "duty": 170, "yield": 16},
@@ -1692,7 +1963,11 @@
         {
           "name": "Lux",
           "itemLevel": 275,
-          "turnIn": {"quest": 67940, "text": "Return to Ardashir. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
+          "turnIn": {
+            "quest": 67940,
+            "text": "Return to Ardashir. Wear the weapon until you talked to Ardashir after the trials. Then keep it in your bags to hand in the ink",
+            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
+          },
           "tip": "The last three need the Warring Triad quests, starting with Gods of Eld. Groups: first three, next four, next two, last three. Order inside a group is free. Wear the weapon when you talk to Ardashir after the trials.",
           "weapons": {"19": [16050, 16063], "20": [16051], "21": [16052], "22": [16053], "23": [16054], "24": [16058], "25": [16059], "27": [16060], "28": [16061], "30": [16055], "31": [16057], "32": [16056], "33": [16062]},
           "tasks": [
@@ -1722,19 +1997,21 @@
             },
             {
               "name": "Twelve trials in four groups",
+              "during": 67940,
+              "progress": 67940,
               "checks": [
-                {"name": "The Bowl of Embers (Hard)", "duty": 59},
-                {"name": "The Howling Eye (Hard)", "duty": 61},
-                {"name": "The Navel (Hard)", "duty": 60},
-                {"name": "Thornmarch (Hard)", "duty": 66},
-                {"name": "The Whorleater (Hard)", "duty": 72},
-                {"name": "The Striking Tree (Hard)", "duty": 77},
-                {"name": "The Akh Afah Amphitheatre (Hard)", "duty": 79},
-                {"name": "Thok ast Thok (Hard)", "duty": 86},
-                {"name": "The Limitless Blue (Hard)", "duty": 88},
-                {"name": "Containment Bay S1T7", "duty": 134},
-                {"name": "Containment Bay P1T6", "duty": 183},
-                {"name": "Containment Bay Z1T9", "duty": 223}
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 1, "part": 2},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 1, "part": 0},
+                {"name": "The Navel (Hard)", "duty": 60, "past": 1, "part": 3},
+                {"name": "Thornmarch (Hard)", "duty": 66, "past": 2, "part": 5},
+                {"name": "The Whorleater (Hard)", "duty": 72, "past": 2, "part": 0},
+                {"name": "The Striking Tree (Hard)", "duty": 77, "past": 2, "part": 3},
+                {"name": "The Akh Afah Amphitheatre (Hard)", "duty": 79, "past": 2, "part": 2},
+                {"name": "Thok ast Thok (Hard)", "duty": 86, "past": 3, "part": 3},
+                {"name": "The Limitless Blue (Hard)", "duty": 88, "past": 3, "part": 0},
+                {"name": "Containment Bay S1T7", "duty": 134, "past": 4, "part": 2},
+                {"name": "Containment Bay P1T6", "duty": 183, "past": 4, "part": 0},
+                {"name": "Containment Bay Z1T9", "duty": 223, "past": 4, "part": 3}
               ],
               "count": 1,
               "weapon": "Equipped",
@@ -1752,6 +2029,7 @@
         {
           "name": "Antiquated",
           "itemLevel": 290,
+          "tip": "Needs the main quest Stormblood.",
           "weapons": {
             "19": [17817, 17832],
             "20": [17818],
@@ -1781,7 +2059,7 @@
               "name": "Antiquated weapon",
               "checks": [{"name": "Finish the level 70 job quest, or rebuy it from a Calamity Salvager"}],
               "count": 1,
-              "sources": [{"via": "gil", "name": "Calamity Salvager", "currency": 1, "price": 1000}]
+              "sources": [{"via": "gil", "name": "Calamity Salvager", "currency": 1, "price": 1000, "note": "1,000 gil per item, so 2,000 for the paladin sword and shield"}]
             }
           ]
         },
@@ -2084,7 +2362,7 @@
           "name": "Elemental +1",
           "itemLevel": 375,
           "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
-          "tip": "Entering Pyros needs elemental level 35 and the finished Pagos story. Talk to Krile on arrival to unlock the Logos Manipulator and the upgrades.",
+          "tip": "Entering Pyros needs elemental level 35 and the finished Pagos story. On arrival talk to Krile and follow the quest line past Gerolt and Drake to unlock the Logos Manipulator and the upgrades.",
           "weapons": {
             "19": [24039, 24054],
             "20": [24040],
@@ -2122,7 +2400,13 @@
               "counter": "logos",
               "manual": true,
               "count": 10,
-              "sources": [{"via": "field", "name": "Logos Manipulator in Pyros", "note": "Notorious monster FATEs in Pyros drop logograms at gold. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"}],
+              "sources": [
+                {
+                  "via": "field",
+                  "name": "Logos Manipulator in Pyros",
+                  "note": "Logograms drop from notorious monster FATEs at gold, sprites and other Pyros enemies and bunny coffers, or buy them on the market board. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"
+                }
+              ],
               "weapon": "NotNeeded"
             }
           ]
@@ -2161,7 +2445,13 @@
               "counter": "logos",
               "manual": true,
               "count": 20,
-              "sources": [{"via": "field", "name": "Logos Manipulator in Pyros", "note": "Notorious monster FATEs in Pyros drop logograms at gold. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"}],
+              "sources": [
+                {
+                  "via": "field",
+                  "name": "Logos Manipulator in Pyros",
+                  "note": "Logograms drop from notorious monster FATEs at gold, sprites and other Pyros enemies and bunny coffers, or buy them on the market board. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"
+                }
+              ],
               "weapon": "NotNeeded"
             }
           ]
@@ -2170,6 +2460,7 @@
           "name": "Pyros",
           "itemLevel": 385,
           "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
+          "tip": "If you want secondary stats, roll them at the Mnemeworks in Pyros while you have this weapon. From the Hydatos step until the Eureka step you cannot.",
           "weapons": {
             "19": [24071, 24086],
             "20": [24072],
@@ -2216,7 +2507,13 @@
               "counter": "logos",
               "manual": true,
               "count": 30,
-              "sources": [{"via": "field", "name": "Logos Manipulator in Pyros", "note": "Notorious monster FATEs in Pyros drop logograms at gold. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"}],
+              "sources": [
+                {
+                  "via": "field",
+                  "name": "Logos Manipulator in Pyros",
+                  "note": "Logograms drop from notorious monster FATEs at gold, sprites and other Pyros enemies and bunny coffers, or buy them on the market board. Have Drake appraise them, then combine the mnemes. Recorded actions count for every weapon"
+                }
+              ],
               "weapon": "NotNeeded"
             }
           ]
@@ -2401,7 +2698,7 @@
                   "name": "The Baldesion Arsenal",
                   "yield": 28,
                   "average": true,
-                  "note": "About 28 for a full clear, about 16 for support entry. Needs elemental level 60, the finished Hydatos story, and gold on the Ovni FATE to get a portal"
+                  "note": "About 28 for a full clear, about 16 for support entry. Needs elemental level 60, the finished Hydatos story and a talk with the Expedition Scholar in the Hydatos camp. The main entry needs gold on the Ovni FATE, support portals open later, once a run has cleared the Expedition Support FATE"
                 }
               ],
               "weapon": "NotNeeded"
@@ -2418,8 +2715,8 @@
         {
           "name": "Resistance",
           "itemLevel": 485,
-          "turnIn": {"quest": 69381, "text": "Hand 4 Scalepowder to Zlatan", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}},
-          "tip": "The first weapon is free from Fire in the Forge. The questline needs the main quest Shadowbringers and the Return to Ivalice alliance raids.",
+          "turnIn": {"quest": 69381, "text": "Hand 4 Scalepowder to Zlatan", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
+          "tip": "The first weapon is free from Fire in the Forge. The questline needs the main quest Shadowbringers and the Return to Ivalice alliance raids. You get the weapon for the job you are on, so switch before you talk to the quest giver.",
           "weapons": {
             "19": [30228, 30245],
             "20": [30229],
@@ -2484,8 +2781,8 @@
         {
           "name": "Augmented Resistance",
           "itemLevel": 500,
-          "turnIn": {"quest": 69506, "text": "Hand 20 of each memory to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}},
-          "tip": "These FATEs also drop Luminous Crystals for the Anima weapon. In Bozja, Old Bozja needs rank 5 and The Alermuc Climb rank 8. Accept the quest before you farm.",
+          "turnIn": {"quest": 69506, "text": "Hand 20 of each memory to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
+          "tip": "Needs the main quest Vows of Virtue, Deeds of Cruelty. These FATEs also drop Luminous Crystals for the Anima weapon. In Bozja, Old Bozja needs rank 5 and The Alermuc Climb rank 8. Accept the quest before you farm.",
           "weapons": {
             "19": [30767, 30784],
             "20": [30768],
@@ -2558,7 +2855,7 @@
         {
           "name": "Recollection",
           "itemLevel": 500,
-          "turnIn": {"quest": 69507, "text": "Hand 6 Bitter Memories to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}},
+          "turnIn": {"quest": 69507, "text": "Hand 6 Bitter Memories to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
           "tip": "Accept the quest before you farm.",
           "weapons": {
             "19": [30785, 30802],
@@ -2601,7 +2898,7 @@
           "turnIn": {
             "quest": 69574,
             "text": "Hand 15 Loathsome Memories to Zlatan. For the hand-in keep the old weapon in your bags, not equipped",
-            "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}
+            "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}
           },
           "tip": "Finish the Bozja story up to The Lady of Blades first, which needs resistance rank 10 and one clear of Castrum Lacus Litore. Fit for a Queen includes a solo duty and one Delubrum Reginae clear.",
           "weapons": {
@@ -2651,9 +2948,9 @@
               "count": 15,
               "sources": [
                 {"via": "field", "name": "The Battle of Castrum Lacus Litore", "yield": 5, "note": "In the Bozjan Southern Front"},
-                {"via": "duties", "name": "The Labyrinth of the Ancients", "duty": 92, "yield": 1},
-                {"via": "duties", "name": "Syrcus Tower", "duty": 102, "yield": 1, "note": "Equip a Novus or Zodiac weapon for light at the same time"},
-                {"via": "duties", "name": "The World of Darkness", "duty": 111, "yield": 1, "note": "Equip a Novus or Zodiac weapon for light at the same time"},
+                {"via": "duties", "name": "The Labyrinth of the Ancients", "duty": 92, "yield": 1, "note": "A soulglazed Novus gains light here, and a Zodiac weapon with a mahatma gains charge"},
+                {"via": "duties", "name": "Syrcus Tower", "duty": 102, "yield": 1, "note": "A soulglazed Novus gains light here, and a Zodiac weapon with a mahatma gains charge"},
+                {"via": "duties", "name": "The World of Darkness", "duty": 111, "yield": 1, "note": "A soulglazed Novus gains light here, and a Zodiac weapon with a mahatma gains charge"},
                 {"via": "field", "name": "Critical engagements in the Bozjan Southern Front", "note": "Random drop"}
               ],
               "weapon": "NotNeeded",
@@ -2666,7 +2963,7 @@
           "itemLevel": 515,
           "turnIn": {
             "quest": 69576,
-            "text": "Accept it from Zlatan, then use the Allagan node next to him to hand over 15 Timeworn Artifacts and the weapon",
+            "text": "Accept it from Zlatan, then use the Allagan node next to him to hand over 15 Timeworn Artifacts and the weapon. For the hand-in keep the old weapon in your bags, not equipped",
             "at": {"name": "Allagan node", "zone": "Gangos", "territory": 915, "map": 603, "x": 5.9, "y": 4.8}
           },
           "weapons": {
@@ -2742,8 +3039,8 @@
         {
           "name": "Blade's",
           "itemLevel": 535,
-          "turnIn": {"quest": 69637, "text": "Hand 15 Raw Emotions to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}},
-          "tip": "Take Spare Parts, Tell Me a Story and A Fond Memory together. Raids must be done synced to give items. In Zadnor, zone 2 needs rank 18, zone 3 rank 22 and the Dalriada rank 25.",
+          "turnIn": {"quest": 69637, "text": "Hand 15 Raw Emotions to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
+          "tip": "Needs the main quest Futures Rewritten. Take Spare Parts, Tell Me a Story and A Fond Memory together. Raids must be done synced to give items. In Zadnor, zone 2 needs rank 18, zone 3 rank 22 and the Dalriada rank 25.",
           "weapons": {
             "19": [33462, 33479],
             "20": [33463],
@@ -2782,6 +3079,7 @@
               "name": "Compact Axle",
               "once": 69633,
               "quest": 69633,
+              "during": 69633,
               "item": 33757,
               "count": 30,
               "sources": [
@@ -2800,6 +3098,7 @@
               "name": "Compact Spring",
               "once": 69633,
               "quest": 69633,
+              "during": 69633,
               "item": 33758,
               "count": 30,
               "sources": [
@@ -2818,6 +3117,7 @@
               "name": "A Day in the Life: Battles for the Realm",
               "once": 69634,
               "quest": 69634,
+              "during": 69634,
               "item": 33759,
               "count": 30,
               "sources": [
@@ -2836,6 +3136,7 @@
               "name": "A Day in the Life: Beyond the Rift",
               "once": 69634,
               "quest": 69634,
+              "during": 69634,
               "item": 33760,
               "count": 30,
               "sources": [
@@ -2854,6 +3155,7 @@
               "name": "Bleak Memory of the Dying",
               "once": 69635,
               "quest": 69635,
+              "during": 69635,
               "item": 33763,
               "count": 30,
               "sources": [
@@ -2872,6 +3174,7 @@
               "name": "Lurid Memory of the Dying",
               "once": 69635,
               "quest": 69635,
+              "during": 69635,
               "item": 33764,
               "count": 30,
               "sources": [
@@ -2923,7 +3226,7 @@
             "text": "First weapon: Make It a Manderville, from the House Manderville manservant. Later ones: the artisan (Make Another Manderville)",
             "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}
           },
-          "tip": "Needs the Hildibrand quests up to the one listed here, starting from A Realm Reborn.",
+          "tip": "Needs the main quest Endwalker and the Hildibrand quests up to the one listed here, starting from A Realm Reborn. You get the weapon for the job you are on, so switch before you talk to the quest giver.",
           "weapons": {
             "19": [38400, 38419],
             "20": [38401],
@@ -3111,7 +3414,7 @@
           "name": "Penumbrae",
           "itemLevel": 745,
           "turnIn": {"quest": 70856, "text": "Trade the arcanite at Dodokkuli. For the first weapon take the quest from Lydirceil", "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}},
-          "tip": "Save 600 Bicolor Gemstones from the FATEs for the next stage.",
+          "tip": "Needs the main quest Dawntrail. Save 600 Bicolor Gemstones from the FATEs for the next stage.",
           "weapons": {
             "19": [47869, 47890],
             "20": [47870],
@@ -3271,7 +3574,7 @@
             "text": "Trade the arcanite and the previous weapon at Dodokkuli. For the first weapon take the quest from Lydirceil",
             "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
           },
-          "tip": "One of each roulette a day fills the wells in about two weeks, up to three for blue. Abandoning the quest loses all progress. Occult Crescent gives nothing here.",
+          "tip": "One of each roulette a day fills the wells in about two weeks, up to three for blue. Abandoning the quest loses all progress. Occult Crescent gives nothing here. A roulette you already did that day gives no first run bonus until the reset. Finish the first weapon on the job you accepted its quest with. Take the materia out of the old weapon first, the trade destroys it.",
           "weapons": {
             "19": [47006, 47027],
             "20": [47007],
@@ -3323,7 +3626,10 @@
               "quest": 70916,
               "item": 46855,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Synthetic Dark Matter Beta",
@@ -3331,7 +3637,10 @@
               "quest": 70916,
               "item": 46856,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Synthetic Dark Matter Gamma",
@@ -3339,7 +3648,10 @@
               "quest": 70916,
               "item": 46857,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Keeping the Old Ways Alive",
@@ -3352,6 +3664,7 @@
               "name": "Green aetherwell",
               "counter": "green",
               "manual": true,
+              "during": 70917,
               "once": 70917,
               "quest": 70917,
               "count": 10000,
@@ -3366,6 +3679,7 @@
               "name": "Blue aetherwell",
               "counter": "blue",
               "manual": true,
+              "during": 70917,
               "once": 70917,
               "quest": 70917,
               "count": 10000,
@@ -3380,6 +3694,7 @@
               "name": "Red aetherwell",
               "counter": "red",
               "manual": true,
+              "during": 70917,
               "once": 70917,
               "quest": 70917,
               "count": 10000,
@@ -3394,6 +3709,7 @@
               "name": "Yellow aetherwell",
               "counter": "yellow",
               "manual": true,
+              "during": 70917,
               "once": 70917,
               "quest": 70917,
               "count": 10000,
@@ -3467,7 +3783,10 @@
               "quest": 70990,
               "item": 50056,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Aspected Aether Agglomerate",
@@ -3475,7 +3794,10 @@
               "quest": 70990,
               "item": 50055,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Aspected Aetherocatalyst",
@@ -3483,7 +3805,10 @@
               "quest": 70990,
               "item": 50057,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Timeworn Techniques",
@@ -3503,7 +3828,7 @@
               "count": 1200,
               "sources": [
                 {"via": "duties", "name": "Duty Roulette: Leveling", "yield": 20, "note": "Best with a fast premade party"},
-                {"via": "duties", "name": "Pilgrim's Traverse, stones 71 to 100", "yield": 26, "unit": "10 stones"},
+                {"via": "duties", "name": "Pilgrim's Traverse, stones 71 to 100", "yield": 26, "unit": "10 stones", "note": "Stones 1 to 70 give 10 to 21"},
                 {"via": "duties", "name": "The Merchant's Tale", "yield": 14},
                 {"via": "duties", "name": "Duty Roulette: Expert", "yield": 15},
                 {"via": "duties", "name": "Duty Roulette: Level Cap Dungeons", "yield": 15},
@@ -3588,7 +3913,10 @@
               "quest": 71038,
               "item": 50972,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Blacksmith, Armorer or Goldsmith", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Ascendant Twine",
@@ -3596,7 +3924,10 @@
               "quest": 71038,
               "item": 50971,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Carpenter, Leatherworker or Weaver", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Majestic Polish",
@@ -3604,7 +3935,10 @@
               "quest": 71038,
               "item": 50973,
               "count": 1,
-              "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only"}]
+              "sources": [
+                {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"},
+                {"via": "crafting", "name": "Alchemist or Culinarian", "note": "Master Recipe XII, normal quality only, but the craft fails unless its quality bar is almost full"}
+              ]
             },
             {
               "name": "Under No Illusion",
@@ -3615,6 +3949,7 @@
             },
             {
               "name": "Phantom Dispeller α",
+              "during": 71039,
               "once": 71039,
               "quest": 71039,
               "item": 50974,
@@ -3643,6 +3978,7 @@
             },
             {
               "name": "Phantom Dispeller β",
+              "during": 71039,
               "once": 71039,
               "quest": 71039,
               "item": 50975,
@@ -3667,6 +4003,7 @@
             },
             {
               "name": "Phantom Dispeller γ",
+              "during": 71039,
               "once": 71039,
               "quest": 71039,
               "item": 50976,
@@ -3712,8 +4049,12 @@
         {
           "name": "Occultum",
           "itemLevel": 795,
-          "turnIn": {"quest": 71041, "text": "First weapon: Gerolt. Later ones: free trade at Dodokkuli", "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}},
-          "tip": "Take Final Phantasm from Lydirceil first, older clears should not count. Trials and raids must be normal mode. Abandoning loses everything. At hand-in keep the Eclipticum weapon in your bags, not equipped, with its materia removed, and pick two main stats and one small one. After the first weapon every Eclipticum upgrades for free.",
+          "turnIn": {
+            "quest": 71041,
+            "text": "First weapon: Gerolt, on the job you accepted the quest with. Later ones: free trade at Dodokkuli",
+            "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
+          },
+          "tip": "Take Final Phantasm from Lydirceil first, older clears should not count. Trials and raids must be normal mode. Abandoning loses everything. At hand-in keep the Eclipticum weapon in your bags, not equipped, with its materia removed, and pick two main stats and one small one. Brigid in the Phantom Village can change them later for Ecliptic Arcanite. After the first weapon every Eclipticum upgrades for free.",
           "weapons": {
             "19": [51000, 51021],
             "20": [51001],
@@ -3741,6 +4082,7 @@
             {
               "name": "Overworld memories",
               "once": 71041,
+              "during": 71041,
               "checks": [
                 {"name": "Urqopacha: 5 gold FATEs"},
                 {"name": "Urqopacha: Turali ratel, megamaguey, longjaw, Chirwagur engraver"},
@@ -3770,6 +4112,7 @@
             {
               "name": "Leveling dungeons",
               "once": 71041,
+              "during": 71041,
               "checks": [{"name": "Ihuykatumu", "duty": 826}, {"name": "Worqor Zormor", "duty": 824}, {"name": "The Skydeep Cenote", "duty": 829}, {"name": "Vanguard", "duty": 831}, {"name": "Origenics", "duty": 825}],
               "count": 1,
               "weapon": "Bags",
@@ -3778,6 +4121,7 @@
             {
               "name": "Expert dungeons",
               "once": 71041,
+              "during": 71041,
               "checks": [
                 {"name": "Alexandria", "duty": 827},
                 {"name": "Tender Valley", "duty": 834},
@@ -3795,6 +4139,7 @@
             {
               "name": "Trials",
               "once": 71041,
+              "during": 71041,
               "checks": [
                 {"name": "Worqor Lar Dor", "duty": 832},
                 {"name": "Everkeep", "duty": 995},
@@ -3811,6 +4156,7 @@
             {
               "name": "Alliance raids",
               "once": 71041,
+              "during": 71041,
               "checks": [{"name": "Jeuno: The First Walk", "duty": 1015}, {"name": "San d'Oria: The Second Walk", "duty": 1058}, {"name": "Windurst: The Third Walk", "duty": 1117}],
               "count": 1,
               "weapon": "Bags",
@@ -3819,6 +4165,7 @@
             {
               "name": "The Arcadion",
               "once": 71041,
+              "during": 71041,
               "checks": [
                 {"name": "AAC Light-heavyweight M1", "duty": 985},
                 {"name": "AAC Light-heavyweight M2", "duty": 987},
@@ -3847,22 +4194,26 @@
       "id": 1,
       "name": "Book of Skyfire I",
       "monsters": [
-        {"name": "Daring harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Giant logger", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.5, "y": 29.9}},
-        {"name": "Shoalspine sahagin", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}},
-        {"name": "5th cohort vanguard", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Synthetic doblyn", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "4th cohort hoplomachus", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 10.7, "y": 6.1}},
-        {"name": "Zanr'ak pugilist", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "Milkroot cluster", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Basilisk", "count": 3, "at": {"name": "Bluefog", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.7, "y": 24.4}},
-        {"name": "2nd cohort hoplomachus", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 35.2, "y": 19.2}}
+        {"name": "Daring harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 17.3, "y": 15.7}},
+        {"name": "Giant logger", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 14.3, "y": 26.5}},
+        {"name": "Shoalspine sahagin", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.4, "y": 16.6}},
+        {"name": "5th cohort vanguard", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 10.6, "y": 15.2}},
+        {"name": "Synthetic doblyn", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "4th cohort hoplomachus", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 12.6, "y": 7.3}},
+        {"name": "Zanr'ak pugilist", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 18.3, "y": 24.6}},
+        {"name": "Milkroot cluster", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 24.2, "y": 16.9}},
+        {"name": "Basilisk", "count": 3, "at": {"name": "Bluefog", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.3, "y": 26.8}},
+        {"name": "2nd cohort hoplomachus", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 28.9, "y": 21.1}}
       ],
       "dungeons": [{"name": "Galvanth the dominator", "duty": 2}, {"name": "Isgebind", "duty": 11}, {"name": "Diabolos", "duty": 22}],
       "fates": [
         {"id": 480, "at": {"name": "Giant Seps", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 8.6, "y": 12.0}},
         {"id": 589, "at": {"name": "Make It Rain", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 25.2, "y": 17.9}},
-        {"id": 611, "at": {"name": "The Enmity of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.4, "y": 21.7}}
+        {
+          "id": 611,
+          "at": {"name": "The Enmity of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.4, "y": 21.7},
+          "after": {"id": 610, "at": {"name": "The Enemy of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.7, "y": 21.1}, "tip": "Talk to Mianne Thousandmalm at Larkscall to start it."}
+        }
       ],
       "leves": [
         {"name": "Necrologos: Pale Oblation", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
@@ -3874,22 +4225,26 @@
       "id": 2,
       "name": "Book of Skyfire II",
       "monsters": [
-        {"name": "Raging harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Sylpheed sigh", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Biast", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.5, "y": 29.9}},
-        {"name": "Shoaltooth sahagin", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}},
-        {"name": "Tempered gladiator", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "Dullahan", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 22.2, "y": 21.2}},
-        {"name": "Shelfscale reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "Zahar'ak archer", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 30.7, "y": 19.5}},
-        {"name": "U'ghamaro golem", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Natalan boldwing", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.7, "y": 21.0}}
+        {"name": "Raging harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 17, "y": 16.4}},
+        {"name": "Sylpheed sigh", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 28.2, "y": 12.9}},
+        {"name": "Biast", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 14.5, "y": 29.3}},
+        {"name": "Shoaltooth sahagin", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.8, "y": 17.3}},
+        {"name": "Tempered gladiator", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 22.3, "y": 18.7}},
+        {"name": "Dullahan", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 22.6, "y": 20.8}},
+        {"name": "Shelfscale reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 12.8, "y": 16.9}},
+        {"name": "Zahar'ak archer", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 27, "y": 21.3}},
+        {"name": "U'ghamaro golem", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 27.4, "y": 7.1}},
+        {"name": "Natalan boldwing", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 32.1, "y": 18.3}}
       ],
       "dungeons": [{"name": "Aiatar", "duty": 8}, {"name": "Tonberry king", "duty": 10}, {"name": "Ouranos", "duty": 18}],
       "fates": [
-        {"id": 571, "at": {"name": "Breaching South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8}},
+        {
+          "id": 571,
+          "at": {"name": "Breaching South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8},
+          "after": {"id": 570, "at": {"name": "Gauging South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8}}
+        },
         {"id": 424, "at": {"name": "Heroes of the 2nd", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 21.2, "y": 16.8}},
-        {"id": 633, "at": {"name": "Air Supply", "zone": "North Shroud", "territory": 154, "map": 7, "x": 19.5, "y": 19.2}}
+        {"id": 633, "at": {"name": "Air Supply", "zone": "North Shroud", "territory": 154, "map": 7, "x": 19.5, "y": 19.2}, "tip": "Only the Airstones and Ixali Swiftbeaks count."}
       ],
       "leves": [
         {"name": "Don't Forget to Cry", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
@@ -3901,16 +4256,16 @@
       "id": 3,
       "name": "Book of Netherfire I",
       "monsters": [
-        {"name": "Wild hog", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 31.3, "y": 24.2}},
-        {"name": "Hexing harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Sylpheed screech", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Giant lugger", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.5, "y": 29.9}},
-        {"name": "Tempered orator", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "Gigas bonze", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "U'ghamaro roundsman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Shelfclaw reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "Zahar'ak fortune-teller", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 30.7, "y": 19.5}},
-        {"name": "2nd cohort laquearius", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 35.2, "y": 19.2}}
+        {"name": "Wild hog", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 30.3, "y": 25.3}},
+        {"name": "Hexing harrier", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 16.4, "y": 15.4}},
+        {"name": "Sylpheed screech", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 28.2, "y": 12.9}},
+        {"name": "Giant lugger", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 14.3, "y": 27.2}},
+        {"name": "Tempered orator", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 22.2, "y": 18.5}},
+        {"name": "Gigas bonze", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 29.4, "y": 14.6}},
+        {"name": "U'ghamaro roundsman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "Shelfclaw reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 12.7, "y": 17.1}},
+        {"name": "Zahar'ak fortune-teller", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 31.3, "y": 18.5}},
+        {"name": "2nd cohort laquearius", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 30.5, "y": 21.3}}
       ],
       "dungeons": [{"name": "Adjudicator", "duty": 9}, {"name": "Halicarnassus", "duty": 19}, {"name": "Mumuepo the beholden", "duty": 21}],
       "fates": [
@@ -3928,16 +4283,16 @@
       "id": 4,
       "name": "Book of Skyfall I",
       "monsters": [
-        {"name": "Shelfscale sahagin", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "Mudpuppy", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Amalj'aa lancer", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "Lake cobra", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "Giant reader", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.5, "y": 29.9}},
-        {"name": "U'ghamaro quarryman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Sylphlands sentinel", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Sea wasp", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "Magitek vanguard", "count": 3, "at": {"name": "Raubahn's Push", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 17.5, "y": 16.4}},
-        {"name": "2nd cohort eques", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 35.2, "y": 19.2}}
+        {"name": "Shelfscale sahagin", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.2, "y": 19.7}},
+        {"name": "Mudpuppy", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 13.1, "y": 10.9}},
+        {"name": "Amalj'aa lancer", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 18.7, "y": 20.8}},
+        {"name": "Lake cobra", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 25.4, "y": 12.4}},
+        {"name": "Giant reader", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.4, "y": 27.1}},
+        {"name": "U'ghamaro quarryman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "Sylphlands sentinel", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 24.6, "y": 11.2}},
+        {"name": "Sea wasp", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 13.8, "y": 17.4}},
+        {"name": "Magitek vanguard", "count": 3, "at": {"name": "Raubahn's Push", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 17.3, "y": 17}},
+        {"name": "2nd cohort eques", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 29.3, "y": 20.3}}
       ],
       "dungeons": [{"name": "Gyges the great", "duty": 3}, {"name": "Batraal", "duty": 13}, {"name": "Gobmachine g-vi", "duty": 20}],
       "fates": [
@@ -3955,20 +4310,24 @@
       "id": 5,
       "name": "Book of Skyfall II",
       "monsters": [
-        {"name": "Iron tortoise", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "5th cohort hoplomachus", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Ked", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 31.3, "y": 24.2}},
-        {"name": "U'ghamaro bedesman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Shelfeye reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "4th cohort laquearius", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 10.7, "y": 6.1}},
-        {"name": "Sylph bonnet", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Natalan watchwolf", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.7, "y": 21.0}},
-        {"name": "Gigas bhikkhu", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "Sapsa shelfscale", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}}
+        {"name": "Iron tortoise", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 16.2, "y": 24.7}},
+        {"name": "5th cohort hoplomachus", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 11, "y": 15.7}},
+        {"name": "Ked", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 32.6, "y": 23.5}},
+        {"name": "U'ghamaro bedesman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "Shelfeye reaver", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 12.6, "y": 17.2}},
+        {"name": "4th cohort laquearius", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 10.1, "y": 6.7}},
+        {"name": "Sylph bonnet", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.1, "y": 13.2}},
+        {"name": "Natalan watchwolf", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 31.7, "y": 16.9}},
+        {"name": "Gigas bhikkhu", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 33.1, "y": 16}},
+        {"name": "Sapsa shelfscale", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 14.5, "y": 14.3}}
       ],
       "dungeons": [{"name": "Graffias", "duty": 1}, {"name": "Anantaboga", "duty": 14}, {"name": "Halicarnassus", "duty": 19}],
       "fates": [
-        {"id": 569, "at": {"name": "Breaching North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.3}},
+        {
+          "id": 569,
+          "at": {"name": "Breaching North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.3},
+          "after": {"id": 568, "at": {"name": "Gauging North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.2}}
+        },
         {"id": 516, "at": {"name": "Black and Nburu", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 15.7, "y": 14.3}},
         {"id": 616, "at": {"name": "Breaking Dawn", "zone": "East Shroud", "territory": 152, "map": 5, "x": 32.5, "y": 14.4}}
       ],
@@ -3982,21 +4341,21 @@
       "id": 6,
       "name": "Book of Netherfall I",
       "monsters": [
-        {"name": "Amalj'aa brigand", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "Lesser kalong", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 31.3, "y": 24.2}},
-        {"name": "5th cohort laquearius", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Gigas sozu", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "Snow wolf", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.5, "y": 29.9}},
-        {"name": "Ixali windtalon", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 22.2, "y": 21.2}},
-        {"name": "U'ghamaro priest", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "4th cohort secutor", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 10.7, "y": 6.1}},
-        {"name": "Violet screech", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Sapsa shelfclaw", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}}
+        {"name": "Amalj'aa brigand", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 20.6, "y": 21.7}},
+        {"name": "Lesser kalong", "count": 3, "at": {"name": "Urth's Gift", "zone": "South Shroud", "territory": 153, "map": 6, "x": 30.7, "y": 24.9}},
+        {"name": "5th cohort laquearius", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 10.6, "y": 14.9}},
+        {"name": "Gigas sozu", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 29.8, "y": 15.1}},
+        {"name": "Snow wolf", "count": 3, "at": {"name": "Boulder Downs", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 15.8, "y": 31.6}},
+        {"name": "Ixali windtalon", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 20.0, "y": 20.0}},
+        {"name": "U'ghamaro priest", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "4th cohort secutor", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 12, "y": 6.2}},
+        {"name": "Violet screech", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 24.6, "y": 11.2}},
+        {"name": "Sapsa shelfclaw", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 14.5, "y": 14}}
       ],
       "dungeons": [{"name": "Chimera", "duty": 12}, {"name": "Siren", "duty": 17}, {"name": "Diabolos", "duty": 22}],
       "fates": [
         {"id": 632, "at": {"name": "Rude Awakening", "zone": "North Shroud", "territory": 154, "map": 7, "x": 21.9, "y": 19.9}},
-        {"id": 642, "at": {"name": "The Ceruleum Road", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 21.9, "y": 29.5}},
+        {"id": 642, "at": {"name": "The Ceruleum Road", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 21.9, "y": 29.5}, "tip": "Talk to the Wary Merchant at Camp Bluefog to start it."},
         {"id": 499, "at": {"name": "The Four Winds", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.8, "y": 21.3}}
       ],
       "leves": [
@@ -4009,20 +4368,20 @@
       "id": 7,
       "name": "Book of Skywind I",
       "monsters": [
-        {"name": "Sylpheed snarl", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Amalj'aa thaumaturge", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "5th cohort eques", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Sapsa elbst", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}},
-        {"name": "Hippogryph", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "Trenchtooth sahagin", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 22.9, "y": 17.5}},
-        {"name": "Natalan windtalon", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.7, "y": 21.0}},
-        {"name": "Elite roundsman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Ahriman", "count": 3, "at": {"name": "Bluefog", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.7, "y": 24.4}},
-        {"name": "2nd cohort secutor", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 35.2, "y": 19.2}}
+        {"name": "Sylpheed snarl", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 28.2, "y": 12.9}},
+        {"name": "Amalj'aa thaumaturge", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 21, "y": 20.7}},
+        {"name": "5th cohort eques", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 10.3, "y": 14.2}},
+        {"name": "Sapsa elbst", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.5, "y": 15.7}},
+        {"name": "Hippogryph", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 27, "y": 8.2}},
+        {"name": "Trenchtooth sahagin", "count": 3, "at": {"name": "Halfstone", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20, "y": 19.7}},
+        {"name": "Natalan windtalon", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 32.1, "y": 17.6}},
+        {"name": "Elite roundsman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "Ahriman", "count": 3, "at": {"name": "Bluefog", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 24, "y": 21.5}},
+        {"name": "2nd cohort secutor", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 29.6, "y": 21.6}}
       ],
       "dungeons": [{"name": "Denn the orcatoothed", "duty": 4}, {"name": "Miser's mistress", "duty": 5}, {"name": "Mumuepo the beholden", "duty": 21}],
       "fates": [
-        {"id": 317, "at": {"name": "Surprise", "zone": "Upper La Noscea", "territory": 139, "map": 19, "x": 26.9, "y": 19.1}},
+        {"id": 317, "at": {"name": "Surprise", "zone": "Upper La Noscea", "territory": 139, "map": 19, "x": 26.9, "y": 19.1}, "tip": "Be there early, it fails within a minute when nobody helps."},
         {"id": 604, "at": {"name": "In Spite of It All", "zone": "Central Shroud", "territory": 148, "map": 4, "x": 11.5, "y": 18.3}},
         {"id": 517, "at": {"name": "Good to Be Bud", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 13.6, "y": 12.2}}
       ],
@@ -4036,21 +4395,21 @@
       "id": 8,
       "name": "Book of Skywind II",
       "monsters": [
-        {"name": "Gigas shramana", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "5th cohort signifer", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Dreamtoad", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "Watchwolf", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 22.2, "y": 21.2}},
-        {"name": "Amalj'aa archer", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "4th cohort signifer", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 10.7, "y": 6.1}},
-        {"name": "Zahar'ak battle drake", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 30.7, "y": 19.5}},
-        {"name": "Sapsa shelftooth", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}},
-        {"name": "Natalan fogcaller", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.7, "y": 21.0}},
-        {"name": "Elite priest", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}}
+        {"name": "Gigas shramana", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.5, "y": 14.5}},
+        {"name": "5th cohort signifer", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 10.8, "y": 15}},
+        {"name": "Dreamtoad", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.5, "y": 18.3}},
+        {"name": "Watchwolf", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 21.5, "y": 20.7}},
+        {"name": "Amalj'aa archer", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 20.7, "y": 22.5}},
+        {"name": "4th cohort signifer", "count": 3, "at": {"name": "Cape Westwind", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 12.4, "y": 6.4}},
+        {"name": "Zahar'ak battle drake", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 31.7, "y": 18.8}},
+        {"name": "Sapsa shelftooth", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 14, "y": 14.6}},
+        {"name": "Natalan fogcaller", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 31.7, "y": 17.4}},
+        {"name": "Elite priest", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}}
       ],
       "dungeons": [{"name": "Lady amandine", "duty": 6}, {"name": "Ouranos", "duty": 18}, {"name": "Gobmachine g-vi", "duty": 20}],
       "fates": [
         {"id": 552, "at": {"name": "Taken", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 18.5, "y": 19.7}},
-        {"id": 486, "at": {"name": "Tower of Power", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 11.3, "y": 29.0}},
+        {"id": 486, "at": {"name": "Tower of Power", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 11.3, "y": 29.0}, "tip": "Talk to the House Haillenarte Guard to start it."},
         {"id": 628, "at": {"name": "What Gored Before", "zone": "South Shroud", "territory": 153, "map": 6, "x": 32.2, "y": 25.6}}
       ],
       "leves": [
@@ -4063,21 +4422,21 @@
       "id": 9,
       "name": "Book of Skyearth I",
       "monsters": [
-        {"name": "Amalj'aa scavenger", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 19.0, "y": 21.9}},
-        {"name": "5th cohort secutor", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 9.9, "y": 16.8}},
-        {"name": "Ixali boldwing", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 22.2, "y": 21.2}},
-        {"name": "Zahar'ak pugilist", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 30.7, "y": 19.5}},
-        {"name": "Axolotl", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 17.1, "y": 17.3}},
-        {"name": "Hapalit", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 35.2, "y": 12.1}},
-        {"name": "Elite quarryman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 23.0, "y": 10.6}},
-        {"name": "Natalan swiftbeak", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 34.7, "y": 21.0}},
-        {"name": "Violet sigh", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 26.0, "y": 19.7}},
-        {"name": "2nd cohort signifer", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 35.2, "y": 19.2}}
+        {"name": "Amalj'aa scavenger", "count": 3, "at": {"name": "Zanr'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 18.6, "y": 20.1}},
+        {"name": "5th cohort secutor", "count": 3, "at": {"name": "Fogfens", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 10.3, "y": 14.9}},
+        {"name": "Ixali boldwing", "count": 3, "at": {"name": "Proud Creek", "zone": "North Shroud", "territory": 154, "map": 7, "x": 21.3, "y": 20.6}},
+        {"name": "Zahar'ak pugilist", "count": 3, "at": {"name": "Zahar'ak", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 26.4, "y": 21.1}},
+        {"name": "Axolotl", "count": 3, "at": {"name": "Sapsa Spawning Grounds", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 14, "y": 15.4}},
+        {"name": "Hapalit", "count": 3, "at": {"name": "North Silvertear", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 31.3, "y": 5.6}},
+        {"name": "Elite quarryman", "count": 3, "at": {"name": "U'Ghamaro Mines", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 24.6, "y": 7.3}},
+        {"name": "Natalan swiftbeak", "count": 3, "at": {"name": "Natalan", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 31.4, "y": 17.5}},
+        {"name": "Violet sigh", "count": 3, "at": {"name": "Sylphlands", "zone": "East Shroud", "territory": 152, "map": 5, "x": 24.5, "y": 11.1}},
+        {"name": "2nd cohort signifer", "count": 3, "at": {"name": "Agelyss Wise", "zone": "Eastern La Noscea", "territory": 137, "map": 17, "x": 29, "y": 20.4}}
       ],
       "dungeons": [{"name": "Tangata", "duty": 7}, {"name": "Anantaboga", "duty": 14}, {"name": "Siren", "duty": 17}],
       "fates": [
         {"id": 493, "at": {"name": "The Taste of Fear", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 4.8, "y": 21.9}},
-        {"id": 587, "at": {"name": "Schism", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 25.2, "y": 16.5}},
+        {"id": 587, "at": {"name": "Schism", "zone": "Outer La Noscea", "territory": 180, "map": 30, "x": 25.2, "y": 16.5}, "tip": "Talk to the Storm Private to start it. The boss comes once all crates are destroyed."},
         {"id": 543, "at": {"name": "The Big Bagoly Theory", "zone": "Eastern Thanalan", "territory": 145, "map": 22, "x": 30.2, "y": 25.6}}
       ],
       "leves": [

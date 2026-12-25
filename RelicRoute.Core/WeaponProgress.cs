@@ -33,6 +33,10 @@ public static class WeaponProgress
         return (index + 1, (index * MahatmaPoints) + Math.Min((spiritbond - (index * MahatmaStep)) / 2, MahatmaPoints));
     }
 
+    // An Atma weapon stores its finished books as materia: one slot per kind of book, and the grade counts them in the order they are sold.
+    public static IEnumerable<uint> BooksDone(IReadOnlyList<ushort> materia, IReadOnlyList<byte> grades, IReadOnlyList<uint[]> books) =>
+        books.SelectMany((kind, i) => kind.Take(materia[i] == 0 ? 0 : grades[i] + 1)).Where(b => b != 0);
+
     // In Pursuit of Perfection takes the paste in parts, so its step says how much is already gone.
     public static int PasteDelivered(int questSequence) =>
         questSequence < PasteHandedIn.Length ? PasteHandedIn[questSequence] : PhantomPaste;

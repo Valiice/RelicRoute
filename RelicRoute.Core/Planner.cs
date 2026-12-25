@@ -10,11 +10,30 @@ public sealed class Snapshot
 
     public Dictionary<string, int> Counters { get; } = [];
 
+    // Counters the game knows itself, so the player does not have to type them in.
+    public HashSet<string> Exact { get; } = [];
+
     public HashSet<string> Ticks { get; } = [];
+
+    // Quests in the journal for the job this snapshot is about.
+    public Dictionary<uint, QuestState> Quests { get; } = [];
+
+    public HashSet<uint> BooksDone { get; } = [];
+
+    public uint ActiveBook { get; set; }
+}
+
+public sealed record QuestState(int Step, byte[] Variables)
+{
+    public bool IsPast(int step, int? part = null) =>
+        this.Step > step || (part is { } half && this.Step == step && (this.Variables[half / 2] >> (half % 2 * 4) & 0xF) != 0);
 }
 
 public sealed record TaskPlan(RelicTask Task, string Key, int Need, int Have, IReadOnlyList<Check> ChecksDone, int SourceIndex)
 {
+    // Bought but not finished, so it still counts as remaining.
+    public int Paid { get; init; }
+
     public int Remaining => Math.Max(0, this.Need - this.Have);
 
     public bool Done => this.Remaining == 0;
@@ -34,7 +53,7 @@ public sealed record TaskPlan(RelicTask Task, string Key, int Need, int Have, IR
     }
 
     public int Cost(Source source) =>
-        source.Price * (source.Yield > 0 ? this.Runs(source) ?? 0 : this.Remaining);
+        source.Price * (source.Yield > 0 ? this.Runs(source) ?? 0 : this.Remaining - this.Paid);
 }
 
 public sealed record StagePlan(int Index, Stage Stage, IReadOnlyList<TaskPlan> Tasks)
@@ -50,12 +69,17 @@ public static class Planner
 {
     public const string AnyRoute = "";
 
-    public static int OwnedStage(Relic relic, uint job, IReadOnlyDictionary<uint, int> items)
+    // The furthest step the game itself knows about, even when the weapon is stored somewhere else.
+    public static int ReachedStage(Relic relic, uint job, Snapshot snapshot)
     {
         for (var i = relic.Stages.Count - 1; i >= 0; i--)
         {
-            if (relic.Stages[i].Weapons.TryGetValue(job, out var weapons) && weapons.Any(w => items.GetValueOrDefault(w) > 0))
+            var stage = relic.Stages[i];
+            if (stage.Weapons.GetValueOrDefault(job, []).Any(w => snapshot.Items.GetValueOrDefault(w) > 0)
+                || stage.Tasks.Any(t => t.Jobs.Contains(job) && snapshot.QuestsDone.Contains(t.Progress)))
                 return i;
+            if (stage.TurnIn is { } turnIn && snapshot.Quests.ContainsKey(turnIn.Quest))
+                return i - 1;
         }
 
         return -1;
@@ -68,10 +92,34 @@ public static class Planner
 
     public static string CounterKey(Relic relic, uint job, RelicTask task) => CounterKey(relic, task.Once != 0 ? 0 : job, task.Counter!);
 
-    public static IEnumerable<string> ChecksFinishedIn(uint duty, StagePlan plan, bool onJob, bool wearing) =>
-        plan.Tasks
-            .Where(t => (onJob || !t.Task.OwnJob) && (wearing || !t.Task.Equip))
-            .SelectMany(t => t.Task.Checks.Where(c => c.Duty != 0 && c.Duty == duty).Select(c => CheckKey(t.Key, c)));
+    // The tick for a finished book, found through the weapon the book was started with.
+    public static string? BookKey(IEnumerable<Relic> relics, uint weapon, uint book)
+    {
+        foreach (var relic in relics)
+        {
+            for (var i = 1; i < relic.Stages.Count; i++)
+            {
+                var job = relic.Stages[i - 1].Weapons.FirstOrDefault(w => w.Value.Contains(weapon)).Key;
+                foreach (var task in relic.Stages[i].Tasks)
+                {
+                    if (job != 0 && task.Checks.FirstOrDefault(c => c.Book == book) is { } check)
+                        return CheckKey(TaskKey(relic, i, task, job), check);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // Only for duties the game keeps no readable record of. The others come from the quest itself.
+    public static IEnumerable<string> ChecksFinishedIn(IEnumerable<Relic> relics, uint duty, uint job, Func<uint, bool> isActive) =>
+        from relic in relics
+        from stage in relic.Stages.Index()
+        from task in stage.Item.Tasks
+        where task.Progress == 0 && task.During != 0
+        from check in task.Checks
+        where check.Duty != 0 && check.Duty == duty && isActive(task.During)
+        select CheckKey(TaskKey(relic, stage.Index, task, job), check);
 
     public static IReadOnlyList<StagePlan> Plan(
         Relic relic, uint job, int owned, Snapshot snapshot, string route, IReadOnlyDictionary<string, string> choices)
@@ -164,8 +212,10 @@ public static class Planner
         var need = task.Checks.Count > 0 ? task.Checks.Count : task.Count;
         List<Check> checksDone = [];
         var have = 0;
+        var proven = task.Proofs.Length == 0 ? 0 : need * task.Proofs.Count(p => bag.GetValueOrDefault(p) > 0) / task.Proofs.Length;
+        var progress = snapshot.Quests.GetValueOrDefault(task.Progress);
 
-        if (snapshot.Ticks.Contains(key))
+        if (snapshot.Ticks.Contains(key) || (task.Past != 0 && progress?.IsPast(task.Past) == true) || (proven > 0 && proven == need))
         {
             have = need;
         }
@@ -175,7 +225,7 @@ public static class Planner
         }
         else if (task.Checks.Count > 0)
         {
-            checksDone = task.Checks.Where(c => snapshot.Ticks.Contains(CheckKey(key, c))).ToList();
+            checksDone = task.Checks.Where(c => snapshot.Ticks.Contains(CheckKey(key, c)) || IsSeen(c, progress, snapshot)).ToList();
             have = checksDone.Count;
         }
         else
@@ -189,14 +239,16 @@ public static class Planner
             else
             {
                 need = Math.Max(0, need - counted);
-                have = Take(bag, task.Item, need);
-                if (have < need && task.Alt != 0 && bag.GetValueOrDefault(task.Alt) > 0)
-                    have = need;
+                have = proven + Take(bag, task.Item, Math.Max(0, need - proven));
             }
         }
 
-        return new TaskPlan(task, key, need, have, checksDone, ChooseSource(task, key, route, choices));
+        var started = have < need && isNext && task.Checks.Except(checksDone).Any(c => c.Book != 0 && c.Book == snapshot.ActiveBook);
+        return new TaskPlan(task, key, need, have, checksDone, ChooseSource(task, key, route, choices)) { Paid = started ? 1 : 0 };
     }
+
+    private static bool IsSeen(Check check, QuestState? progress, Snapshot snapshot) =>
+        (check.Past != 0 && progress?.IsPast(check.Past, check.Part) == true) || (check.Book != 0 && snapshot.BooksDone.Contains(check.Book));
 
     public static string CheckKey(string taskKey, Check check) => $"{taskKey}/{check.Name}";
 

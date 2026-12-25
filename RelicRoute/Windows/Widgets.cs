@@ -12,10 +12,15 @@ namespace RelicRoute.Windows;
 internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, Texts texts)
 {
     private const float TooltipWidth = 320;
+    private static readonly TimeSpan DescribeInterval = TimeSpan.FromSeconds(1);
     private static readonly string Map = FontAwesomeIcon.MapMarkerAlt.ToIconString();
     private static readonly string Door = FontAwesomeIcon.DoorOpen.ToIconString();
     private static readonly string Eye = FontAwesomeIcon.Eye.ToIconString();
     private static readonly string EyeOff = FontAwesomeIcon.EyeSlash.ToIconString();
+
+    private Spot? described;
+    private string description = string.Empty;
+    private DateTime describeAgain;
 
     public static bool IconButton(string icon, string id, Vector4 color)
     {
@@ -112,17 +117,17 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
             return;
         var item = plan.Task.Item;
         var info = texts.Info(item);
-        if (ImGui.Selectable("Find in my bags and retainers"))
+        if (!info.IsKeyItem && ImGui.Selectable("Find in my bags and retainers"))
             GameState.FindItem(item);
         if (info.HasRecipe && ImGui.Selectable("Show the recipe"))
             GameState.ShowRecipe(item);
-        if (ImGui.Selectable("Print a link in my chat"))
+        if (!info.IsKeyItem && ImGui.Selectable("Print a link in my chat"))
             Services.ChatGui.Print(SeString.CreateItemLink(item), "RelicRoute");
         if (ImGui.Selectable("Copy the name"))
             ImGui.SetClipboardText(info.Name);
         ImGui.Separator();
         var ticked = tracker.Snapshot.Ticks.Contains(plan.Key);
-        if (ImGui.Selectable(ticked ? "Not handed in after all" : "I already handed this in"))
+        if (ImGui.Selectable(ticked ? "Not done after all" : "I already did this"))
             tracker.SetTick(plan.Key, !ticked);
     }
 
@@ -138,9 +143,21 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
             travel.Go(spot);
         if (!ImGui.IsItemHovered())
             return;
-        ImGui.SetTooltip(travel.Describe(spot));
+        ImGui.SetTooltip(this.Describe(spot));
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
             travel.ShowOnMap(spot);
+    }
+
+    private string Describe(Spot spot)
+    {
+        if (spot != this.described || DateTime.UtcNow > this.describeAgain)
+        {
+            this.described = spot;
+            this.description = travel.Describe(spot);
+            this.describeAgain = DateTime.UtcNow + DescribeInterval;
+        }
+
+        return this.description;
     }
 
     public static void DutyButton(uint duty, string id)
