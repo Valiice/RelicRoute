@@ -1,0 +1,105 @@
+using Dalamud.Game.Command;
+using Dalamud.Interface.Windowing;
+using Dalamud.Plugin;
+using RelicRoute.Core;
+using RelicRoute.Windows;
+
+namespace RelicRoute;
+
+public sealed class Plugin : IDalamudPlugin
+{
+    private const string CommandName = "/relicroute";
+
+    private readonly WindowSystem windowSystem = new("RelicRoute");
+    private readonly MainWindow mainWindow;
+    private readonly ChangelogWindow changelogWindow;
+    private readonly WorldTravel worldTravel;
+    private readonly FateWatch fateWatch;
+    private readonly Tracker tracker;
+    private DevBridge? devBridge;
+
+    public Plugin(IDalamudPluginInterface pluginInterface)
+    {
+        pluginInterface.Create<Services>();
+        var config = Configuration.Load(pluginInterface);
+        Diagnostics.Start(config.DebugTrace);
+        var current = typeof(Plugin).Assembly.GetName().Version ?? new Version();
+        var all = LoadChangelog();
+        // Dev builds keep the csproj version, so notes for the next release would otherwise be hidden.
+        var releases = pluginInterface.IsDev ? all : Changelog.Shipped(all, current);
+        var seenUpTo = releases.Select(r => r.Version).Append(current).Max()!;
+        this.changelogWindow = new ChangelogWindow(releases, config, () => MarkSeen(config, seenUpTo));
+        var data = RelicData.Load();
+        var travel = new Travel(data);
+        this.worldTravel = new WorldTravel(travel);
+        this.fateWatch = new FateWatch(config, this.worldTravel);
+        this.tracker = new Tracker(data, config, this.fateWatch);
+        var texts = new Texts(this.tracker);
+        this.mainWindow = new MainWindow(data, config, this.tracker, this.fateWatch, travel, texts);
+        this.windowSystem.AddWindow(this.mainWindow);
+        this.windowSystem.AddWindow(this.changelogWindow);
+
+        var unseen = Changelog.Unseen(releases, config.LastSeenVersion, freshInstall: pluginInterface.Reason == PluginLoadReason.Installer);
+        Diagnostics.Event($"changelog: last seen {config.LastSeenVersion ?? "none"}, running {current}, {releases.Count} releases, {unseen.Count} unseen");
+        if (unseen.Count > 0)
+            this.changelogWindow.Show(unseen);
+        else
+            MarkSeen(config, seenUpTo);
+
+        // Dalamud never calls Dispose on a plugin whose ctor threw, so tear down ourselves.
+        try
+        {
+            pluginInterface.UiBuilder.Draw += this.windowSystem.Draw;
+            pluginInterface.UiBuilder.OpenMainUi += this.OpenMain;
+            pluginInterface.UiBuilder.OpenConfigUi += this.OpenMain;
+            Services.CommandManager.AddHandler(CommandName, new CommandInfo((_, _) => this.mainWindow.Toggle())
+            {
+                HelpMessage = "Open the RelicRoute window.",
+            });
+            var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases);
+            this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
+            Services.Framework.RunOnFrameworkThread(this.tracker.Refresh);
+        }
+        catch
+        {
+            this.Teardown();
+            throw;
+        }
+    }
+
+    public void Dispose() => this.Teardown();
+
+    private void Teardown()
+    {
+        this.devBridge?.Dispose();
+        Services.CommandManager.RemoveHandler(CommandName);
+        Services.PluginInterface.UiBuilder.OpenConfigUi -= this.OpenMain;
+        Services.PluginInterface.UiBuilder.OpenMainUi -= this.OpenMain;
+        Services.PluginInterface.UiBuilder.Draw -= this.windowSystem.Draw;
+        this.windowSystem.RemoveAllWindows();
+        this.tracker.Dispose();
+        this.fateWatch.Dispose();
+        this.worldTravel.Dispose();
+    }
+
+    private static IReadOnlyList<Release> LoadChangelog()
+    {
+        using var stream = typeof(Plugin).Assembly.GetManifestResourceStream("CHANGELOG.md");
+        if (stream is null)
+            return [];
+        using var reader = new StreamReader(stream);
+        return Changelog.Parse(reader.ReadToEnd());
+    }
+
+    private static void MarkSeen(Configuration config, Version seen)
+    {
+        var version = seen.ToString();
+        if (config.LastSeenVersion == version)
+            return;
+        config.LastSeenVersion = version;
+        config.Save();
+        Diagnostics.Event($"changelog seen up to {version}");
+    }
+
+    private void OpenMain() => this.mainWindow.IsOpen = true;
+}

@@ -1,0 +1,371 @@
+using Dalamud.Game.Chat;
+using Dalamud.Game.DutyState;
+using RelicRoute.Core;
+
+namespace RelicRoute;
+
+internal sealed class Tracker : IDisposable
+{
+    private const uint BonusAether = 11142;
+    private const uint Aether = 11143;
+    private const uint AetherwellFull = 11144;
+    private const uint FirstAetherwell = 16551;
+    private const int AetherwellSize = 10000;
+    private const string PhantomId = "phantom";
+    private static readonly string[] Aetherwells = ["green", "red", "blue", "yellow"];
+    private static readonly TimeSpan WeaponUpdateDelay = TimeSpan.FromSeconds(1);
+
+    private static readonly Dictionary<string, (string Relic, int Stage)> WeaponCounters = new()
+    {
+        ["light"] = ("zodiac", 4),
+        ["mahatmaPoints"] = ("zodiac", 6),
+        ["density"] = ("anima", 5),
+    };
+
+    private static readonly uint[] Earnings = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones];
+
+    private readonly RelicData data;
+    private readonly Configuration config;
+    private readonly FateWatch fates;
+    private readonly Dictionary<uint, int> balances = [];
+    private (uint Duty, DateTime At) dutyStarted;
+    private bool disposed;
+
+    public Tracker(RelicData data, Configuration config, FateWatch fates)
+    {
+        this.data = data;
+        this.config = config;
+        this.fates = fates;
+        this.Relic = data.Relics[0];
+        Services.ClientState.Login += this.OnLogin;
+        Services.ClientState.TerritoryChanged += this.OnTerritoryChanged;
+        Services.DutyState.DutyStarted += this.OnDutyStarted;
+        Services.DutyState.DutyCompleted += this.OnDutyCompleted;
+        Services.ChatGui.LogMessage += this.OnLogMessage;
+    }
+
+    public event Action? Refreshed;
+
+    public Relic Relic { get; private set; }
+
+    public uint Job { get; private set; }
+
+    public int Owned { get; private set; } = -1;
+
+    public Snapshot Snapshot { get; private set; } = new();
+
+    public IReadOnlyList<StagePlan> Plans { get; private set; } = [];
+
+    public ActiveBook? Book { get; private set; }
+
+    public bool NeedsEquip { get; private set; }
+
+    public SonarLink Sonar { get; } = new();
+
+    public Pace Pace => this.Progress.Pace;
+
+    public static int Today => DateOnly.FromDateTime(DateTime.UtcNow).DayNumber;
+
+    private static bool Ready => Services.PlayerState.IsLoaded;
+
+    private bool OnJob => Services.PlayerState.ClassJob.RowId == this.Job;
+
+    private CharacterProgress Progress
+    {
+        get
+        {
+            if (!this.config.Characters.TryGetValue(Services.PlayerState.ContentId, out var progress))
+                this.config.Characters[Services.PlayerState.ContentId] = progress = new CharacterProgress();
+            return progress;
+        }
+    }
+
+    public void Select(string relic, uint job)
+    {
+        this.config.SelectedRelic = relic;
+        this.config.SelectedJob = job;
+        this.config.Save();
+        this.Refresh();
+    }
+
+    public void SetRoute(string route)
+    {
+        this.config.Route = route;
+        this.Save();
+    }
+
+    public void Choose(TaskPlan task, Source source)
+    {
+        this.Progress.Choices[task.Key] = source.Name;
+        this.Save();
+    }
+
+    public void SetTick(string key, bool done)
+    {
+        if (done)
+            this.Progress.Ticks.Add(key);
+        else
+            this.Progress.Ticks.Remove(key);
+        this.Save();
+    }
+
+    public void SetCounter(TaskPlan task, int value)
+    {
+        this.Progress.Counters[Planner.CounterKey(this.Relic, this.Job, task.Task)] = Math.Clamp(value, 0, task.Task.Count);
+        this.Save();
+    }
+
+    public void SetOwned(int stage)
+    {
+        this.Progress.OwnedStages[OwnedKey(this.Relic, this.Job)] = stage;
+        this.Save();
+    }
+
+    public bool IsPicked(ushort fate) => this.config.WatchedFates.Contains(fate);
+
+    public void ToggleFate(ushort fate)
+    {
+        if (!this.config.WatchedFates.Remove(fate))
+            this.config.WatchedFates.Add(fate);
+        this.Save();
+    }
+
+    public void Refresh()
+    {
+        if (!Ready || this.disposed)
+            return;
+
+        this.RecordEarnings();
+        this.PickDefaults();
+        (this.Owned, this.Snapshot, this.Plans) = this.PlanFor(this.Relic, this.Job);
+        this.Book = GameState.ReadBook(this.data.Books);
+        this.NeedsEquip = this.Plans.Count > 0
+            && this.Plans[0].Tasks.Any(t => t is { Done: false, Task.Equip: true })
+            && this.Owned >= 0
+            && !GameState.IsEquipped(this.Relic.Stages[this.Owned].Weapons[this.Job][0]);
+        this.fates.Watch(this.NeededFates());
+        this.Refreshed?.Invoke();
+    }
+
+    public void SimulateGain(uint logMessage)
+    {
+        if (WeaponProgress.FromLogMessage(logMessage) is { } gain)
+            this.OnWeaponGain(gain);
+    }
+
+    public void Dispose()
+    {
+        this.disposed = true;
+        Services.ChatGui.LogMessage -= this.OnLogMessage;
+        Services.DutyState.DutyCompleted -= this.OnDutyCompleted;
+        Services.DutyState.DutyStarted -= this.OnDutyStarted;
+        Services.ClientState.TerritoryChanged -= this.OnTerritoryChanged;
+        Services.ClientState.Login -= this.OnLogin;
+    }
+
+    private static string OwnedKey(Relic relic, uint job) => $"{relic.Id}/{job}";
+
+    private void Save()
+    {
+        this.config.Save();
+        this.Refresh();
+    }
+
+    private void RecordEarnings()
+    {
+        var earned = false;
+        foreach (var currency in Earnings)
+        {
+            var now = GameState.CurrencyCount(currency);
+            // The game reports 0 while a character is still loading.
+            if (this.balances.TryGetValue(currency, out var before) && before > 0 && now > before)
+            {
+                this.Pace.Earn(currency, now - before, Today);
+                Diagnostics.Event($"earned {now - before} of currency {currency}");
+                earned = true;
+            }
+
+            this.balances[currency] = now;
+        }
+
+        if (earned)
+            this.config.Save();
+    }
+
+    private void PickDefaults()
+    {
+        var current = Services.PlayerState.ClassJob.RowId;
+        this.Relic = this.data.Relics.FirstOrDefault(r => r.Id == this.config.SelectedRelic) ?? this.StartedRelic(current);
+        var jobs = this.Relic.Stages[0].Weapons;
+        this.Job = jobs.ContainsKey(this.config.SelectedJob) ? this.config.SelectedJob
+            : jobs.ContainsKey(current) ? current
+            : jobs.Keys.First();
+    }
+
+    private Relic StartedRelic(uint job)
+    {
+        foreach (var relic in this.data.Relics)
+        {
+            var owned = relic.Stages.ToList().FindLastIndex(s => s.Weapons.TryGetValue(job, out var weapons) && weapons.Any(GameState.Owns));
+            if (owned >= 0 && owned < relic.Stages.Count - 1)
+                return relic;
+        }
+
+        return this.data.Relics[^1];
+    }
+
+    private (int Owned, Snapshot Snapshot, IReadOnlyList<StagePlan> Plans) PlanFor(Relic relic, uint job)
+    {
+        var progress = this.Progress;
+        var snapshot = GameState.Read(relic, job, progress);
+        var held = Planner.OwnedStage(relic, job, snapshot.Items);
+        var remembered = progress.OwnedStages.GetValueOrDefault(OwnedKey(relic, job), -1);
+        var owned = Math.Max(held, remembered);
+        if (held > remembered)
+        {
+            progress.OwnedStages[OwnedKey(relic, job)] = held;
+            this.config.Save();
+        }
+
+        ReadCounters(relic, job, owned, snapshot, progress);
+        return (owned, snapshot, Planner.Plan(relic, job, owned, snapshot, this.config.Route, progress.Choices));
+    }
+
+    private static void ReadCounters(Relic relic, uint job, int owned, Snapshot snapshot, CharacterProgress progress)
+    {
+        foreach (var task in relic.Stages.SelectMany(s => s.Tasks))
+        {
+            if (task.Counter is not null)
+                snapshot.Counters[task.Counter] = progress.Counters.GetValueOrDefault(Planner.CounterKey(relic, job, task));
+        }
+
+        if (relic.Id == PhantomId)
+            snapshot.Counters["paste"] = GameState.PasteDelivered();
+        if (relic.Id != WeaponCounters["light"].Relic || owned < 0)
+            return;
+
+        var value = GameState.WeaponValue(relic.Stages[owned].Weapons[job][0]);
+        if (owned == WeaponCounters["light"].Stage)
+        {
+            snapshot.Counters["light"] = value;
+        }
+        else if (owned == WeaponCounters["mahatmaPoints"].Stage)
+        {
+            (snapshot.Counters["mahatma"], snapshot.Counters["mahatmaPoints"]) = WeaponProgress.Mahatma(value);
+        }
+    }
+
+    private IEnumerable<FateSpot> NeededFates()
+    {
+        var known = this.data.Books.SelectMany(b => b.Fates)
+            .Concat(this.data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources).SelectMany(s => s.Fates));
+        foreach (var fate in known)
+        {
+            if (this.config.WatchedFates.Contains(fate.Id))
+                yield return fate;
+        }
+
+        if (this.Book is { } active)
+        {
+            for (var i = 0; i < active.Book.Fates.Count; i++)
+            {
+                if (!active.FatesDone[i])
+                    yield return active.Book.Fates[i];
+            }
+        }
+
+        foreach (var fate in this.Plans.Take(1).SelectMany(p => p.Tasks).Where(t => !t.Done).SelectMany(t => t.Source?.Fates ?? []))
+            yield return fate;
+    }
+
+    private void OnLogin()
+    {
+        this.balances.Clear();
+        Services.Framework.RunOnTick(this.Refresh, TimeSpan.FromSeconds(5));
+    }
+
+    private void OnTerritoryChanged(uint territory) => Services.Framework.RunOnTick(this.Refresh, WeaponUpdateDelay);
+
+    private void OnDutyStarted(IDutyStateEventArgs args)
+    {
+        var duty = args.ContentFinderCondition.RowId;
+        this.dutyStarted = (duty, DateTime.UtcNow);
+        this.Refresh();
+        if (!this.OnJob || !this.NeedsEquip || !this.Plans[0].Tasks.Any(t => !t.Done && t.Task.Equip && t.Task.IsDoneIn(duty)))
+            return;
+        Diagnostics.Event($"duty {duty} started without the weapon");
+        Services.ToastGui.ShowError("Equip your relic before the last boss dies, or this run will not count.");
+    }
+
+    private void OnDutyCompleted(IDutyStateEventArgs args)
+    {
+        var duty = args.ContentFinderCondition.RowId;
+        this.Refresh();
+        Diagnostics.Event($"duty {duty} completed, {this.Relic.Id} job {this.Job} stage {this.Owned}, weapon equipped {!this.NeedsEquip}");
+        if (this.dutyStarted.Duty == duty)
+        {
+            this.Pace.Finish(duty, (DateTime.UtcNow - this.dutyStarted.At).TotalMinutes, Today);
+            this.dutyStarted = default;
+        }
+
+        if (this.Plans.Count > 0)
+            this.Progress.Ticks.UnionWith(Planner.ChecksFinishedIn(duty, this.Plans[0], this.OnJob, wearing: !this.NeedsEquip));
+        this.Save();
+    }
+
+    private void OnLogMessage(ILogMessage message)
+    {
+        var id = message.LogMessageId;
+        if (WeaponProgress.FromLogMessage(id) is { } gain)
+        {
+            Diagnostics.Event($"log message {id}: {gain.Counter} +{gain.Amount}");
+            Services.Framework.RunOnTick(() => this.OnWeaponGain(gain), WeaponUpdateDelay);
+        }
+        else if (id is BonusAether or Aether or AetherwellFull)
+        {
+            message.TryGetIntParameter(0, out var well);
+            message.TryGetIntParameter(1, out var amount);
+            Diagnostics.Event($"log message {id}: aetherwell {well}, amount {amount}");
+            this.OnAether(well - (int)FirstAetherwell, id == AetherwellFull ? AetherwellSize : amount);
+        }
+    }
+
+    private void OnWeaponGain(Gain gain)
+    {
+        var (relicId, stage) = WeaponCounters[gain.Counter];
+        var relic = this.data.Relics.First(r => r.Id == relicId);
+        var job = Services.PlayerState.ClassJob.RowId;
+        if (!relic.Stages[stage].Weapons.TryGetValue(job, out var weapons))
+            return;
+
+        // Nothing shows that the Sharpened weapon stores its density, so that one is added up here.
+        if (gain.Counter == "density")
+        {
+            var key = Planner.CounterKey(relic, job, gain.Counter);
+            this.Progress.Counters[key] = this.Progress.Counters.GetValueOrDefault(key) + gain.Amount;
+            this.config.Save();
+        }
+
+        var task = this.PlanFor(relic, job).Plans.SelectMany(p => p.Tasks).FirstOrDefault(t => t.Task.Counter == gain.Counter);
+        if (Diagnostics.Enabled)
+            Diagnostics.Event($"{gain.Counter} +{gain.Amount}, weapon value {GameState.WeaponValue(weapons[0])}, anima quest {GameState.AnimaQuestState()}, now {task?.Have} of {task?.Need}");
+        if (task is not null)
+        {
+            var runs = task.Runs(new Source(string.Empty, string.Empty) { Yield = gain.Amount });
+            Services.ChatGui.Print($"{task.Task.Name} +{gain.Amount}: {task.Have:N0} of {task.Need:N0}, {runs} more like this.", "RelicRoute");
+        }
+
+        this.Refresh();
+    }
+
+    private void OnAether(int well, int amount)
+    {
+        if (well < 0 || well >= Aetherwells.Length)
+            return;
+
+        var phantom = this.data.Relics.First(r => r.Id == PhantomId);
+        var key = Planner.CounterKey(phantom, 0, Aetherwells[well]);
+        this.Progress.Counters[key] = Math.Min(AetherwellSize, this.Progress.Counters.GetValueOrDefault(key) + amount);
+        this.Save();
+    }
+}

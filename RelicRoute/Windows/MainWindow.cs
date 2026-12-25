@@ -1,0 +1,295 @@
+using System.Globalization;
+using System.Numerics;
+using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Utility;
+using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface.Windowing;
+using Lumina.Excel.Sheets;
+using RelicRoute.Core;
+
+namespace RelicRoute.Windows;
+
+internal enum View
+{
+    Now,
+    BuyAhead,
+    Route,
+}
+
+internal sealed class MainWindow : Window
+{
+    private const float RelicComboWidth = 170;
+    private const float JobComboWidth = 130;
+    private const float RouteComboWidth = 144;
+    private const string BetaHint = "RelicRoute is in beta and still needs testing.\nFound a problem or a wrong number? Tell us on Discord.\nClick to join.";
+    private static readonly WindowSizeConstraints Resizable = new() { MinimumSize = new Vector2(504, 320), MaximumSize = new Vector2(float.MaxValue) };
+    private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
+    private static readonly string Title = "RelicRoute".ToUpperInvariant();
+
+    private static readonly (string Via, string Name)[] Routes =
+    [
+        (Planner.AnyRoute, "Best route"), ("tomestones", "Tomestones first"), ("gil", "Gil first"),
+        ("seals", "Seals first"), ("duties", "Duties first"), ("fates", "FATEs first"), ("field", "Field zones first"),
+    ];
+
+    private static readonly (View View, string Name)[] Views = [(View.Now, "Now"), (View.BuyAhead, "Buy ahead"), (View.Route, "Whole route")];
+
+    private readonly RelicData data;
+    private readonly Configuration config;
+    private readonly Tracker tracker;
+    private readonly FateWatch fates;
+    private readonly Texts texts;
+    private readonly NowView nowView;
+    private readonly PlanViews planViews;
+    private readonly Dictionary<uint, string> jobs;
+    private DateTime nextRefresh;
+    private bool showSettings;
+    private bool collapsed;
+    private bool restoreSize = true;
+
+    public MainWindow(RelicData data, Configuration config, Tracker tracker, FateWatch fates, Travel travel, Texts texts)
+        : base("RelicRoute###RelicRouteMain", Theme.CardFlags)
+    {
+        this.data = data;
+        this.config = config;
+        this.tracker = tracker;
+        this.fates = fates;
+        this.texts = texts;
+        this.tracker.Refreshed += this.OnRefreshed;
+        var widgets = new Widgets(travel, tracker, fates, texts);
+        this.nowView = new NowView(tracker, fates, texts, widgets);
+        this.planViews = new PlanViews(texts, widgets);
+        this.jobs = Services.DataManager.GetExcelSheet<ClassJob>().ToDictionary(j => j.RowId, j => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(j.Name.ExtractText()));
+    }
+
+    public View View { get; set; }
+
+    public void ToggleCollapsed()
+    {
+        this.collapsed = !this.collapsed;
+        this.restoreSize = true;
+        if (this.collapsed)
+            this.fates.ListAll(false);
+    }
+
+    public override void OnOpen() => this.nextRefresh = DateTime.MinValue;
+
+    public override void OnClose() => this.fates.ListAll(false);
+
+    public override void PreDraw()
+    {
+        this.Flags = this.collapsed ? Theme.CardFlags : Theme.CardFlags & ~ImGuiWindowFlags.AlwaysAutoResize;
+        this.SizeConstraints = this.collapsed ? null : Resizable;
+        this.Size = this.restoreSize && !this.collapsed ? this.config.WindowSize : null;
+        this.restoreSize = false;
+        Theme.PushWindow();
+    }
+
+    public override void PostDraw() => Theme.PopWindow();
+
+    public override void Draw()
+    {
+        var open = this.IsOpen;
+        if (Theme.Header(Title, ref open, "Hide. /relicroute brings it back.", this.config.ShowHeaderLinks, BetaHint))
+            this.ToggleSettings();
+        this.IsOpen = open;
+        if (HeaderDoubleClicked())
+            this.ToggleCollapsed();
+        if (this.collapsed)
+            return;
+
+        this.RememberSize();
+        this.RefreshWhenDue();
+
+        using var colors = Theme.ControlColors();
+        using var style = Theme.ControlStyle();
+        var width = ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ScrollbarSize;
+        if (this.showSettings)
+            this.DrawSettings();
+        if (!this.config.DiscordNoticeDismissed)
+            DiscordNotice.Draw(this.config, "We now have a Discord!", "Help, ideas and release news for all of Vali's plugins.", "Join", width, markNew: false);
+
+        if (this.tracker.Job == 0)
+        {
+            ImGui.TextColored(Theme.Muted, "Log in to see your relics.");
+            return;
+        }
+
+        this.DrawSelection();
+        this.DrawStages(width);
+        this.DrawViewButtons();
+        this.DrawContent(width);
+    }
+
+    private static bool HeaderDoubleClicked() =>
+        ImGui.IsMouseDoubleClicked(ImGuiMouseButton.Left) && ImGui.IsWindowHovered() && !ImGui.IsAnyItemHovered()
+        && ImGui.GetMousePos().Y < ImGui.GetCursorScreenPos().Y;
+
+    private void OnRefreshed()
+    {
+        if (!this.IsOpen)
+            return;
+        this.tracker.Sonar.Refresh(this.fates);
+        this.texts.Rebuild();
+    }
+
+    private void ToggleSettings()
+    {
+        this.showSettings = this.collapsed || !this.showSettings;
+        if (this.collapsed)
+            this.ToggleCollapsed();
+    }
+
+    private void RememberSize()
+    {
+        var size = ImGui.GetWindowSize() / ImGuiHelpers.GlobalScale;
+        if (this.restoreSize || size == this.config.WindowSize || ImGui.IsMouseDown(ImGuiMouseButton.Left))
+            return;
+        this.config.WindowSize = size;
+        this.config.Save();
+    }
+
+    private void RefreshWhenDue()
+    {
+        if (DateTime.UtcNow < this.nextRefresh)
+            return;
+        this.nextRefresh = DateTime.UtcNow + RefreshInterval;
+        this.tracker.Refresh();
+    }
+
+    private void DrawSelection()
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        ImGui.SetNextItemWidth(RelicComboWidth * scale);
+        using (var combo = ImRaii.Combo("##relic", this.tracker.Relic.Name))
+        {
+            if (combo)
+            {
+                foreach (var relic in this.data.Relics)
+                {
+                    if (ImGui.Selectable(relic.Name, relic == this.tracker.Relic))
+                        this.tracker.Select(relic.Id, this.tracker.Job);
+                    if (ImGui.IsItemHovered())
+                        ImGui.SetTooltip(relic.Expansion);
+                }
+            }
+        }
+
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(JobComboWidth * scale);
+        using (var combo = ImRaii.Combo("##job", this.jobs[this.tracker.Job]))
+        {
+            if (combo)
+            {
+                foreach (var job in this.tracker.Relic.Stages[0].Weapons.Keys)
+                {
+                    if (ImGui.Selectable(this.jobs[job], job == this.tracker.Job))
+                        this.tracker.Select(this.tracker.Relic.Id, job);
+                }
+            }
+        }
+
+        ImGui.SameLine();
+        ImGui.SetNextItemWidth(RouteComboWidth * scale);
+        using var routes = ImRaii.Combo("##route", Array.Find(Routes, r => r.Via == this.config.Route).Name);
+        if (!routes)
+            return;
+        foreach (var (via, name) in Routes)
+        {
+            if (ImGui.Selectable(name, via == this.config.Route))
+                this.tracker.SetRoute(via);
+        }
+    }
+
+    private void DrawStages(float width)
+    {
+        var spacing = ImGui.GetStyle().ItemSpacing.X;
+        var x = 0f;
+        for (var i = 0; i < this.tracker.Relic.Stages.Count; i++)
+        {
+            var name = this.tracker.Relic.Stages[i].Name;
+            var size = Theme.PillWidth(name);
+            if (i > 0 && x + size <= width)
+                ImGui.SameLine();
+            else
+                x = 0;
+            x += size + spacing;
+
+            var color = i <= this.tracker.Owned ? Theme.Green : i == this.tracker.Owned + 1 ? Theme.Amber : Theme.Muted;
+            Theme.Pill(name, color, "Click if you already have this one, for example on a retainer. Right-click to undo.");
+            if (ImGui.IsItemClicked())
+                this.tracker.SetOwned(i);
+            if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+                this.tracker.SetOwned(i - 1);
+        }
+    }
+
+    private void DrawViewButtons()
+    {
+        foreach (var (view, name) in Views)
+        {
+            using (ImRaii.PushColor(ImGuiCol.Button, Theme.Pressed, view == this.View))
+            {
+                if (ImGui.Button(name))
+                    this.View = view;
+            }
+
+            ImGui.SameLine();
+        }
+
+        ImGui.NewLine();
+    }
+
+    private void DrawContent(float width)
+    {
+        using var child = ImRaii.Child("content");
+        if (!child)
+            return;
+
+        if (this.View != View.Now)
+            this.fates.ListAll(false);
+        switch (this.View)
+        {
+            case View.Now:
+                this.nowView.Draw(width);
+                break;
+            case View.BuyAhead:
+                this.planViews.DrawBuyAhead(width);
+                break;
+            case View.Route:
+                this.planViews.DrawRoute(width);
+                break;
+        }
+    }
+
+    private void DrawSettings()
+    {
+        var announce = this.config.AnnounceFates;
+        if (ImGui.Checkbox("Announce watched FATEs in chat and on screen", ref announce))
+        {
+            this.config.AnnounceFates = announce;
+            this.config.Save();
+        }
+
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip("The map flag is always set. For FATEs in other zones, turn on chat alerts for them in Sonar.");
+
+        var trace = this.config.DebugTrace;
+        if (ImGui.Checkbox("Debug trace", ref trace))
+        {
+            this.config.DebugTrace = Diagnostics.Enabled = trace;
+            this.config.Save();
+            Diagnostics.Event("trace enabled");
+        }
+
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip($"Records what the plugin sees and decides, for troubleshooting.{Environment.NewLine}{Diagnostics.TracePath}");
+
+        var links = this.config.ShowHeaderLinks;
+        if (ImGui.Checkbox("Show Support and Discord buttons", ref links))
+        {
+            this.config.ShowHeaderLinks = links;
+            this.config.Save();
+        }
+    }
+}

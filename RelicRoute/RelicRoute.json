@@ -1,0 +1,10 @@
+{
+  "Name": "RelicRoute",
+  "InternalName": "RelicRoute",
+  "Author": "Vali",
+  "Punchline": "Every relic weapon step in one window, with what to buy, farm and where to go.",
+  "Description": "Pick a relic weapon and a job. RelicRoute reads what you own, shows the next step, counts items, light and other progress, and offers several ways to get each part with their exact cost. Click a place to teleport there with Lifestream, and watched FATEs are marked on your map when they spawn. Open it with /relicroute. This is a beta: if a step or number looks wrong, please say so on Discord.",
+  "ApplicableVersion": "any",
+  "RepoUrl": "https://github.com/Valiice/RelicRoute",
+  "Tags": ["relic", "zodiac", "anima", "eureka", "bozja", "manderville", "phantom", "fate"]
+}

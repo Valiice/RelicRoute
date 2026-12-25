@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RelicRoute.Core/RelicRoute.Core.csproj" />
+  <Project Path="RelicRoute.Tests/RelicRoute.Tests.csproj" />
+  <Project Path="RelicRoute/RelicRoute.csproj" />
+</Solution>
