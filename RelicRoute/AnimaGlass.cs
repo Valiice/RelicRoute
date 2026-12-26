@@ -3,7 +3,6 @@ using Dalamud.Plugin.Services;
 
 namespace RelicRoute;
 
-// The aetheric density behind the runes of the anima glass. The game keeps it up to date from login on, so reading it is enough.
 internal static class AnimaGlass
 {
     // The quest script function GetAnimaWeapon7EnhancePoint.
@@ -20,7 +19,6 @@ internal static class AnimaGlass
 
     public static int? Density => address == 0 ? null : (ushort)Marshal.ReadInt16(address);
 
-    // Every address is checked to be inside the game's own file, so a patch that moves things turns this off instead of reading somewhere else.
     public static void Find(ISigScanner scanner)
     {
         address = 0;

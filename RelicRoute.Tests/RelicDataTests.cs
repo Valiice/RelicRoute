@@ -45,6 +45,88 @@ public class RelicDataTests
         Assert.StartsWith("Cronus equipped when the last boss dies.", trials.WeaponAdvice(null, "Cronus"), StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("Mor Dhona")]
+    [InlineData("Mor Dhona", 13575u)]
+    [InlineData("Azys Lla", 13575u, 13576u)]
+    public void CrystalsAreTradedBeforeGoingBackToArdashir(string zone, params uint[] nodules)
+    {
+        var snapshot = new Snapshot();
+        foreach (var nodule in nodules)
+            snapshot.Items[nodule] = 1;
+
+        Assert.Equal(zone, AnimaTurnIn("Animated").Next(snapshot).At!.Zone);
+    }
+
+    [Theory]
+    [InlineData("Mor Dhona")]
+    [InlineData("Mor Dhona", 13577u, 13578u, 13579u)]
+    [InlineData("Azys Lla", 13577u, 13578u, 13579u, 13580u)]
+    public void MaterialsAreTradedBeforeGoingToGerolt(string zone, params uint[] materials)
+    {
+        var snapshot = new Snapshot();
+        foreach (var material in materials)
+            snapshot.Items[material] = 1;
+
+        Assert.Equal(zone, AnimaTurnIn("Anima").Next(snapshot).At!.Zone);
+    }
+
+    [Theory]
+    [InlineData(1, "Idyllshire")]
+    [InlineData(2, "Idyllshire")]
+    [InlineData(3, "Azys Lla")]
+    [InlineData(255, "Azys Lla")]
+    public void ClustersGoToBlamprestBeforeArdashir(int step, string zone)
+    {
+        var turnIn = AnimaTurnIn("Sharpened");
+        var snapshot = new Snapshot { Quests = { [turnIn.Quest] = new QuestState(step, new byte[6]) } };
+
+        Assert.Equal("Idyllshire", turnIn.Next(new Snapshot()).At!.Zone);
+        Assert.Equal(zone, turnIn.Next(snapshot).At!.Zone);
+    }
+
+    [Theory]
+    [InlineData("Awoken", 3, "Azys Lla", false)]
+    [InlineData("Awoken", 4, "Southern Thanalan", true)]
+    [InlineData("Awoken", 8, "South Shroud", true)]
+    [InlineData("Awoken", 13, "The Pillars", true)]
+    [InlineData("Awoken", 255, "Azys Lla", false)]
+    [InlineData("Lux", 4, "Azys Lla", false)]
+    [InlineData("Lux", 5, "Azys Lla", true)]
+    [InlineData("Lux", 255, "Azys Lla", false)]
+    public void TalksBetweenTheDutiesComeFirst(string stage, int step, string zone, bool isTalk)
+    {
+        var next = AtStep(stage, step);
+
+        Assert.Equal((zone, isTalk, isTalk), (next.At!.Zone, next.IsTalk, next.Wear));
+    }
+
+    [Theory]
+    [InlineData(1, "Processing Node", false)]
+    [InlineData(2, "Gerolt", true)]
+    [InlineData(3, "Processing Node", true)]
+    [InlineData(4, "Verification Node", true)]
+    [InlineData(5, "Processing Node", false)]
+    [InlineData(255, "Gerolt", false)]
+    public void TheSoulstoneIsMadeBeforeGoingToGerolt(int step, string name, bool isTalk)
+    {
+        var next = AtStep("Complete", step);
+
+        Assert.Equal((name, isTalk, false), (next.At!.Name, next.IsTalk, next.Wear));
+    }
+
+    private static HandIn AtStep(string stage, int step)
+    {
+        var turnIn = AnimaTurnIn(stage);
+        return turnIn.Next(new Snapshot { Quests = { [turnIn.Quest] = new QuestState(step, new byte[6]) } });
+    }
+
+    private static TurnIn AnimaTurnIn(string stage) => Data.Relics.Single(r => r.Id == "anima").Stages.Single(s => s.Name == stage).TurnIn!;
+
+    [Fact]
+    public void OnlyAtmasAcceptAnyWeapon() =>
+        Assert.Equal(["Atma"], Data.Relics.SelectMany(r => r.Stages).Where(s => s.Tasks.Any(t => t.AnyWeapon)).Select(s => s.Name));
+
     [Fact]
     public void OnlyDutiesMentionSync()
     {
@@ -109,9 +191,9 @@ public class RelicDataTests
         Assert.Equal(["Immortal Flames 4", "Maelstrom 4", "Twin Adder 4"], Data.Books.SelectMany(b => b.Leves).Where(l => l.Company is not null).GroupBy(l => l.Company).Select(g => $"{g.Key} {g.Count()}").Order());
         var enemySpots = Data.Books.SelectMany(b => b.Monsters).Select(m => (m.At.Territory, m.At.X, m.At.Y)).ToList();
         Assert.True(enemySpots.Distinct().Count() > 60, "enemies in one area must not all share the area's own position");
-        var chained = Data.Books.SelectMany(b => b.Fates).Where(f => f.After is not null).ToList();
+        var chained = Data.Books.SelectMany(b => b.Fates).Where(f => f.StartsAfter is not null).ToList();
         Assert.Equal([611, 571, 569], chained.Select(f => (int)f.Id));
-        Assert.All(chained, f => Assert.True(f.After!.At.HasCoordinates && f.After.At.Territory == f.At.Territory));
+        Assert.All(chained, f => Assert.True(f.StartsAfter!.At.HasCoordinates && f.StartsAfter.At.Territory == f.At.Territory));
     }
 
     [Fact]

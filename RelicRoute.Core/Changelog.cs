@@ -66,7 +66,6 @@ public static class Changelog
         if (Version.TryParse(lastSeen, out var seen))
             return releases.Where(r => r.Version > Full(seen)).ToList();
 
-        // A fresh install is not greeted with history; a player updating from before the changelog existed sees the newest release.
         return freshInstall || releases.Count == 0 ? [] : [releases.MaxBy(r => r.Version)!];
     }
 

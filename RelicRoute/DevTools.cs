@@ -6,7 +6,6 @@ using RelicRoute.Windows;
 
 namespace RelicRoute;
 
-// State and test actions for DevBridge, only reachable in dev builds.
 internal sealed class DevTools(
     RelicData data,
     Configuration config,
@@ -29,6 +28,7 @@ internal sealed class DevTools(
         quests = tracker.Snapshot.Quests.Select(q => $"{q.Key} step {q.Value.Step} {Convert.ToHexString(q.Value.Variables)}"),
         needsEquip = tracker.NeedsEquip,
         missingWeapon = texts.MissingWeapon,
+        equippable = tracker.EquippableWeapons,
         refreshMs = this.TimeRefresh(),
         lifestreamBusy = travel.IsBusy(),
         sonar = $"{tracker.Sonar.State} {string.Join(", ", tracker.Sonar.Missing)}",
@@ -38,7 +38,10 @@ internal sealed class DevTools(
         stored = tracker.Snapshot.Stored.Where(s => s.Value.Total > 0).Select(s => $"{texts.Info(s.Key).Name}: {s.Value.Retainers} retainers, {s.Value.Saddlebag} saddlebag, {tracker.Snapshot.Items[s.Key]} in total"),
         otherWays = texts.Stages.SelectMany(s => s.Open).SelectMany(t => t.Others.Select(g => $"{t.Title}: {g.Title ?? g.Rows[0].Text}")),
         buyAhead = texts.BuyAhead.Select(c => new { c.Title, items = c.Purchases.Select(p => $"{p.Title} | {p.Detail} | {p.Verdict}") }),
-        closed = texts.ClosedDuties.Select(d => $"{Texts.DutyName(d.Key)}: {d.Value.Text}").Concat(texts.ClosedQuests.Select(q => $"{Texts.QuestName(q.Key)}: {q.Value.Text}")),
+        closed = texts.ClosedDuties.Select(d => $"{Texts.DutyName(d.Key)}: {d.Value.Text}"),
+        questTitle = $"{texts.Quests?.Title} | {texts.Quests?.Take}",
+        questRows = texts.Quests?.Quests.Select(q => $"{q.Text} | {q.At?.X:0.0}, {q.At?.Y:0.0} | {q.Hint?.Text}"),
+        turnIn = $"{texts.HandIn?.Text} | {texts.HandIn?.At?.Name} {texts.HandIn?.At?.Zone}",
         lockedDuties = data.Unlocks.Keys.Select(d => (d, guide.ForDuty(d))).Where(d => d.Item2 is not null).Select(d => $"{Texts.DutyName(d.d)}: {d.Item2!.Text}"),
         waits = texts.Waits.Select(w => $"{w.Title}: {string.Join(", ", w.Tasks.Select(t => t.Task.Name))}"),
         weapons = texts.Stages.SelectMany(s => s.Open).Where(t => t.Weapon is not null).Select(t => $"{t.Title}: {t.Weapon}"),
@@ -47,7 +50,6 @@ internal sealed class DevTools(
         gaps = this.FindGaps(),
     };
 
-    // Runs all relic data through the lookups the window uses, so a missing name or icon shows up without hovering everything.
     private List<string> FindGaps()
     {
         var gaps = new List<string>();
@@ -63,7 +65,7 @@ internal sealed class DevTools(
             .Where(c => texts.Currency(c) is "?" or "" || texts.Icon(c) == 0).Select(c => $"currency {c}"));
         gaps.AddRange(tasks.SelectMany(t => t.Sources.Select(s => s.Duty).Concat(t.Checks.Select(c => c.Duty))).Concat(data.Books.SelectMany(b => b.Dungeons).Select(d => d.Duty))
             .Where(d => d != 0).Distinct().Where(d => Texts.DutyName(d) is "?" or "").Select(d => $"duty {d}"));
-        gaps.AddRange(tasks.SelectMany(t => new[] { t.Quest, t.Once, t.After, t.Unlock, t.During, t.QuestStep }).Where(q => q != 0).Distinct()
+        gaps.AddRange(tasks.SelectMany(t => new[] { t.Quest, t.OnlyBeforeQuest, t.OnlyAfterQuest, t.SoldAfterQuest, t.DropsDuringQuest, t.QuestToFinish }).Where(q => q != 0).Distinct()
             .Where(q => Texts.QuestName(q).Length == 0).Select(q => $"quest {q}"));
         var names = Services.DataManager.GetExcelSheet<Fate>();
         gaps.AddRange(data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).Where(w => texts.Icon(w) == 0).Select(w => $"weapon {w}"));
@@ -95,10 +97,11 @@ internal sealed class DevTools(
             ["relay-away"] = () => PrintRelay(data.Books[0].Fates[1].At, "Shiva"),
             ["describe-all"] = () =>
             {
-                foreach (var spot in data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks.SelectMany(t => t.Sources).SelectMany(x => x.Fates.Select(f => f.At).Append(x.At)).Append(s.TurnIn?.At)).OfType<Spot>()
-                             .Concat(data.Books.SelectMany(b => b.Fates.SelectMany(f => new[] { f.At, f.After?.At }).OfType<Spot>().Concat(b.Monsters.Select(m => m.At)).Concat(b.Leves.Select(l => l.At)))).DistinctBy(s => (s.Name, s.Territory, s.X)))
+                foreach (var spot in data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks.SelectMany(t => t.Sources).SelectMany(x => x.Fates.Select(f => f.At).Append(x.At)).Append(s.TurnIn?.At).Append(s.TurnIn?.First?.At).Concat(s.TurnIn?.Talks?.Select(t => t.At) ?? [])).OfType<Spot>()
+                             .Concat(data.Books.SelectMany(b => b.Fates.SelectMany(f => new[] { f.At, f.StartsAfter?.At }).OfType<Spot>().Concat(b.Monsters.Select(m => m.At)).Concat(b.Leves.Select(l => l.At)))).DistinctBy(s => (s.Name, s.Territory, s.X)))
                     Diagnostics.Event($"spot {spot.Name} | {spot.Zone} | {travel.Describe(spot).ReplaceLineEndings(" / ")}");
             },
+            ["equip"] = tracker.EquipWeapons,
             ["watch"] = () => tracker.ToggleFate(data.Books[0].Fates[1].Id),
             ["announce"] = () => fateWatch.Announce(data.Books[0].Fates[1].Id, "Make It Rain", data.Books[0].Fates[1].At, "test"),
         };
@@ -110,6 +113,16 @@ internal sealed class DevTools(
 
         foreach (var duty in data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Checks).Select(c => c.Duty).Where(d => d != 0).Distinct())
             actions[$"duty-{duty}"] = () => tracker.SimulateDuty(duty);
+        foreach (var turnIn in data.Relics.SelectMany(r => r.Stages).Select(s => s.TurnIn).OfType<TurnIn>())
+        {
+            foreach (var talk in turnIn.Talks ?? [])
+                actions[$"talk-{turnIn.Quest}-{talk.Step}"] = () =>
+                {
+                    tracker.Snapshot.Quests[turnIn.Quest] = new QuestState(talk.Step, new byte[6]);
+                    texts.Rebuild();
+                };
+        }
+
         actions["book-off"] = () => tracker.PreviewBook = null;
         foreach (var book in data.Books)
         {

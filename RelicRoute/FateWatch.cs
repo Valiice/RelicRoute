@@ -47,7 +47,6 @@ internal sealed class FateWatch : IDisposable
 
     public bool IsWatching(ushort fate) => this.watched.ContainsKey(fate);
 
-    // Every FATE in the zone is only listed while the window shows a task that any FATE there can finish.
     public void ListAll(bool wanted)
     {
         if (this.listAll == wanted)

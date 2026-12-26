@@ -3,7 +3,6 @@ using RelicRoute.Core;
 
 namespace RelicRoute;
 
-// The game keeps its own list of what is on retainers and in the saddlebag for its item search, also between sessions.
 internal sealed unsafe class Storage
 {
     private const uint HighQuality = 1_000_000;

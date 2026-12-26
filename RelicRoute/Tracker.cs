@@ -58,7 +58,6 @@ internal sealed class Tracker : IDisposable
 
     public int Owned { get; private set; } = -1;
 
-    // The furthest step the game knows about, unlike a step the player ticked.
     public int Held { get; private set; } = -1;
 
     public Snapshot Snapshot { get; private set; } = new();
@@ -67,17 +66,18 @@ internal sealed class Tracker : IDisposable
 
     public ActiveBook? Book { get; private set; }
 
-    // Shows a book that is not active in the game, for testing.
     public ActiveBook? PreviewBook { get; set; }
 
-    // The book in progress, when it belongs to the job that is selected.
     public ActiveBook? OwnBook => this.Book is { } book && IsFor(book, this.Relic, this.Job) ? book : null;
 
-    public bool NeedsEquip { get; private set; }
+    public IReadOnlyList<uint> MissingWeapons { get; private set; } = [];
 
-    // Paladins do some books with the shield, so the book decides which piece has to be worn.
-    public uint CurrentWeapon => this.OwnBook is { Weapon: not 0 } book ? book.Weapon
-        : this.Owned >= 0 ? this.Relic.Stages[this.Owned].Weapons[this.Job][0] : 0;
+    public bool NeedsEquip => this.MissingWeapons.Count > 0;
+
+    public IReadOnlyList<uint> EquippableWeapons { get; private set; } = [];
+
+    public IReadOnlyList<uint> CurrentWeapons => this.OwnBook is { Weapon: not 0 } book ? [book.Weapon]
+        : this.Owned >= 0 ? this.Relic.Stages[this.Owned].Weapons[this.Job] : [];
 
     public SonarLink Sonar { get; } = new();
 
@@ -87,7 +87,7 @@ internal sealed class Tracker : IDisposable
 
     private static bool Ready => Services.PlayerState.IsLoaded;
 
-    private bool OnJob => Services.PlayerState.ClassJob.RowId == this.Job;
+    public bool OnJob => Services.PlayerState.ClassJob.RowId == this.Job;
 
     private CharacterProgress Progress
     {
@@ -160,11 +160,14 @@ internal sealed class Tracker : IDisposable
         this.TickFinishedBook();
         (this.Owned, this.Snapshot, this.Plans) = this.PlanFor(this.Relic, this.Job);
         this.Held = Planner.ReachedStage(this.Relic, this.Job, this.Snapshot);
-        this.NeedsEquip = this.IsWeaponMissing();
+        this.MissingWeapons = this.Plans.Count == 0 || this.Owned < 0 ? [] : Planner.MissingWeapons(this.Relic, this.Owned, this.Plans[0], this.CurrentWeapons, GameState.IsEquipped);
+        this.EquippableWeapons = this.OnJob ? this.CurrentWeapons.Where(w => !GameState.IsEquipped(w) && GameState.FindWeapon(w) is not null).ToList() : [];
         this.TraceQuests();
         this.fates.Watch(this.NeededFates());
         this.Refreshed?.Invoke();
     }
+
+    public void EquipWeapons() => WeaponSwap.Equip(this.EquippableWeapons, this.Job);
 
     public void SimulateGain(uint logMessage)
     {
@@ -189,17 +192,9 @@ internal sealed class Tracker : IDisposable
         Services.ClientState.Login -= this.OnLogin;
     }
 
-    private bool IsWeaponMissing() =>
-        this.Plans.Count > 0
-        && this.Plans[0].Tasks.Any(t => t is { Done: false, Task.Equip: true })
-        && this.Owned >= 0
-        && !GameState.IsEquipped(this.CurrentWeapon);
-
-    // A previewed book has no weapon and shows for every Zodiac job.
     private static bool IsFor(ActiveBook book, Relic relic, uint job) =>
         book.Weapon == 0 ? relic.Id == WeaponCounters["light"].Relic : relic.Stages.Any(s => s.Weapons.GetValueOrDefault(job, []).Contains(book.Weapon));
 
-    // Raw quest progress next to the step the plugin shows, to check the two against each other after a real run.
     private void TraceQuests()
     {
         if (!Diagnostics.Enabled)
@@ -309,7 +304,6 @@ internal sealed class Tracker : IDisposable
 
         if (relic.Id == PhantomId)
             snapshot.Counters["paste"] = GameState.PasteDelivered();
-        // The game tracks one density at a time, for the job that has the quest.
         if (relic.Id == WeaponCounters[Density].Relic && snapshot.Quests.ContainsKey(relic.Stages[WeaponCounters[Density].Stage + 1].TurnIn!.Quest) && AnimaGlass.Density is > 0 and { } density)
         {
             snapshot.Counters[Density] = density;
@@ -345,7 +339,7 @@ internal sealed class Tracker : IDisposable
                 if (active.FatesDone[i])
                     continue;
                 yield return active.Book.Fates[i];
-                if (active.Book.Fates[i].After is { } first)
+                if (active.Book.Fates[i].StartsAfter is { } first)
                     yield return first;
             }
         }
@@ -382,7 +376,7 @@ internal sealed class Tracker : IDisposable
         if (!this.OnJob || !this.NeedsEquip || !this.Plans[0].Tasks.Any(t => !t.Done && t.Task.Equip && t.Task.IsDoneIn(duty)))
             return;
         Diagnostics.Event($"duty {duty} started without the weapon");
-        Services.ToastGui.ShowError("Equip your relic before the last boss dies, or this run will not count.");
+        Services.ToastGui.ShowError($"Equip {Texts.ItemNames(this.MissingWeapons)} before the last boss dies, or this run will not count.");
     }
 
     private void OnDutyCompleted(IDutyStateEventArgs args)
@@ -427,7 +421,6 @@ internal sealed class Tracker : IDisposable
         if (!relic.Stages[stage].Weapons.TryGetValue(job, out var weapons))
             return;
 
-        // Kept as well in case a game patch hides the exact number.
         if (gain.Counter == Density)
         {
             var key = Planner.CounterKey(relic, job, gain.Counter);

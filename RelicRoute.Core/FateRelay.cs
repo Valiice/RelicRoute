@@ -7,12 +7,10 @@ public static partial class FateRelay
 {
     public const string OwnTag = "[RelicRoute]";
 
-    // Sonar numbers its report ranges from narrow to wide: 4 is your world, 5 the data center.
     private const int DataCenterRange = 5;
 
     private static readonly string[] OverWords = ["FINISHED", "FAILED", "DEAD"];
 
-    // Matches Sonar relays and players sharing a FATE with a map flag. The caller checks that the flag is in the right zone.
     public static bool Announces(string message, string fateName) =>
         fateName.Length > 0
         && message.Contains(fateName, StringComparison.OrdinalIgnoreCase)

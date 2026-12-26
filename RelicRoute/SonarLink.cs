@@ -12,7 +12,6 @@ internal enum SonarState
     Ready,
 }
 
-// Sonar only posts the FATEs ticked in its own settings, so this reads those settings to tell what is missing.
 internal sealed class SonarLink
 {
     private const string InternalName = "SonarPlugin";

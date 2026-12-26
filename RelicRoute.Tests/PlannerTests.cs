@@ -173,6 +173,60 @@ public class PlannerTests
         Assert.Equal(("Bombard Core", affordable), (purchase.Task.Task.Name, purchase.Affordable));
     }
 
+    [Theory]
+    [InlineData(1, 1, 1)]
+    [InlineData(2, 1, 0)]
+    [InlineData(0, 0, 0)]
+    public void AWeaponInTheBagsDoesNotHaveToBeFetched(int total, int retainers, int toFetch)
+    {
+        var snapshot = new Snapshot { Items = { [1] = total }, Stored = { [1] = new Stored(retainers, 0) } };
+
+        Assert.Equal(toFetch, snapshot.OnlyStored(1).Retainers);
+    }
+
+    [Fact]
+    public void PaladinsNeedBothPiecesForLight()
+    {
+        var (sword, shield) = PaladinSet("Novus");
+
+        Assert.Equal([sword, shield], MissingWeapons("Novus"));
+        Assert.Equal([shield], MissingWeapons("Novus", sword));
+        Assert.Equal([sword], MissingWeapons("Novus", shield));
+        Assert.Empty(MissingWeapons("Novus", sword, shield));
+    }
+
+    [Fact]
+    public void OnePieceIsEnoughForBooks()
+    {
+        var (sword, shield) = PaladinSet("Atma");
+
+        Assert.Equal([sword], MissingWeapons("Atma"));
+        Assert.Empty(MissingWeapons("Atma", shield));
+        Assert.Equal([sword], MissingWeapons("Atma", Relic("zodiac").Stages.Single(s => s.Name == "Atma").Weapons[Warrior][0]));
+    }
+
+    [Fact]
+    public void AnyZenithWeaponCountsForAtmas()
+    {
+        var (sword, _) = PaladinSet("Zenith");
+
+        Assert.Equal([sword], MissingWeapons("Zenith"));
+        Assert.Empty(MissingWeapons("Zenith", Relic("zodiac").Stages.Single(s => s.Name == "Zenith").Weapons[Warrior][0]));
+    }
+
+    private static (uint Sword, uint Shield) PaladinSet(string stage)
+    {
+        var weapons = Relic("zodiac").Stages.Single(s => s.Name == stage).Weapons[Paladin];
+        return (weapons[0], weapons[1]);
+    }
+
+    private static IReadOnlyList<uint> MissingWeapons(string ownedStage, params uint[] equipped)
+    {
+        var relic = Relic("zodiac");
+        var owned = relic.Stages.ToList().FindIndex(s => s.Name == ownedStage);
+        return Planner.MissingWeapons(relic, owned, Plan("zodiac", Paladin, owned, new Snapshot())[0], relic.Stages[owned].Weapons[Paladin], equipped.Contains);
+    }
+
     [Fact]
     public void TradePricesAddUp()
     {
@@ -345,11 +399,11 @@ public class PlannerTests
     {
         var meteorite = Task(Plan("manderville", Warrior, -1, new Snapshot())[0], "Manderium Meteorite");
         var crystal = Task(Plan("anima", Warrior, -1, new Snapshot())[0], "Luminous Wind Crystal");
-        var done = new Snapshot { QuestsDone = { meteorite.Task.During, crystal.Task.During } };
-        var active = new Snapshot { QuestsActive = { meteorite.Task.During, crystal.Task.During } };
+        var done = new Snapshot { QuestsDone = { meteorite.Task.DropsDuringQuest, crystal.Task.DropsDuringQuest } };
+        var active = new Snapshot { QuestsActive = { meteorite.Task.DropsDuringQuest, crystal.Task.DropsDuringQuest } };
 
         Assert.Equal(0u, Planner.LockedBy(meteorite.Task, meteorite.Source!, done));
-        Assert.Equal(crystal.Task.During, Planner.LockedBy(crystal.Task, crystal.Source!, done));
+        Assert.Equal(crystal.Task.DropsDuringQuest, Planner.LockedBy(crystal.Task, crystal.Source!, done));
         Assert.Equal(0u, Planner.LockedBy(crystal.Task, crystal.Source!, active));
         Assert.Empty(Planner.DropsToWaitFor(Plan("anima", Warrior, -1, active), active));
     }

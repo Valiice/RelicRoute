@@ -2,7 +2,6 @@ namespace RelicRoute.Core;
 
 public readonly record struct Prerequisites(IReadOnlyList<uint> Quests, bool AnyIsEnough);
 
-// The quest to do now and how many are left, both counting the goal itself.
 public sealed record QuestLine(uint Next, int Left)
 {
     public static QuestLine? To(uint goal, Func<uint, Prerequisites> before, Func<uint, bool> isDone)

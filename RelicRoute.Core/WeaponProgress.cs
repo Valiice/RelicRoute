@@ -37,7 +37,6 @@ public static class WeaponProgress
     public static IEnumerable<uint> BooksDone(IReadOnlyList<ushort> materia, IReadOnlyList<byte> grades, IReadOnlyList<uint[]> books) =>
         books.SelectMany((kind, i) => kind.Take(materia[i] == 0 ? 0 : grades[i] + 1)).Where(b => b != 0);
 
-    // In Pursuit of Perfection takes the paste in parts, so its step says how much is already gone.
     public static int PasteDelivered(int questSequence) =>
         questSequence < PasteHandedIn.Length ? PasteHandedIn[questSequence] : PhantomPaste;
 }

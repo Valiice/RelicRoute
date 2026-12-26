@@ -43,7 +43,6 @@ public sealed class ChangelogWindow : Window
 
     public override void OnClose()
     {
-        // Seen once is enough: later update popups should only carry release notes.
         if (this.showedDiscord && !this.config.DiscordNoticeDismissed)
         {
             this.config.DiscordNoticeDismissed = true;

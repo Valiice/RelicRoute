@@ -159,7 +159,6 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
         ImGui.TextColored(Theme.Muted, hint);
     }
 
-    // Paladins have a sword and a shield, the sword comes first.
     private uint Weapon(Stage stage) => stage.Weapons[tracker.Job][0];
 
     private void ItemIcon(uint item) => Icon(texts.Icon(item), ImGui.GetTextLineHeight());

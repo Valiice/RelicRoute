@@ -133,7 +133,7 @@ internal sealed class Travel(RelicData data)
     private AetherytePoint? Nearest(Spot flag, uint territory)
     {
         var attuned = Services.AetheryteList.Select(a => a.AetheryteId).ToHashSet();
-        return TravelMath.Nearest(this.aetherytes.Value.Where(a => attuned.Contains(a.Id)), territory, flag);
+        return TravelMath.Nearest(this.aetherytes.Value.Where(a => attuned.Contains(a.Id)), territory, flag, data.FateAetherytes);
     }
 
     private unsafe bool Teleport(uint aetheryte)

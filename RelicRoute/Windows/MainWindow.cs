@@ -1,4 +1,3 @@
-using System.Globalization;
 using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
@@ -64,7 +63,7 @@ internal sealed class MainWindow : Window
         this.nowView = new NowView(tracker, fates, texts, this.widgets);
         this.planViews = new PlanViews(tracker, texts, this.widgets);
         var sheet = Services.DataManager.GetExcelSheet<ClassJob>();
-        this.jobs = sheet.ToDictionary(j => j.RowId, j => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(j.Name.ExtractText()));
+        this.jobs = sheet.ToDictionary(j => j.RowId, j => Texts.JobName(j.RowId));
         this.jobList = sheet.Where(j => data.Relics.Any(r => r.Stages[0].Weapons.ContainsKey(j.RowId)))
             .OrderBy(j => j.UIPriority)
             .Select(j => new JobRow(j.RowId, RoleName(j.JobType)))

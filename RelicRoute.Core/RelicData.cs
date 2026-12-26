@@ -9,13 +9,13 @@ public sealed record RelicData(
     IReadOnlyList<Gateway> Gateways,
     IReadOnlyList<Spot> Quartermasters,
     IReadOnlyDictionary<uint, uint> Unlocks,
-    IReadOnlyDictionary<uint, UnlockTalk> UnlockTalks)
+    IReadOnlyDictionary<uint, UnlockTalk> UnlockTalks,
+    IReadOnlyList<uint> FateAetherytes)
 {
-    // Every FATE in the data, including the ones that only start another.
     [JsonIgnore]
     public IReadOnlyList<FateSpot> Fates => field ??=
     [
-        .. this.Books.SelectMany(b => b.Fates).SelectMany(f => new[] { f, f.After }).OfType<FateSpot>(),
+        .. this.Books.SelectMany(b => b.Fates).SelectMany(f => new[] { f, f.StartsAfter }).OfType<FateSpot>(),
         .. this.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources).SelectMany(s => s.Fates),
     ];
 
@@ -28,7 +28,6 @@ public sealed record RelicData(
     }
 }
 
-// The newest duties open by talking to someone after the quest.
 public sealed record UnlockTalk(Spot At, bool EarlierFights);
 
 public sealed record Relic(string Id, string Name, string Expansion, IReadOnlyList<Stage> Stages);
@@ -40,7 +39,29 @@ public sealed record Stage(string Name, int ItemLevel, IReadOnlyDictionary<uint,
     public string? Tip { get; init; }
 }
 
-public sealed record TurnIn(string Text, uint Quest, Spot? At);
+public sealed record TurnIn(string Text, uint Quest, Spot? At, string? Take, TurnInStop? First, IReadOnlyList<QuestTalk>? Talks)
+{
+    public HandIn Next(Snapshot snapshot)
+    {
+        var step = snapshot.Quests.GetValueOrDefault(this.Quest)?.Step;
+        if (this.Talks?.FirstOrDefault(t => t.Step == step) is { } talk)
+            return new HandIn(talk.Text, talk.At, IsTalk: true, talk.Wear);
+        return this.First is { } first && !first.IsDone(snapshot, this.Quest)
+            ? new HandIn(first.Text, first.At, IsTalk: false)
+            : new HandIn(this.Text, this.At, IsTalk: false);
+    }
+}
+
+public sealed record HandIn(string Text, Spot? At, bool IsTalk, bool Wear = false);
+
+public sealed record QuestTalk(int Step, string Text, Spot At, bool Wear);
+
+public sealed record TurnInStop(string Text, Spot At, uint[]? Until, int DoneAfterStep)
+{
+    public bool IsDone(Snapshot snapshot, uint quest) => this.Until is null
+        ? snapshot.Quests.GetValueOrDefault(quest)?.IsPast(this.DoneAfterStep) == true
+        : this.Until.All(i => snapshot.Items.GetValueOrDefault(i) > 0);
+}
 
 [JsonConverter(typeof(JsonStringEnumConverter<WeaponRule>))]
 public enum WeaponRule
@@ -57,50 +78,42 @@ public sealed record RelicTask(string Name)
 
     public int Count { get; init; } = 1;
 
-    // Items that prove this one was already handed in, such as the nodule made from three crystals. Each stands for an equal share.
     public uint[] Proofs { get; init; } = [];
 
     public bool Hq { get; init; }
 
     public uint[] Jobs { get; init; } = [];
 
-    // The quest that asks for this task.
     public uint Quest { get; init; }
 
-    // Completing this quest makes the task disappear for every later weapon.
-    public uint Once { get; init; }
+    public uint OnlyBeforeQuest { get; init; }
 
-    // The task only exists after this quest, because the first weapon is free.
-    public uint After { get; init; }
+    public uint OnlyAfterQuest { get; init; }
 
-    // The vendor sells the item only after this quest.
-    public uint Unlock { get; init; }
+    public uint SoldAfterQuest { get; init; }
 
-    // Drops need this quest in the journal. Vendors keep selling once it was done.
-    public uint During { get; init; }
+    public uint DropsDuringQuest { get; init; }
 
-    // The quest whose steps tell which parts of this task are over.
-    public uint Progress { get; init; }
+    public uint TrackedByQuest { get; init; }
 
-    // The task is over once that quest is beyond this step.
-    public int Past { get; init; }
+    public int DoneAfterStep { get; init; }
 
-    // Set when completing this quest is the whole task.
-    public uint QuestStep { get; init; }
+    public uint QuestToFinish { get; init; }
 
     public string? Counter { get; init; }
 
     public bool Manual { get; init; }
 
-    // Progress is lost beyond each multiple of this, such as the 40 points of one mahatma.
     public int Chunk { get; init; }
 
-    // Where the relic has to be for this task to count.
     public WeaponRule Weapon { get; init; }
 
     public string? WeaponNote { get; init; }
 
-    // Only counts on the job the weapon is for, even when it does not have to be equipped.
+    public bool AnyWeapon { get; init; }
+
+    public bool OneWeaponIsEnough => this.AnyWeapon || this.Checks.Any(c => c.Book != 0);
+
     public bool OwnJob { get; init; }
 
     public bool? Unsync { get; init; }
@@ -114,10 +127,8 @@ public sealed record RelicTask(string Name)
 
     public IReadOnlyList<Source> Sources { get; init; } = [];
 
-    // How to bring the weapon when using this source, or for the checklist when there is none.
     public string? WeaponAdvice(Source? source, string weapon = "Weapon")
     {
-        // A book is bought, but its checklist still has to be done with the weapon.
         if (this.Checks.Count > 0)
             source = null;
         if (source is { Price: > 0 })
@@ -144,11 +155,10 @@ public sealed record RelicTask(string Name)
 
 public sealed record Check(string Name, uint Duty, uint Book)
 {
-    // Done once the quest in RelicTask.Progress is beyond this step.
-    public int Past { get; init; }
+    public int DoneAfterStep { get; init; }
 
-    // For checks that share a step: which half byte of the quest's variables turns 1 when this one is done.
-    public int? Part { get; init; }
+    // Which half byte of the quest's variables turns 1 when this one is done, for checks that share a step.
+    public int? HalfByte { get; init; }
 }
 
 public sealed record Source(string Via, string Name)
@@ -159,13 +169,10 @@ public sealed record Source(string Via, string Name)
 
     public double Yield { get; init; }
 
-    // What the currency really buys when the item itself comes from a trade.
     public Trade? Trade { get; init; }
 
-    // The amount differs per run, so the yield is an average.
     public bool Average { get; init; }
 
-    // Sold by a vendor that ignores the quest other vendors ask for.
     public bool Ungated { get; init; }
 
     public CompanyRank? Rank { get; init; }
@@ -200,8 +207,7 @@ public sealed record Spot(string Name, string Zone, uint Territory, uint Map, fl
 
 public sealed record FateSpot(ushort Id, Spot At)
 {
-    // This FATE only starts once that one succeeded.
-    public FateSpot? After { get; init; }
+    public FateSpot? StartsAfter { get; init; }
 
     public string? Tip { get; init; }
 }
@@ -218,8 +224,6 @@ public sealed record BookMonster(string Name, int Count, Spot At);
 
 public sealed record BookDungeon(string Name, uint Duty);
 
-// Company is null for the leves that anyone can take.
 public sealed record BookLeve(string Name, string? Company, Spot At);
 
-// A zone without its own aetheryte, and where you leave for it.
 public sealed record Gateway(uint Territory, uint From, Spot? At);

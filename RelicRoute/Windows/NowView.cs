@@ -22,15 +22,15 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         }
 
         var stage = texts.Stages[0];
+        this.DrawQuests(width);
         this.DrawHeading(stage, width);
         widgets.TimeLeft(texts.StepTime, width);
-        this.DrawQuests(stage, width);
         this.DrawBook(width);
         this.DrawRelayHint(width);
         this.DrawFatesHere(stage, width);
         foreach (var row in stage.Open)
         {
-            if (row.Plan.Task.QuestStep == 0)
+            if (row.Plan.Task.QuestToFinish == 0)
                 this.DrawTask(row, width);
         }
 
@@ -39,52 +39,85 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
 
     private void DrawHeading(StageRow stage, float width)
     {
-        using var panel = new Theme.Panel(stage.Open.Count == 0 ? Theme.Green : Theme.Amber, Theme.Track, width);
+        var ready = texts.HandIn is { IsTalk: true } || (stage.Open.Count == 0 && texts.Quests is null);
+        using var panel = new Theme.Panel(ready ? Theme.Green : Theme.Amber, Theme.Track, width);
         widgets.WeaponIcon(stage.Plan.Stage);
         ImGui.SameLine();
         ImGui.TextColored(Theme.Muted, "Next weapon:");
         ImGui.SameLine();
         ImGui.TextColored(Theme.Bright, stage.Title);
         if (texts.MissingWeapon is { } missing)
+        {
             Theme.Pill(missing, Theme.Red, "Progress for this step only counts with the weapon you are upgrading equipped.");
+            this.DrawEquip("missing", sameLine: true);
+        }
+
         if (tracker.Owned < 0)
             Widgets.Wrapped("Already further? Click the weapon you have in the row of steps above.", Theme.Blue);
-        if (stage.Plan.Stage.Tip is { } tip)
-            Widgets.Wrapped(tip, Theme.Muted);
-        if (stage.Plan.Stage.TurnIn is not { } turnIn)
+        this.DrawTurnIn(ready);
+        DrawTip(stage.Plan.Stage);
+    }
+
+    private static void DrawTip(Stage stage)
+    {
+        if (stage.Tip is null)
             return;
+        using var node = ImRaii.TreeNode("Good to know", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        if (node)
+            Widgets.Wrapped(stage.Tip, Theme.Muted);
+    }
+
+    private void DrawTurnIn(bool ready)
+    {
+        if (texts.HandIn is not { } turnIn)
+            return;
+        ImGui.TextColored(Theme.Bright, ready ? "Now:" : "When you have everything:");
         if (turnIn.At is { } spot)
         {
             widgets.TravelButton(spot, "turnin");
             ImGui.SameLine();
         }
 
-        Widgets.Wrapped(turnIn.Text, stage.Open.Count == 0 ? Theme.Green : Theme.Muted);
+        Widgets.Wrapped(turnIn.Text, ready ? Theme.Green : Theme.Muted);
+        if (turnIn.Wear)
+            this.DrawEquip("talk");
     }
 
-    private void DrawQuests(StageRow stage, float width)
+    private void DrawQuests(float width)
     {
-        if (!stage.HasOpenQuests)
+        if (texts.Quests is not { } rows)
             return;
         using var panel = new Theme.Panel(Theme.Blue, Theme.Track, width);
-        ImGui.TextColored(Theme.Bright, "Quests to do");
-        foreach (var row in stage.Open)
+        ImGui.TextColored(Theme.Bright, rows.Title);
+        foreach (var row in rows.Quests)
         {
-            if (row.Plan.Task.QuestStep == 0 || row.Best is null)
-                continue;
-            using var id = ImRaii.PushId(row.Plan.Key);
-            if (row.Best.Source.At is { } spot)
+            using var id = ImRaii.PushId((int)row.Quest);
+            if (row.At is { } spot)
             {
                 widgets.TravelButton(spot, "quest");
                 ImGui.SameLine();
             }
 
-            ImGui.TextColored(Theme.Bright, row.Title);
-            ImGui.SameLine();
-            ImGui.TextColored(Theme.Muted, row.Best.Text);
-            if (texts.ClosedQuests.TryGetValue(row.Plan.Task.QuestStep, out var hint))
+            Widgets.Wrapped(row.Text, Theme.Bright);
+            if (row.Hint is { } hint)
                 widgets.QuestHintLine(hint);
         }
+
+        if (rows.Take is not { } take)
+            return;
+        Widgets.Wrapped(take, Theme.Amber);
+        this.DrawEquip("take");
+    }
+
+    private void DrawEquip(string id, bool sameLine = false)
+    {
+        if (tracker.EquippableWeapons.Count == 0)
+            return;
+        using var scope = ImRaii.PushId(id);
+        if (sameLine)
+            ImGui.SameLine();
+        if (ImGui.Button("Equip now"))
+            tracker.EquipWeapons();
     }
 
     private void DrawRelayHint(float width)
@@ -307,7 +340,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         using var indent = ImRaii.PushIndent();
         if (fate.Tip is not null)
             Widgets.Wrapped(fate.Tip, Theme.Muted);
-        if (fate.After is not { } first)
+        if (fate.StartsAfter is not { } first)
             return;
         ImGui.TextColored(Theme.Amber, "Only starts after this one succeeds:");
         this.DrawBookFate(first);

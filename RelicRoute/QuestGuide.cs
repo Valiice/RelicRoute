@@ -7,11 +7,14 @@ namespace RelicRoute;
 
 internal sealed record QuestHint(uint Next, string Text, Spot? At);
 
-// Finds the quest to do next when a duty or a relic quest is still closed.
 internal sealed class QuestGuide(RelicData data)
 {
     private const byte AnyIsEnough = 2;
     private const byte InstanceContentLink = 1;
+    private const uint HisDarkMateria = 65897;
+
+    // The game lists nothing before His Dark Materia, but it asks for what these four quests give.
+    private static readonly uint[] BeforeHisDarkMateria = [65893, 65894, 65895, 65896];
 
     private readonly Dictionary<uint, QuestLine> lines = [];
 
@@ -33,6 +36,11 @@ internal sealed class QuestGuide(RelicData data)
             ? Hint(line, $"{Quests(line.Left - 1)} before this one. {Start(line.Next)} next")
             : null;
 
+    public static bool IsOpen(uint quest) =>
+        !GameState.IsQuestDone(quest) || Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest) is { IsRepeatable: true };
+
+    public static int LevelFor(uint quest) => Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest)?.ClassJobLevel[0] ?? 0;
+
     private static string Describe(UnlockTalk talk) =>
         $"{talk.At.Name} in {talk.At.Zone}{(talk.EarlierFights ? " and clear the fights before it" : "")}";
 
@@ -49,7 +57,6 @@ internal sealed class QuestGuide(RelicData data)
         return StartOf(quest) is { } spot ? $"{start} {Texts.QuestName(quest)} from {spot.Name} in {spot.Zone}" : $"{start} {Texts.QuestName(quest)}";
     }
 
-    // The quest that is open now stays the next one until it is done, so the walk only runs again after that.
     private QuestLine? LineTo(uint quest)
     {
         if (this.lines.TryGetValue(quest, out var known) && !GameState.IsQuestDone(known.Next))
@@ -69,6 +76,8 @@ internal sealed class QuestGuide(RelicData data)
 
     private Prerequisites Before(uint quest)
     {
+        if (quest == HisDarkMateria)
+            return new Prerequisites(BeforeHisDarkMateria, AnyIsEnough: false);
         if (Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest) is not { } row)
             return new Prerequisites([], AnyIsEnough: false);
         var quests = row.PreviousQuest.Select(q => q.RowId).Where(q => q != 0).ToList();

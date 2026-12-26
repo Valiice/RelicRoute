@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.7 (2026-12-26)
+- New: "Start here" shows which quest to take first and where.
+- New: "Equip now" puts your relic on with one click.
+- New: A warning to take your materia out before you hand in a weapon.
+- Improved: Shorter texts, with extra tips under "Good to know".
+- Improved: FATE pins take you to the aetheryte closest to most FATEs.
+- Fixed: Anima steps no longer skip the talks between dungeons.
+- Fixed: Paladins are now told when they need both sword and shield.
+
 ## 1.0.6 (2026-12-26)
 - Improved: Steps now name the exact weapon to equip, like "Equip Cronus", and show which weapon you are working towards.
 - Improved: Clearer notes on which weapon to wear for the Anima steps and the first Zodiac step.

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
@@ -6,7 +7,6 @@ namespace RelicRoute;
 
 internal sealed record SourceRow(Source Source, Spot? At, int Index, string Text, string? Hint);
 
-// Without a title there is only one row and nothing to fold.
 internal sealed record SourceGroup(string? Title, IReadOnlyList<SourceRow> Rows);
 
 internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, string? Stored, SourceRow? Best, IReadOnlyList<SourceGroup> Others)
@@ -14,10 +14,11 @@ internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, strin
     public float Fraction => this.Plan.Need == 0 ? 1 : (float)this.Plan.Have / this.Plan.Need;
 }
 
-internal sealed record StageRow(StagePlan Plan, string Title, IReadOnlyList<TaskRow> Open, IReadOnlyList<TaskRow> Done)
-{
-    public bool HasOpenQuests { get; } = Open.Any(r => r.Plan.Task.QuestStep != 0);
-}
+internal sealed record StageRow(StagePlan Plan, string Title, IReadOnlyList<TaskRow> Open, IReadOnlyList<TaskRow> Done);
+
+internal sealed record QuestRow(uint Quest, string Text, Spot? At, QuestHint? Hint);
+
+internal sealed record QuestRows(string Title, string? Take, IReadOnlyList<QuestRow> Quests);
 
 internal sealed record PurchaseRow(Purchase Purchase, string Title, string Detail, string Verdict);
 
@@ -41,7 +42,6 @@ internal sealed record ItemInfo(string Name, string Description, bool HasRecipe,
 
 internal sealed record CurrencyRows(uint Currency, string Title, bool NearCap, IReadOnlyList<PurchaseRow> Purchases);
 
-// Everything the window shows as text, built once per refresh so drawing stays free of allocations.
 internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 {
     private const float NearCap = 0.75f;
@@ -52,6 +52,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
     private readonly Dictionary<uint, string> names = [];
     private readonly Dictionary<uint, uint> icons = [];
     private readonly Dictionary<uint, ItemInfo> items = [];
+    private string lastAdvice = string.Empty;
 
     public IReadOnlyList<StageRow> Stages { get; private set; } = [];
 
@@ -63,10 +64,9 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
     public IReadOnlyList<TotalRow> Totals { get; private set; } = [];
 
-    // For the step being worked on: duties and quests that are still closed, and what opens them.
-    public IReadOnlyDictionary<uint, QuestHint> ClosedDuties { get; private set; } = new Dictionary<uint, QuestHint>();
+    public QuestRows? Quests { get; private set; }
 
-    public IReadOnlyDictionary<uint, QuestHint> ClosedQuests { get; private set; } = new Dictionary<uint, QuestHint>();
+    public IReadOnlyDictionary<uint, QuestHint> ClosedDuties { get; private set; } = new Dictionary<uint, QuestHint>();
 
     public TimeRow? StepTime { get; private set; }
 
@@ -74,36 +74,93 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
     public string? MissingWeapon { get; private set; }
 
+    public HandIn? HandIn { get; private set; }
+
     public void Rebuild()
     {
-        this.MissingWeapon = tracker.NeedsEquip ? $"Equip {this.Info(tracker.CurrentWeapon).Name}" : null;
+        this.HandIn = tracker.Plans.Count > 0 ? tracker.Plans[0].Stage.TurnIn?.Next(tracker.Snapshot) : null;
+        this.MissingWeapon = this.HandIn is { IsTalk: true } ? null : this.DescribeMissingWeapon();
         this.StepTime = this.DescribeTime(tracker.Plans.Take(1).ToList());
         this.RouteTime = this.DescribeTime(tracker.Plans);
         this.Stages = tracker.Plans.Select(this.Describe).ToList();
         this.BuyAhead = Currencies.Select(this.DescribeCurrency).Where(c => c.Purchases.Count > 0).ToList();
         this.Waits = Planner.DropsToWaitFor(tracker.Plans, tracker.Snapshot)
-            .Select(w => new WaitRow($"After you accept {QuestName(w.Quest)}", w.Tasks))
+            .Select(w => new WaitRow($"After you accept the quest \"{QuestName(w.Quest)}\"", w.Tasks))
             .ToList();
         this.Book = tracker.OwnBook is { } active ? DescribeBook(active) : null;
         this.Totals = Planner.Totals(tracker.Plans).Select(t => new TotalRow(t.Key, $"{t.Value:N0} {this.Currency(t.Key)}")).ToList();
-        this.DescribeClosed(this.Stages.Count > 0 ? this.Stages[0].Open : []);
+        this.Quests = tracker.Plans.Count > 0 ? this.DescribeQuests(tracker.Plans[0]) : null;
+        this.ClosedDuties = this.DescribeClosedDuties(this.Stages.Count > 0 ? this.Stages[0].Open : []);
+        this.TraceAdvice();
     }
 
-    private void DescribeClosed(IReadOnlyList<TaskRow> open)
+    private void TraceAdvice()
+    {
+        if (!Diagnostics.Enabled)
+            return;
+        var quests = this.Quests is { } rows ? $"{rows.Title}: {string.Join("; ", rows.Quests.Select(q => q.Text))}; {rows.Take}" : "none";
+        Diagnostics.Changed(ref this.lastAdvice, $"shown hand-in: {this.HandIn?.Text} at {this.HandIn?.At?.Name} in {this.HandIn?.At?.Zone}, weapon: {this.MissingWeapon ?? "fine"}, quests: {quests}");
+    }
+
+    private QuestRows? DescribeQuests(StagePlan plan)
+    {
+        var turnIn = plan.Stage.TurnIn;
+        var story = plan.Tasks.Where(t => !t.Done && t.Task.QuestToFinish != 0).Select(t => t.Task.QuestToFinish).ToList();
+        var weapon = plan.Tasks.Select(t => t.Task.DropsDuringQuest).Append(turnIn?.Quest ?? 0).Where(q => q != 0 && QuestGuide.IsOpen(q)).Distinct().Except(story).ToList();
+        var standings = story.Concat(weapon).ToDictionary(q => q, q => this.StandingOf(q, weapon.Contains(q)));
+        var choice = QuestChoice.Of(story, weapon, q => standings[q]);
+        if (choice.Quests.Count == 0)
+            return null;
+
+        var advice = new[]
+        {
+            choice.NeedsJob && !tracker.OnJob ? $"Switch to {JobName(tracker.Job)} before you take the quest" : null,
+            choice.NeedsWeapon ? turnIn?.Take : null,
+        }.OfType<string>().ToList();
+
+        var named = choice.Quests.ToHashSet();
+        return new QuestRows(
+            choice.Begun ? "Quests to do" : "Start here",
+            advice.Count == 0 ? null : string.Join(". ", advice),
+            choice.Quests.Select(q => this.Describe(q, standings[q], named)).ToList());
+    }
+
+    private QuestStanding StandingOf(uint quest, bool forWeapon)
+    {
+        if (GameState.IsActive(quest))
+            return quest == tracker.Plans[0].Stage.TurnIn?.Quest && !tracker.Snapshot.Quests.ContainsKey(quest) ? QuestStanding.OnOtherJob : QuestStanding.Active;
+        if (guide.ForQuest(quest) is not null)
+            return QuestStanding.Later;
+        return forWeapon && GameState.LevelOf(tracker.Job) < QuestGuide.LevelFor(quest) ? QuestStanding.LevelTooLow : QuestStanding.Ready;
+    }
+
+    private QuestRow Describe(uint quest, QuestStanding standing, HashSet<uint> named)
+    {
+        var name = $"\"{QuestName(quest)}\"";
+        var start = QuestGuide.StartOf(quest);
+        var giver = start is null ? "" : $" from {start.Name} in {start.Zone}";
+        return standing switch
+        {
+            QuestStanding.Active => new QuestRow(quest, $"Finish {name} from your journal", null, null),
+            QuestStanding.OnOtherJob => new QuestRow(quest, $"{name} is still in your journal for another job. Finish that weapon first", null, null),
+            QuestStanding.LevelTooLow => new QuestRow(quest, $"Later: {name}{giver}. Needs level {QuestGuide.LevelFor(quest)}, your {JobName(tracker.Job)} is {GameState.LevelOf(tracker.Job)}", start, null),
+            QuestStanding.Later => new QuestRow(quest, $"Later: {name}{giver}", start, guide.ForQuest(quest) is { } hint && named.Add(hint.Next) ? hint : null),
+            _ => new QuestRow(quest, $"Take {name}{giver}", start, null),
+        };
+    }
+
+    public static string JobName(uint job) =>
+        CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Services.DataManager.GetExcelSheet<ClassJob>().GetRow(job).Name.ExtractText());
+
+    private Dictionary<uint, QuestHint> DescribeClosedDuties(IReadOnlyList<TaskRow> open)
     {
         var duties = open.SelectMany(r => r.Plan.Task.Checks.Except(r.Plan.ChecksDone).Select(c => c.Duty).Append(r.Best?.Source.Duty ?? 0))
             .Concat(this.Book?.Dungeons.Open.Select(d => d.Dungeon.Duty) ?? []);
-        this.ClosedDuties = Closed(duties, guide.ForDuty);
-
-        var quests = open.Select(r => r.Plan.Task.QuestStep).ToHashSet();
-        this.ClosedQuests = Closed(quests, q => guide.ForQuest(q) is { } hint && !quests.Contains(hint.Next) ? hint : null);
-    }
-
-    private static Dictionary<uint, QuestHint> Closed(IEnumerable<uint> ids, Func<uint, QuestHint?> describe) =>
-        ids.Where(id => id != 0).Distinct()
-            .Select(id => (Id: id, Hint: describe(id)))
+        return duties.Where(d => d != 0).Distinct()
+            .Select(d => (Duty: d, Hint: guide.ForDuty(d)))
             .Where(c => c.Hint is not null)
-            .ToDictionary(c => c.Id, c => c.Hint!);
+            .ToDictionary(c => c.Duty, c => c.Hint!);
+    }
 
     public uint Icon(uint item)
     {
@@ -202,24 +259,40 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         return new StageRow(plan, $"{plan.Stage.Name}, item level {plan.Stage.ItemLevel}", rows.Where(r => !r.Plan.Done).ToList(), rows.Where(r => r.Plan.Done).ToList());
     }
 
-    // A step is done with the weapon from the step before it.
+    private string? DescribeMissingWeapon()
+    {
+        var missing = tracker.MissingWeapons;
+        if (missing.Count == 0)
+            return null;
+        foreach (var weapon in missing)
+        {
+            var stored = tracker.Snapshot.OnlyStored(weapon);
+            if (stored.Total > 0)
+                return $"Get {this.Info(weapon).Name} from your {(stored.Retainers > 0 ? "retainer" : "saddlebag")}";
+        }
+
+        return $"Equip {(missing.Count == 1 ? ItemNames(missing) : "sword and shield")}";
+    }
+
+    public static string ItemNames(IEnumerable<uint> items) => string.Join(" and ", items.Select(i => ItemRow(i)?.Name.ExtractText() ?? "?"));
+
     private string WeaponBefore(StagePlan plan)
     {
         if (plan.Index == 0)
             return "Weapon";
-        var weapon = plan.Index == tracker.Owned + 1 ? tracker.CurrentWeapon : tracker.Relic.Stages[plan.Index - 1].Weapons[tracker.Job][0];
-        return this.Info(weapon).Name;
+        var weapons = plan.Index == tracker.Owned + 1 ? tracker.CurrentWeapons : tracker.Relic.Stages[plan.Index - 1].Weapons[tracker.Job];
+        return ItemNames(plan.Stage.Tasks.Any(t => t.OneWeaponIsEnough) ? weapons.Take(1) : weapons);
     }
 
     private TaskRow Describe(TaskPlan plan, string weaponName)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source, weaponName);
         var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
-        var quest = plan.Task.QuestStep == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
+        var quest = plan.Task.QuestToFinish == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
             plan.Task.Name,
-            plan.Task.QuestStep != 0 ? string.Empty : $"{plan.Have:N0} / {plan.Need:N0}",
+            plan.Task.QuestToFinish != 0 ? string.Empty : $"{plan.Have:N0} / {plan.Need:N0}",
             quest,
             plan is { Done: false, Source: { } best } ? this.DescribeLock(plan.Task, best) : null,
             weapon,
@@ -235,7 +308,6 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
             : snapshot.Stored.GetValueOrDefault(plan.Task.Item).Describe(snapshot.Items.GetValueOrDefault(plan.Task.Item), plan.Need);
     }
 
-    // Some tasks accept dozens of duties that all give the same, so those share one line.
     private static IEnumerable<SourceGroup> Fold(IEnumerable<SourceRow> rows)
     {
         foreach (var same in rows.GroupBy(r => r.Source.Duty == 0 ? $"{r.Index}" : r.Text[r.Source.Name.Length..]).Select(g => g.ToList()))
@@ -261,7 +333,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         if (quest == 0)
             return null;
         var opens = source.Price > 0 ? "Sold" : task.Item == 0 ? "Counts" : "Drops";
-        return quest == task.During ? $"{opens} once you accept {QuestName(quest)}" : $"{opens} after you finish {QuestName(quest)}";
+        return quest == task.DropsDuringQuest ? $"{opens} once you accept the quest \"{QuestName(quest)}\"" : $"{opens} after the quest \"{QuestName(quest)}\"";
     }
 
     private string Describe(TaskPlan plan, Source source)
@@ -313,7 +385,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         var others = task.Task.Sources.Where(s => s.Price > 0 && s.Currency != purchase.Source.Currency && Currencies.Contains(s.Currency)).DistinctBy(s => s.Currency)
             .Select(s => $"{task.Cost(s):N0} {this.Currency(s.Currency)}").ToList();
         if (others.Count > 0)
-            detail += $". Or use {string.Join(" or ", others)} instead";
+            detail += $". Or use {string.Join(" or ", others)}{(task.Remaining > 1 ? ", or a mix" : "")}";
         return new PurchaseRow(purchase, $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
     }
 

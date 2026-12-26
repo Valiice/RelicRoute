@@ -26,7 +26,6 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
 
     private const double LoadingMinutes = 1;
     private const double QuestMinutes = 10;
-    // Three unsynced dungeons, three FATEs, three leves and ten kinds of enemies, without waiting for the FATEs.
     private const double BookMinutes = 70;
     private const double FateMinutes = 6;
     private const double FieldMinutes = 8;
@@ -77,7 +76,7 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
 
     private Effort? Of(TaskPlan task, Source? source)
     {
-        if (task.Task.QuestStep != 0)
+        if (task.Task.QuestToFinish != 0)
             return new Effort(QuestMinutes);
         if (task.Task.Checks.Count > 0)
             return new Effort(task.Task.Checks.Except(task.ChecksDone).Sum(c => this.Minutes(task.Task, c)), 0, source?.Currency ?? 0, source is { Price: > 0 } ? task.Cost(source) : 0);

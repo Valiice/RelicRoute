@@ -21,7 +21,7 @@ internal static unsafe class GameState
 
     private static readonly GameInventoryType[] WeaponBags =
     [
-        GameInventoryType.EquippedItems, GameInventoryType.ArmoryMainHand,
+        GameInventoryType.EquippedItems, GameInventoryType.ArmoryMainHand, GameInventoryType.ArmoryOffHand,
         GameInventoryType.Inventory1, GameInventoryType.Inventory2, GameInventoryType.Inventory3, GameInventoryType.Inventory4,
     ];
 
@@ -62,7 +62,7 @@ internal static unsafe class GameState
         return FindWeapon(weapon) is { } item ? (int)item.SpiritbondOrCollectability : 0;
     }
 
-    private static GameInventoryItem? FindWeapon(uint weapon)
+    public static GameInventoryItem? FindWeapon(uint weapon)
     {
         foreach (var bag in WeaponBags)
         {
@@ -76,7 +76,6 @@ internal static unsafe class GameState
         return null;
     }
 
-    // The books that are finished on the Atma weapons in the bags, read from the weapons themselves.
     public static IEnumerable<uint> BooksDone(IReadOnlyCollection<uint> weapons)
     {
         var done = new List<uint>();
@@ -115,6 +114,9 @@ internal static unsafe class GameState
         var quest = Quest(AnimaDensityQuest);
         return quest is null ? "not accepted" : $"step {quest->Sequence}, variables {Convert.ToHexString(quest->Variables)}";
     }
+
+    public static int LevelOf(uint job) =>
+        Services.PlayerState.GetClassJobLevel(Services.DataManager.GetExcelSheet<Lumina.Excel.Sheets.ClassJob>().GetRow(job));
 
     public static bool IsQuestDone(uint quest) => QuestManager.IsQuestComplete(quest);
 
@@ -170,15 +172,15 @@ internal static unsafe class GameState
         }
 
         AddQuest(snapshot, task.Quest);
-        AddQuest(snapshot, task.Once);
-        AddQuest(snapshot, task.After);
-        AddQuest(snapshot, task.Unlock);
-        AddQuest(snapshot, task.QuestStep);
-        AddQuest(snapshot, task.During);
-        AddQuest(snapshot, task.Progress);
-        AddState(snapshot, task.Progress, job, ownQuest: task.Jobs.Contains(job));
-        if (task.During != 0 && IsActive(task.During))
-            snapshot.QuestsActive.Add(task.During);
+        AddQuest(snapshot, task.OnlyBeforeQuest);
+        AddQuest(snapshot, task.OnlyAfterQuest);
+        AddQuest(snapshot, task.SoldAfterQuest);
+        AddQuest(snapshot, task.QuestToFinish);
+        AddQuest(snapshot, task.DropsDuringQuest);
+        AddQuest(snapshot, task.TrackedByQuest);
+        AddState(snapshot, task.TrackedByQuest, job, ownQuest: task.Jobs.Contains(job));
+        if (task.DropsDuringQuest != 0 && IsActive(task.DropsDuringQuest))
+            snapshot.QuestsActive.Add(task.DropsDuringQuest);
     }
 
     private static void AddQuest(Snapshot snapshot, uint quest)

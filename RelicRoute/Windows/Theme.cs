@@ -175,7 +175,6 @@ internal static class Theme
         ImGui.Dummy(size);
     }
 
-    // The panel size is only known after its content, so the content goes on the top draw channel first.
     public readonly struct Panel : IDisposable
     {
         private const float Spacing = 6;
@@ -214,7 +213,6 @@ internal static class Theme
             draw.AddRectFilled(this.min, new Vector2(this.min.X + (3 * scale), max.Y), ImGui.GetColorU32(this.accent), rounding, ImDrawFlags.RoundCornersLeft);
             draw.ChannelsMerge();
             ImGui.SetCursorScreenPos(new Vector2(this.min.X, max.Y));
-            // Reserve the full width so an auto-sized window grows to fit the panel.
             ImGui.Dummy(new Vector2(this.width, Spacing * scale));
         }
     }

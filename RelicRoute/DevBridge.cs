@@ -3,7 +3,6 @@ using Dalamud.Plugin.Ipc;
 
 namespace RelicRoute;
 
-// DalamudMCP calls these as {plugin}.MCP.{method}, on the framework thread. Dev builds only.
 public sealed class DevBridge : IDisposable
 {
     private static readonly JsonSerializerOptions Json = new() { IncludeFields = true };

@@ -30,7 +30,6 @@ public sealed class Plugin : IDalamudPlugin
             Diagnostics.Start(config.DebugTrace);
             var current = typeof(Plugin).Assembly.GetName().Version ?? new Version();
             var all = LoadChangelog();
-            // Dev builds keep the csproj version, so notes for the next release would otherwise be hidden.
             var releases = pluginInterface.IsDev ? all : Changelog.Shipped(all, current);
             var seenUpTo = releases.Select(r => r.Version).Append(current).Max()!;
             this.changelogWindow = new ChangelogWindow(releases, config, () => MarkSeen(config, seenUpTo));

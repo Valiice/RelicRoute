@@ -4,7 +4,6 @@ using RelicRoute.Core;
 
 namespace RelicRoute;
 
-// The game's own rewards per duty and per daily roulette.
 internal static class DutyTable
 {
     private const uint Trials = 4;
@@ -43,7 +42,6 @@ internal static class DutyTable
             new Dictionary<uint, Farm> { [GameState.Poetics] = Best(duties, d => d.Poetics), [GameState.Mathematics] = Best(duties, d => d.Uncapped) });
     }
 
-    // Main scenario duties pay well, but their cutscenes cannot be skipped.
     private static Farm Best(IEnumerable<Duty> duties, Func<Duty, int> reward) =>
         duties.Where(d => !d.Weekly && !d.Row.MSQRoulette)
             .Select(d => new Farm(d.Row.Name.ExtractText().FirstCharToUpper(), reward(d), reward(d) / Estimator.UsualMinutes(d.Kind, unsynced: false)))

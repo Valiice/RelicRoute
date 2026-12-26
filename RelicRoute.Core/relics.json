@@ -8,22 +8,22 @@
         {
           "name": "Base relic",
           "itemLevel": 80,
-          "turnIn": {"text": "Finish A Relic Reborn with Gerolt", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}},
-          "tip": "Needs the level 50 job quest, the main quest The Ultimate Weapon and Amdapor Keep unlocked. The first time, look at the entrance before the trial shows up in the Duty Finder: the Chimera at 32.1, 7.2 in the Coerthas Central Highlands, the Hydra at 14.7, 30.2 in Eastern Thanalan.",
+          "turnIn": {"text": "Finish the quest \"A Relic Reborn\" with Gerolt", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}},
+          "tip": "Needs your level 50 job quest, \"The Ultimate Weapon\" and Amdapor Keep. For the two trials, first visit the entrance: the Chimera at 32.1, 7.2 in the Coerthas Central Highlands, the Hydra at 14.7, 30.2 in Eastern Thanalan.",
           "weapons": {"19": [1675, 2306], "20": [1746], "21": [1816], "22": [1885], "23": [1955], "24": [2052], "25": [2140], "27": [2213], "28": [2214], "30": [7888]},
           "tasks": [
             {
               "name": "The Weaponsmith of Legend",
-              "questStep": 66241,
+              "questToFinish": 66241,
               "count": 1,
-              "once": 66241,
+              "onlyBeforeQuest": 66241,
               "sources": [{"via": "other", "name": "Quest from Nedrick Ironheart", "at": {"name": "Nedrick Ironheart", "zone": "Western Thanalan", "territory": 140, "map": 20, "x": 12.0, "y": 14.4}}]
             },
             {
               "name": "Aeolian Scimitar",
               "jobs": [19],
-              "progress": 66656,
-              "past": 3,
+              "trackedByQuest": 66656,
+              "doneAfterStep": 3,
               "item": 1670,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -31,8 +31,8 @@
             {
               "name": "Battledance Materia III",
               "jobs": [19],
-              "progress": 66656,
-              "past": 3,
+              "trackedByQuest": 66656,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Aeolian Scimitar",
               "item": 5681,
               "count": 2,
@@ -41,21 +41,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [19],
-              "during": 66656,
-              "progress": 66656,
+              "dropsDuringQuest": 66656,
+              "trackedByQuest": 66656,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Thaumaturge", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Thaumaturge", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
@@ -67,8 +67,8 @@
             {
               "name": "Wildling's Cesti",
               "jobs": [20],
-              "progress": 66657,
-              "past": 3,
+              "trackedByQuest": 66657,
+              "doneAfterStep": 3,
               "item": 1740,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -76,8 +76,8 @@
             {
               "name": "Savage Aim Materia III",
               "jobs": [20],
-              "progress": 66657,
-              "past": 3,
+              "trackedByQuest": 66657,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Wildling's Cesti",
               "item": 5671,
               "count": 2,
@@ -86,21 +86,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [20],
-              "during": 66657,
-              "progress": 66657,
+              "dropsDuringQuest": 66657,
+              "trackedByQuest": 66657,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Archer", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Zahar'ak", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Zahar'ak Lancer, Pugilist, Archer", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
@@ -112,8 +112,8 @@
             {
               "name": "Barbarian's Bardiche",
               "jobs": [21],
-              "progress": 66655,
-              "past": 3,
+              "trackedByQuest": 66655,
+              "doneAfterStep": 3,
               "item": 1810,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -121,8 +121,8 @@
             {
               "name": "Battledance Materia III",
               "jobs": [21],
-              "progress": 66655,
-              "past": 3,
+              "trackedByQuest": 66655,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Barbarian's Bardiche",
               "item": 5681,
               "count": 2,
@@ -131,21 +131,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [21],
-              "during": 66655,
-              "progress": 66655,
+              "dropsDuringQuest": 66655,
+              "trackedByQuest": 66655,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Roundsman, Bedesman", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Roundsman, Bedesman", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -157,8 +157,8 @@
             {
               "name": "Sanguine Scepter",
               "jobs": [25],
-              "progress": 66659,
-              "past": 3,
+              "trackedByQuest": 66659,
+              "doneAfterStep": 3,
               "item": 2102,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -166,8 +166,8 @@
             {
               "name": "Savage Might Materia III",
               "jobs": [25],
-              "progress": 66659,
-              "past": 3,
+              "trackedByQuest": 66659,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Sanguine Scepter",
               "item": 5676,
               "count": 2,
@@ -176,21 +176,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [25],
-              "during": 66659,
-              "progress": 66659,
+              "dropsDuringQuest": 66659,
+              "trackedByQuest": 66659,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -202,8 +202,8 @@
             {
               "name": "Madman's Whispering Rod",
               "jobs": [24],
-              "progress": 66660,
-              "past": 3,
+              "trackedByQuest": 66660,
+              "doneAfterStep": 3,
               "item": 2049,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -211,8 +211,8 @@
             {
               "name": "Quicktongue Materia III",
               "jobs": [24],
-              "progress": 66660,
-              "past": 3,
+              "trackedByQuest": 66660,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Madman's Whispering Rod",
               "item": 5721,
               "count": 2,
@@ -221,21 +221,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [24],
-              "during": 66660,
-              "progress": 66660,
+              "dropsDuringQuest": 66660,
+              "trackedByQuest": 66660,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in U'Ghamaro Mines", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: U'Ghamaro Quarryman, Priest, Bedesman", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
@@ -247,8 +247,8 @@
             {
               "name": "Champion's Lance",
               "jobs": [22],
-              "progress": 66658,
-              "past": 3,
+              "trackedByQuest": 66658,
+              "doneAfterStep": 3,
               "item": 1879,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -256,8 +256,8 @@
             {
               "name": "Savage Aim Materia III",
               "jobs": [22],
-              "progress": 66658,
-              "past": 3,
+              "trackedByQuest": 66658,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Champion's Lance",
               "item": 5671,
               "count": 2,
@@ -266,21 +266,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [22],
-              "during": 66658,
-              "progress": 66658,
+              "dropsDuringQuest": 66658,
+              "trackedByQuest": 66658,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Natalan", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Swiftbeak", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Natalan", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Swiftbeak", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
@@ -292,8 +292,8 @@
             {
               "name": "Longarm's Composite Bow",
               "jobs": [23],
-              "progress": 66661,
-              "past": 3,
+              "trackedByQuest": 66661,
+              "doneAfterStep": 3,
               "item": 1949,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -301,8 +301,8 @@
             {
               "name": "Heavens' Eye Materia III",
               "jobs": [23],
-              "progress": 66661,
-              "past": 3,
+              "trackedByQuest": 66661,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Longarm's Composite Bow",
               "item": 5666,
               "count": 2,
@@ -311,21 +311,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [23],
-              "during": 66661,
-              "progress": 66661,
+              "dropsDuringQuest": 66661,
+              "trackedByQuest": 66661,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Natalan", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Windtalon", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Natalan", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Natalan Boldwing, Fogcaller, Windtalon", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
@@ -337,8 +337,8 @@
             {
               "name": "Vamper's Knives",
               "jobs": [30],
-              "progress": 67115,
-              "past": 3,
+              "trackedByQuest": 67115,
+              "doneAfterStep": 3,
               "item": 9224,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -346,8 +346,8 @@
             {
               "name": "Heavens' Eye Materia III",
               "jobs": [30],
-              "progress": 67115,
-              "past": 3,
+              "trackedByQuest": 67115,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Vamper's Knives",
               "item": 5666,
               "count": 2,
@@ -356,21 +356,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [30],
-              "during": 67115,
-              "progress": 67115,
+              "dropsDuringQuest": 67115,
+              "trackedByQuest": 67115,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
@@ -382,8 +382,8 @@
             {
               "name": "Erudite's Picatrix of Healing",
               "jobs": [28],
-              "progress": 66663,
-              "past": 3,
+              "trackedByQuest": 66663,
+              "doneAfterStep": 3,
               "item": 2201,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -391,8 +391,8 @@
             {
               "name": "Quicktongue Materia III",
               "jobs": [28],
-              "progress": 66663,
-              "past": 3,
+              "trackedByQuest": 66663,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Erudite's Picatrix of Healing",
               "item": 5721,
               "count": 2,
@@ -401,21 +401,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [28],
-              "during": 66663,
-              "progress": 66663,
+              "dropsDuringQuest": 66663,
+              "trackedByQuest": 66663,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Sapsa Spawning Grounds", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sapsa Shelfspine, Shelfclaw, Shelftooth", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
@@ -427,8 +427,8 @@
             {
               "name": "Erudite's Picatrix of Casting",
               "jobs": [27],
-              "progress": 66662,
-              "past": 3,
+              "trackedByQuest": 66662,
+              "doneAfterStep": 3,
               "item": 2202,
               "count": 1,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}, {"via": "crafting", "name": "Craft it", "note": "Normal quality is fine"}]
@@ -436,8 +436,8 @@
             {
               "name": "Savage Might Materia III",
               "jobs": [27],
-              "progress": 66662,
-              "past": 3,
+              "trackedByQuest": 66662,
+              "doneAfterStep": 3,
               "tip": "Meld both into the Erudite's Picatrix of Casting",
               "item": 5676,
               "count": 2,
@@ -446,21 +446,21 @@
             {
               "name": "A Relic Reborn",
               "jobs": [27],
-              "during": 66662,
-              "progress": 66662,
+              "dropsDuringQuest": 66662,
+              "trackedByQuest": 66662,
               "tip": "In this order, on the job the weapon is for. Report to Gerolt in between.",
               "checks": [
-                {"name": "Loot the timeworn weapon from a coffer in Sylphlands", "past": 1},
-                {"name": "Give Gerolt the timeworn weapon and the melded one", "past": 3},
-                {"name": "A Relic Reborn: the Chimera", "duty": 74, "past": 4},
-                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "past": 6},
-                {"name": "Amdapor Keep", "duty": 14, "past": 7},
-                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "past": 8},
-                {"name": "With the unfinished weapon equipped, kill 8 each: Sylpheed Snarl, Sigh, Screech", "past": 10},
-                {"name": "A Relic Reborn: the Hydra", "duty": 75, "past": 12},
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 15},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 16},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 17}
+                {"name": "Loot the timeworn weapon from a coffer in Sylphlands", "doneAfterStep": 1},
+                {"name": "Give Gerolt the timeworn weapon and the melded one", "doneAfterStep": 3},
+                {"name": "A Relic Reborn: the Chimera", "duty": 74, "doneAfterStep": 4},
+                {"name": "Talk to Rowena in Mor Dhona, before Amdapor Keep", "doneAfterStep": 6},
+                {"name": "Amdapor Keep", "duty": 14, "doneAfterStep": 7},
+                {"name": "Trade the glyph to Rowena in Mor Dhona for the job book", "doneAfterStep": 8},
+                {"name": "With the unfinished weapon equipped, kill 8 each: Sylpheed Snarl, Sigh, Screech", "doneAfterStep": 10},
+                {"name": "A Relic Reborn: the Hydra", "duty": 75, "doneAfterStep": 12},
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 15},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 16},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 17}
               ],
               "count": 1,
               "sources": [{"via": "other", "name": "Sylphlands, East Shroud", "at": {"name": "East Shroud", "zone": "East Shroud", "territory": 152, "map": 5}}],
@@ -484,10 +484,7 @@
         {
           "name": "Zenith",
           "itemLevel": 90,
-          "turnIn": {
-            "text": "Unequip the relic and use the furnace next to Gerolt. For the hand-in keep the old weapon in your bags, not equipped",
-            "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}
-          },
+          "turnIn": {"text": "Use the furnace next to Gerolt. Unequip the old weapon first", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}},
           "weapons": {"19": [6257, 6266], "20": [6258], "21": [6259], "22": [6260], "23": [6261], "24": [6262], "25": [6263], "27": [6264], "28": [6265], "30": [9250]},
           "tasks": [
             {
@@ -505,17 +502,18 @@
           "name": "Atma",
           "itemLevel": 100,
           "turnIn": {
-            "text": "Hand all 12 atmas to Jalzahn. Wear the Zenith weapon to accept and continue the quests. For the hand-in keep it in your bags, not equipped",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "Hand all 12 atmas to Jalzahn. Unequip the weapon first",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Zenith weapon to take and continue the quests"
           },
-          "tip": "Atmas only drop after Up in Arms, with the Zenith weapon equipped. About one FATE in five drops one, and level sync is fine. Paladins can wear either piece, but need both for the hand-in.",
+          "tip": "Finish the quest \"Up in Arms\" first. About one FATE in five drops an atma, and level sync is fine. Paladins need only one of the two equipped, but both for the hand-in.",
           "weapons": {"19": [7824, 7833], "20": [7825], "21": [7826], "22": [7827], "23": [7828], "24": [7829], "25": [7830], "27": [7831], "28": [7832], "30": [9251]},
           "tasks": [
             {
               "name": "Up in Arms",
-              "questStep": 66971,
+              "questToFinish": 66971,
               "count": 1,
-              "once": 66971,
+              "onlyBeforeQuest": 66971,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}}]
             },
             {
@@ -524,7 +522,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Water-bearer",
@@ -532,7 +531,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Upper La Noscea", "at": {"name": "Upper La Noscea", "zone": "Upper La Noscea", "territory": 139, "map": 19}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Ram",
@@ -540,7 +540,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Middle La Noscea", "at": {"name": "Middle La Noscea", "zone": "Middle La Noscea", "territory": 134, "map": 15}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Crab",
@@ -548,7 +549,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Fish",
@@ -556,7 +558,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Lower La Noscea", "at": {"name": "Lower La Noscea", "zone": "Lower La Noscea", "territory": 135, "map": 16}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Bull",
@@ -564,7 +567,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Eastern Thanalan", "at": {"name": "Eastern Thanalan", "zone": "Eastern Thanalan", "territory": 145, "map": 22}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Scales",
@@ -572,7 +576,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Central Thanalan", "at": {"name": "Central Thanalan", "zone": "Central Thanalan", "territory": 141, "map": 21}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Twins",
@@ -580,7 +585,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Western Thanalan", "at": {"name": "Western Thanalan", "zone": "Western Thanalan", "territory": 140, "map": 20}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Scorpion",
@@ -588,7 +594,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Archer",
@@ -596,7 +603,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in North Shroud", "at": {"name": "North Shroud", "zone": "North Shroud", "territory": 154, "map": 7}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Goat",
@@ -604,7 +612,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in East Shroud", "at": {"name": "East Shroud", "zone": "East Shroud", "territory": 152, "map": 5}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             },
             {
               "name": "Atma of the Maiden",
@@ -612,7 +621,8 @@
               "count": 1,
               "sources": [{"via": "fates", "name": "FATEs in Central Shroud", "at": {"name": "Central Shroud", "zone": "Central Shroud", "territory": 148, "map": 4}, "yield": 0.2}],
               "weapon": "Equipped",
-              "weaponNote": "when the FATE ends. Any Zenith weapon works"
+              "weaponNote": "when the FATE ends. Any Zenith weapon works",
+              "anyWeapon": true
             }
           ]
         },
@@ -620,17 +630,18 @@
           "name": "Animus",
           "itemLevel": 100,
           "turnIn": {
-            "text": "Bring the Atma weapon to Jalzahn when all nine books are done. Wear the Atma weapon to accept and continue the quests. For the hand-in keep it in your bags, not equipped",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "See Jalzahn with all nine books done. Unequip the weapon first",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Atma weapon to take and continue the quests"
           },
-          "tip": "Wear the Atma weapon to buy a book too. One book at a time: finish it first, because an unfinished book loses its progress. Not all nine are on sale at first. You can take the leves of every Grand Company, not only your own. The company leves in Coerthas need the Sergeant Third Class rank and those in Mor Dhona Chief Sergeant. Paladins do seven books with the sword and two with the shield. From your second weapon on, these dungeons can double as Zodiac Braves drops.",
+          "tip": "Wear the Atma weapon to buy a book too. Finish a book before you drop it, or its progress is lost. Leves of all three Grand Companies are open to you, but those in Coerthas need Sergeant Third Class and those in Mor Dhona Chief Sergeant. Paladins do seven books with the sword and two with the shield.",
           "weapons": {"19": [7834, 7843], "20": [7835], "21": [7836], "22": [7837], "23": [7838], "24": [7839], "25": [7840], "27": [7841], "28": [7842], "30": [9252]},
           "tasks": [
             {
               "name": "Trials of the Braves",
-              "questStep": 66972,
+              "questToFinish": 66972,
               "count": 1,
-              "once": 66972,
+              "onlyBeforeQuest": 66972,
               "sources": [{"via": "other", "name": "Quest from Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}}]
             },
             {
@@ -649,7 +660,7 @@
               "count": 1,
               "sources": [{"via": "tomestones", "name": "G'jusana", "currency": 28, "price": 100, "at": {"name": "G'jusana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.9, "y": 7.4}}],
               "weapon": "Equipped",
-              "weaponNote": "for every kill, FATE and dungeon boss, and when you turn in a leve. It must be the Atma weapon the book is for",
+              "weaponNote": "for every kill, FATE, dungeon boss and leve turn-in",
               "unsync": true
             }
           ]
@@ -658,23 +669,24 @@
           "name": "Novus",
           "itemLevel": 110,
           "turnIn": {
-            "text": "Bring the full sphere scroll to Jalzahn. Wear the Animus weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "Bring the full sphere scroll to Jalzahn. Unequip the weapon first",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Animus weapon to take and continue the quests, Paladins both sword and shield"
           },
           "weapons": {"19": [7863, 7872], "20": [7864], "21": [7865], "22": [7866], "23": [7867], "24": [7868], "25": [7869], "27": [7870], "28": [7871], "30": [9253]},
           "tasks": [
             {
               "name": "Celestial Radiance",
-              "questStep": 66998,
+              "questToFinish": 66998,
               "count": 1,
-              "once": 66998,
+              "onlyBeforeQuest": 66998,
               "sources": [{"via": "other", "name": "Quest from Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}}]
             },
             {
               "name": "Star Light, Star Bright",
-              "questStep": 67000,
+              "questToFinish": 67000,
               "count": 1,
-              "once": 67000,
+              "onlyBeforeQuest": 67000,
               "sources": [{"via": "other", "name": "Quest from Hubairtin", "at": {"name": "Hubairtin", "zone": "Central Thanalan", "territory": 141, "map": 21, "x": 23.6, "y": 13.8}}]
             },
             {
@@ -730,17 +742,18 @@
           "name": "Nexus",
           "itemLevel": 115,
           "turnIn": {
-            "text": "Hand the soulglazed Novus to Jalzahn. Wear the Novus weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "Hand the Novus to Jalzahn. Unequip the weapon first",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Novus weapon to take and continue the quests, Paladins both sword and shield"
           },
-          "tip": "Jalzahn must soulglaze the Novus before light counts. A bonus duty gives one tier more light and changes every two hours. Paladins need sword and shield.",
+          "tip": "Let Jalzahn soulglaze the Novus first, or light does not count. The bonus duty gives more light and changes every two hours.",
           "weapons": {"19": [8649, 8658], "20": [8650], "21": [8651], "22": [8652], "23": [8653], "24": [8654], "25": [8655], "27": [8656], "28": [8657], "30": [9254]},
           "tasks": [
             {
               "name": "Mmmmmm, Soulglazed Relics",
-              "questStep": 65742,
+              "questToFinish": 65742,
               "count": 1,
-              "once": 65742,
+              "onlyBeforeQuest": 65742,
               "sources": [{"via": "other", "name": "Quest from Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}}]
             },
             {
@@ -830,31 +843,32 @@
           "name": "Zodiac",
           "itemLevel": 125,
           "turnIn": {
-            "text": "Hand everything to Jalzahn. Wear the Nexus weapon to accept and continue the quests, Paladins with sword and shield",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "Hand everything to Jalzahn",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Nexus weapon to take and continue the quests, Paladins both sword and shield"
           },
-          "tip": "A dungeon run before its quest asks for the item gives nothing, so follow the order in each quest. All four quests can run side by side. His Dark Materia comes last, it needs the results of all four.",
+          "tip": "Dungeon items only drop once their quest asks for them. You can do all four quests at the same time. \"His Dark Materia\" comes last.",
           "weapons": {"19": [9491, 9500], "20": [9492], "21": [9493], "22": [9494], "23": [9495], "24": [9496], "25": [9497], "27": [9498], "28": [9499], "30": [9501]},
           "tasks": [
             {
               "name": "Wherefore Art Thou, Zodiac",
-              "questStep": 65892,
+              "questToFinish": 65892,
               "count": 1,
-              "once": 65892,
+              "onlyBeforeQuest": 65892,
               "sources": [{"via": "other", "name": "Quest from Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}}]
             },
             {
               "name": "One Man's Trash",
-              "questStep": 66676,
+              "questToFinish": 66676,
               "count": 1,
-              "once": 66676,
+              "onlyBeforeQuest": 66676,
               "sources": [{"via": "other", "name": "Quest from Ealdwine", "at": {"name": "Ealdwine", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.8}}]
             },
             {
               "name": "His Dark Materia",
-              "questStep": 65897,
+              "questToFinish": 65897,
               "count": 1,
-              "once": 65897,
+              "onlyBeforeQuest": 65897,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "North Shroud", "territory": 154, "map": 7, "x": 30.3, "y": 20.3}}]
             },
             {
@@ -885,7 +899,7 @@
                 {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 200, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
                 {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 200, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
               ],
-              "unlock": 65892
+              "soldAfterQuest": 65892
             },
             {
               "name": "A Ponze of Flesh",
@@ -902,7 +916,7 @@
               "item": 9538,
               "count": 1,
               "sources": [{"via": "gil", "name": "Junkmonger", "currency": 1, "price": 100000, "at": {"name": "Junkmonger", "zone": "Upper La Noscea", "territory": 139, "map": 19, "x": 26.2, "y": 26.5}}],
-              "unlock": 65892
+              "soldAfterQuest": 65892
             },
             {
               "name": "Perfect Firewood",
@@ -942,7 +956,7 @@
               "name": "Horn of the Beast",
               "quest": 65893,
               "proofs": [9506],
-              "during": 65893,
+              "dropsDuringQuest": 65893,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001528,
               "count": 1,
@@ -955,7 +969,7 @@
               "name": "Gobmachine Bangplate",
               "quest": 65893,
               "proofs": [9506],
-              "during": 65893,
+              "dropsDuringQuest": 65893,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001529,
               "count": 1,
@@ -968,7 +982,7 @@
               "name": "Narasimha Hide",
               "quest": 65893,
               "proofs": [9506],
-              "during": 65893,
+              "dropsDuringQuest": 65893,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001530,
               "count": 1,
@@ -981,7 +995,7 @@
               "name": "Sickle Fang",
               "quest": 65893,
               "proofs": [9506],
-              "during": 65893,
+              "dropsDuringQuest": 65893,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001531,
               "count": 1,
@@ -1005,7 +1019,7 @@
               "item": 9542,
               "count": 1,
               "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 15.9, "y": 29.1}}],
-              "unlock": 65892
+              "soldAfterQuest": 65892
             },
             {
               "name": "Perfect Pestle",
@@ -1045,7 +1059,7 @@
               "name": "Vale Bubo",
               "quest": 65894,
               "proofs": [9507],
-              "during": 65894,
+              "dropsDuringQuest": 65894,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001532,
               "count": 1,
@@ -1058,7 +1072,7 @@
               "name": "Voidweave",
               "quest": 65894,
               "proofs": [9507],
-              "during": 65894,
+              "dropsDuringQuest": 65894,
               "tip": "Only drops when the quest asks for it: first pair.",
               "item": 2001533,
               "count": 1,
@@ -1071,7 +1085,7 @@
               "name": "Amdapor Vellum",
               "quest": 65894,
               "proofs": [9507],
-              "during": 65894,
+              "dropsDuringQuest": 65894,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001534,
               "count": 1,
@@ -1084,7 +1098,7 @@
               "name": "Indigo Pearl",
               "quest": 65894,
               "proofs": [9507],
-              "during": 65894,
+              "dropsDuringQuest": 65894,
               "tip": "Only drops when the quest asks for it: second pair.",
               "item": 2001535,
               "count": 1,
@@ -1108,7 +1122,7 @@
               "item": 9543,
               "count": 1,
               "sources": [{"via": "gil", "name": "Merchant & mender", "currency": 1, "price": 100000, "at": {"name": "Merchant & mender", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 13.3, "y": 16.0}}],
-              "unlock": 65892
+              "soldAfterQuest": 65892
             },
             {
               "name": "Perfect Vellum",
@@ -1148,7 +1162,7 @@
               "name": "Tonberry King Blood",
               "quest": 65895,
               "proofs": [9508],
-              "during": 65895,
+              "dropsDuringQuest": 65895,
               "tip": "Only drops when the quest asks for it: first.",
               "item": 2001536,
               "count": 1,
@@ -1161,7 +1175,7 @@
               "name": "Royal Gigant Blood",
               "quest": 65895,
               "proofs": [9508],
-              "during": 65895,
+              "dropsDuringQuest": 65895,
               "tip": "Only drops when the quest asks for it: second.",
               "item": 2001537,
               "count": 1,
@@ -1174,7 +1188,7 @@
               "name": "Kraken Blood",
               "quest": 65895,
               "proofs": [9508],
-              "during": 65895,
+              "dropsDuringQuest": 65895,
               "tip": "Only drops when the quest asks for it: third.",
               "item": 2001538,
               "count": 1,
@@ -1187,7 +1201,7 @@
               "name": "Vicegerent Blood",
               "quest": 65895,
               "proofs": [9508],
-              "during": 65895,
+              "dropsDuringQuest": 65895,
               "tip": "Only drops when the quest asks for it: fourth.",
               "item": 2001539,
               "count": 1,
@@ -1211,7 +1225,7 @@
               "item": 9544,
               "count": 1,
               "sources": [{"via": "gil", "name": "Tool supplier & mender", "currency": 1, "price": 100000, "at": {"name": "Tool supplier & mender", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.9, "y": 19.0}}],
-              "unlock": 65892
+              "soldAfterQuest": 65892
             },
             {
               "name": "Perfect Cloth",
@@ -1251,7 +1265,7 @@
               "name": "Lost Treasure of Amdapor",
               "quest": 65896,
               "proofs": [9509],
-              "during": 65896,
+              "dropsDuringQuest": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001540,
               "count": 1,
@@ -1264,7 +1278,7 @@
               "name": "Lost Treasure of Pharos Sirius",
               "quest": 65896,
               "proofs": [9509],
-              "during": 65896,
+              "dropsDuringQuest": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001541,
               "count": 1,
@@ -1277,7 +1291,7 @@
               "name": "Lost Treasure of the Tam-Tara Deepcroft",
               "quest": 65896,
               "proofs": [9509],
-              "during": 65896,
+              "dropsDuringQuest": 65896,
               "tip": "Only drops when the quest asks for it: first three.",
               "item": 2001542,
               "count": 1,
@@ -1290,7 +1304,7 @@
               "name": "Lost Treasure of the Stone Vigil",
               "quest": 65896,
               "proofs": [9509],
-              "during": 65896,
+              "dropsDuringQuest": 65896,
               "tip": "Only drops when the quest asks for it: last.",
               "item": 2001543,
               "count": 1,
@@ -1305,17 +1319,18 @@
           "name": "Zeta",
           "itemLevel": 135,
           "turnIn": {
-            "text": "Hand the weapon with 12 awakened mahatma to Jalzahn. Wear the Zodiac weapon to accept and continue the quests, Paladins with sword and shield. For the hand-in keep it in your bags, not equipped",
-            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
+            "text": "Hand the weapon with 12 full mahatma to Jalzahn. Unequip the weapon first",
+            "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7},
+            "take": "Wear the Zodiac weapon to take and continue the quests, Paladins both sword and shield"
           },
-          "tip": "Go back to Remon for the next mahatma each time one is full. Each needs 40 points, and extra points are probably lost, so plan 3 runs of 16 points or 2 runs of 24 per mahatma. Paladins attach the mahatma to the sword only, the shield fills with it.",
+          "tip": "Get the next mahatma from Remon each time one is full. Each needs 40 points and extra points are probably lost: do 3 runs of 16 or 2 runs of 24. Paladins attach it to the sword only.",
           "weapons": {"19": [10054, 10063], "20": [10055], "21": [10056], "22": [10057], "23": [10058], "24": [10059], "25": [10060], "27": [10061], "28": [10062], "30": [10064]},
           "tasks": [
             {
               "name": "Rise and Shine",
-              "questStep": 66096,
+              "questToFinish": 66096,
               "count": 1,
-              "once": 66096,
+              "onlyBeforeQuest": 66096,
               "sources": [{"via": "other", "name": "Quest from Jalzahn", "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}}]
             },
             {
@@ -1424,20 +1439,25 @@
         {
           "name": "Animated",
           "itemLevel": 170,
-          "turnIn": {"quest": 67748, "text": "See Rowena in Mor Dhona, trade the crystals for nodules at Syndony there, then see Ardashir", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
-          "tip": "Needs level 60 and the main quest Heavensward. A Zodiac Zeta weapon can be traded for both nodules, but that destroys it. These FATEs also drop Resistance memories, so run both at once.",
+          "turnIn": {
+            "quest": 67748,
+            "text": "Hand both nodules to Ardashir in Azys Lla",
+            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6},
+            "first": {"text": "Talk to Rowena in Mor Dhona, then trade the crystals at Syndony there", "until": [13575, 13576], "at": {"name": "Syndony", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 5.9}}
+          },
+          "tip": "Needs level 60 and the main quest \"Heavensward\". You can trade a Zodiac Zeta weapon for both nodules, but you lose it. These FATEs also drop Resistance memories.",
           "weapons": {"19": [13611, 13624], "20": [13612], "21": [13613], "22": [13614], "23": [13615], "24": [13619], "25": [13620], "27": [13621], "28": [13622], "30": [13616], "31": [13618], "32": [13617], "33": [13623]},
           "tasks": [
             {
               "name": "An Unexpected Proposal",
-              "questStep": 67747,
+              "questToFinish": 67747,
               "count": 1,
-              "once": 67747,
+              "onlyBeforeQuest": 67747,
               "sources": [{"via": "other", "name": "Quest from Rowena", "at": {"name": "Rowena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.7, "y": 5.6}}]
             },
             {
               "name": "Luminous Wind Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13575],
               "item": 13570,
               "count": 1,
@@ -1447,7 +1467,7 @@
             },
             {
               "name": "Luminous Fire Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13575],
               "item": 13571,
               "count": 1,
@@ -1457,7 +1477,7 @@
             },
             {
               "name": "Luminous Lightning Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13575],
               "item": 13573,
               "count": 1,
@@ -1467,7 +1487,7 @@
             },
             {
               "name": "Luminous Ice Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13576],
               "item": 13569,
               "count": 1,
@@ -1477,7 +1497,7 @@
             },
             {
               "name": "Luminous Earth Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13576],
               "item": 13572,
               "count": 1,
@@ -1487,7 +1507,7 @@
             },
             {
               "name": "Luminous Water Crystal",
-              "during": 67748,
+              "dropsDuringQuest": 67748,
               "proofs": [13576],
               "item": 13574,
               "count": 1,
@@ -1502,27 +1522,33 @@
           "itemLevel": 200,
           "turnIn": {
             "quest": 67749,
-            "text": "Talk to Ardashir between the sets. Wear the Animated weapon the whole time, except for the last talk in Azys Lla. Then keep it in your bags",
-            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
+            "text": "Talk to Ardashir in Azys Lla. Unequip the weapon first",
+            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6},
+            "take": "Wear the Animated weapon to take the quest",
+            "talks": [
+              {"step": 4, "text": "Talk to Ardashir in Southern Thanalan with the Animated weapon equipped", "at": {"name": "Ardashir", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 25.0, "y": 12.5}, "wear": true},
+              {"step": 8, "text": "Talk to Ardashir in the South Shroud with the Animated weapon equipped", "at": {"name": "Ardashir", "zone": "South Shroud", "territory": 153, "map": 6, "x": 24.0, "y": 25.1}, "wear": true},
+              {"step": 13, "text": "Talk to Ardashir in the Pillars with the Animated weapon equipped", "at": {"name": "Ardashir", "zone": "The Pillars", "territory": 419, "map": 219, "x": 10.8, "y": 8.3}, "wear": true}
+            ]
           },
-          "tip": "Must be done in order with the Animated weapon equipped. Talk to Ardashir after dungeons 3, 6 and 10. He waits in Southern Thanalan, the South Shroud, the Pillars and then Azys Lla.",
+          "tip": "Do them in order. Talk to Ardashir after dungeons 3, 6 and 10: in Southern Thanalan, the South Shroud, the Pillars and then Azys Lla.",
           "weapons": {"19": [13597, 13610], "20": [13598], "21": [13599], "22": [13600], "23": [13601], "24": [13605], "25": [13606], "27": [13607], "28": [13608], "30": [13602], "31": [13604], "32": [13603], "33": [13609]},
           "tasks": [
             {
               "name": "Ten dungeons in order",
-              "during": 67749,
-              "progress": 67749,
+              "dropsDuringQuest": 67749,
+              "trackedByQuest": 67749,
               "checks": [
-                {"name": "Snowcloak", "duty": 27, "past": 1},
-                {"name": "Sastasha (Hard)", "duty": 28, "past": 2},
-                {"name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "past": 3},
-                {"name": "The Keeper of the Lake", "duty": 32, "past": 5},
-                {"name": "The Wanderer's Palace (Hard)", "duty": 30, "past": 6},
-                {"name": "Amdapor Keep (Hard)", "duty": 29, "past": 7},
-                {"name": "The Dusk Vigil", "duty": 36, "past": 9},
-                {"name": "Sohm Al", "duty": 37, "past": 10},
-                {"name": "The Aery", "duty": 39, "past": 11},
-                {"name": "The Vault", "duty": 34, "past": 12}
+                {"name": "Snowcloak", "duty": 27, "doneAfterStep": 1},
+                {"name": "Sastasha (Hard)", "duty": 28, "doneAfterStep": 2},
+                {"name": "The Sunken Temple of Qarn (Hard)", "duty": 26, "doneAfterStep": 3},
+                {"name": "The Keeper of the Lake", "duty": 32, "doneAfterStep": 5},
+                {"name": "The Wanderer's Palace (Hard)", "duty": 30, "doneAfterStep": 6},
+                {"name": "Amdapor Keep (Hard)", "duty": 29, "doneAfterStep": 7},
+                {"name": "The Dusk Vigil", "duty": 36, "doneAfterStep": 9},
+                {"name": "Sohm Al", "duty": 37, "doneAfterStep": 10},
+                {"name": "The Aery", "duty": 39, "doneAfterStep": 11},
+                {"name": "The Vault", "duty": 34, "doneAfterStep": 12}
               ],
               "count": 1,
               "weapon": "Equipped",
@@ -1536,8 +1562,10 @@
           "itemLevel": 210,
           "turnIn": {
             "quest": 67750,
-            "text": "Trade 10 + 4 of each pair at Cristiana in Mor Dhona, then hand the four materials to Gerolt in Azys Lla. Cristiana only trades after you accept the quest from Ardashir. For the hand-in keep the old weapon in your bags, not equipped. Only wear it to accept the quest",
-            "at": {"name": "Cristiana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 21.4, "y": 5.5}
+            "text": "Hand the four materials to Gerolt in Azys Lla. Unequip the weapon first",
+            "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6},
+            "take": "Wear the Awoken weapon to take the quest",
+            "first": {"text": "Trade 10 + 4 of each pair at Cristiana in Mor Dhona", "at": {"name": "Cristiana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 21.4, "y": 5.5}, "until": [13577, 13578, 13579, 13580]}
           },
           "weapons": {"19": [13223, 13236], "20": [13224], "21": [13225], "22": [13226], "23": [13227], "24": [13231], "25": [13232], "27": [13233], "28": [13234], "30": [13228], "31": [13230], "32": [13229], "33": [13235]},
           "tasks": [
@@ -1694,11 +1722,7 @@
         {
           "name": "Hyperconductive",
           "itemLevel": 230,
-          "turnIn": {
-            "quest": 67820,
-            "text": "Hand 5 Aether Oil to Ardashir. For the hand-in keep the old weapon in your bags, not equipped",
-            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
-          },
+          "turnIn": {"quest": 67820, "text": "Hand 5 Aether Oil to Ardashir. Unequip the old weapon first", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
           "weapons": {"19": [14870, 14883], "20": [14871], "21": [14872], "22": [14873], "23": [14874], "24": [14878], "25": [14879], "27": [14880], "28": [14881], "30": [14875], "31": [14877], "32": [14876], "33": [14882]},
           "tasks": [
             {
@@ -1715,19 +1739,15 @@
         {
           "name": "Reconditioned",
           "itemLevel": 240,
-          "turnIn": {
-            "quest": 67864,
-            "text": "Return to Ardashir with 180 points. For the hand-in keep the old weapon in your bags, not equipped",
-            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
-          },
-          "tip": "60 of each is the worst case, usually about 57. Abandoning the quest loses all progress.",
+          "turnIn": {"quest": 67864, "text": "Return to Ardashir with 180 points. Unequip the old weapon first", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}},
+          "tip": "You need at most 60 of each, usually about 57. If you abandon the quest, all progress is lost.",
           "weapons": {"19": [15223, 15236], "20": [15224], "21": [15225], "22": [15226], "23": [15227], "24": [15231], "25": [15232], "27": [15233], "28": [15234], "30": [15228], "31": [15230], "32": [15229], "33": [15235]},
           "tasks": [
             {
               "name": "Umbrite",
               "counter": "sand",
-              "progress": 67864,
-              "past": 2,
+              "trackedByQuest": 67864,
+              "doneAfterStep": 2,
               "item": 15840,
               "count": 60,
               "sources": [
@@ -1738,8 +1758,8 @@
             {
               "name": "Crystal Sand",
               "counter": "sand",
-              "progress": 67864,
-              "past": 2,
+              "trackedByQuest": 67864,
+              "doneAfterStep": 2,
               "item": 15841,
               "count": 60,
               "sources": [
@@ -1842,8 +1862,8 @@
             {
               "name": "Treatments done",
               "counter": "sand",
-              "progress": 67864,
-              "past": 2,
+              "trackedByQuest": 67864,
+              "doneAfterStep": 2,
               "manual": true,
               "count": 60,
               "sources": [
@@ -1864,15 +1884,17 @@
           "itemLevel": 260,
           "turnIn": {
             "quest": 67915,
-            "text": "Accept it from Ardashir, hand 50 Singing Clusters to Blamprest in Idyllshire, then return to Ardashir. For the hand-in keep the old weapon in your bags, not equipped. Only wear it to accept the quest",
-            "at": {"name": "Blamprest", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 8.0, "y": 6.1}
+            "text": "Return to Ardashir in Azys Lla. Unequip the weapon first",
+            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6},
+            "take": "Wear the Reconditioned weapon to take the quest",
+            "first": {"text": "Hand 50 Singing Clusters to Blamprest in Idyllshire", "at": {"name": "Blamprest", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 8.0, "y": 6.1}, "doneAfterStep": 2}
           },
           "weapons": {"19": [15237, 15250], "20": [15238], "21": [15239], "22": [15240], "23": [15241], "24": [15245], "25": [15246], "27": [15247], "28": [15248], "30": [15242], "31": [15244], "32": [15243], "33": [15249]},
           "tasks": [
             {
               "name": "Singing Cluster",
-              "progress": 67915,
-              "past": 2,
+              "trackedByQuest": 67915,
+              "doneAfterStep": 2,
               "item": 16064,
               "count": 50,
               "sources": [
@@ -1904,22 +1926,33 @@
           "itemLevel": 270,
           "turnIn": {
             "quest": 67932,
-            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. Wear the Sharpened weapon to accept the quest and for density. Keep it in your bags for the first visit to the Verification Node and for the hand-in",
-            "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6}
+            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. Unequip the weapon first",
+            "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6},
+            "take": "Wear the Sharpened weapon to take the quest",
+            "talks": [
+              {"step": 2, "text": "Hand the items from the three dungeons to Gerolt in Azys Lla", "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6}},
+              {"step": 3, "text": "Use the Processing Node in Azys Lla", "at": {"name": "Processing Node", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.0, "y": 11.4}},
+              {"step": 4, "text": "Use the Verification Node in Azys Lla. Unequip the weapon first", "at": {"name": "Verification Node", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.0, "y": 11.5}}
+            ],
+            "first": {
+              "text": "Bring the Pneumite to the Processing Node in Azys Lla for the quest \"Some Assembly Required\", then use the Verification Node next to it",
+              "at": {"name": "Processing Node", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.0, "y": 11.4},
+              "doneAfterStep": 5
+            }
           },
-          "tip": "Order: the three dungeons, their items to Gerolt, the Processing Node, then the Verification Node. From there the pneumite and the density can be done at the same time, then the node again. For density the Sharpened weapon must be equipped when the last boss dies.",
+          "tip": "Order: three dungeons, items to Gerolt, Processing Node, Verification Node, pneumite and density, Verification Node again.",
           "weapons": {"19": [15251, 15264], "20": [15252], "21": [15253], "22": [15254], "23": [15255], "24": [15259], "25": [15260], "27": [15261], "28": [15262], "30": [15256], "31": [15258], "32": [15257], "33": [15263]},
           "tasks": [
             {
               "name": "Three dungeons on the weapon job",
               "checks": [
-                {"name": "The Lost City of Amdapor (Hard)", "duty": 140, "past": 1, "part": 5},
-                {"name": "The Great Gubal Library (Hard)", "duty": 196, "past": 1, "part": 4},
-                {"name": "Sohm Al (Hard)", "duty": 221, "past": 1, "part": 7}
+                {"name": "The Lost City of Amdapor (Hard)", "duty": 140, "doneAfterStep": 1, "halfByte": 5},
+                {"name": "The Great Gubal Library (Hard)", "duty": 196, "doneAfterStep": 1, "halfByte": 4},
+                {"name": "Sohm Al (Hard)", "duty": 221, "doneAfterStep": 1, "halfByte": 7}
               ],
               "quest": 67932,
-              "progress": 67932,
-              "during": 67932,
+              "trackedByQuest": 67932,
+              "dropsDuringQuest": 67932,
               "count": 1,
               "weapon": "Bags",
               "ownJob": true,
@@ -1946,14 +1979,14 @@
                 },
                 {"via": "other", "name": "Archaeoskin, Dragonskin or Wyvernskin maps"}
               ],
-              "unlock": 67915
+              "soldAfterQuest": 67915
             },
             {
               "name": "Aetheric density",
               "counter": "density",
               "manual": true,
-              "progress": 67932,
-              "past": 5,
+              "trackedByQuest": 67932,
+              "doneAfterStep": 5,
               "tip": "Runs only count once you have the Enhanced Anima Glass from the Verification Node. You do not need the pneumite for that.",
               "count": 2000,
               "sources": [
@@ -2046,24 +2079,26 @@
           "itemLevel": 275,
           "turnIn": {
             "quest": 67940,
-            "text": "Return to Ardashir. Wear the Complete weapon to accept the quest, for all trials and until you talked to Ardashir after them. Then keep it in your bags to hand in the ink. That gives you the Lux weapon",
-            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
+            "text": "Hand the Archaic Enchanted Ink to Ardashir in Azys Lla. Unequip the weapon first",
+            "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6},
+            "take": "Wear the Complete weapon to take the quest",
+            "talks": [{"step": 5, "text": "Talk to Ardashir in Azys Lla with the Complete weapon equipped", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}, "wear": true}]
           },
-          "tip": "The last three need the Warring Triad quests, starting with Gods of Eld. Groups: first three, next four, next two, last three. Order inside a group is free.",
+          "tip": "Do the trials in groups: first three, next four, next two, last three. The last three need the Warring Triad quests, starting with \"Gods of Eld\".",
           "weapons": {"19": [16050, 16063], "20": [16051], "21": [16052], "22": [16053], "23": [16054], "24": [16058], "25": [16059], "27": [16060], "28": [16061], "30": [16055], "31": [16057], "32": [16056], "33": [16062]},
           "tasks": [
             {
               "name": "Body and Soul",
-              "questStep": 67934,
+              "questToFinish": 67934,
               "count": 1,
-              "once": 67934,
+              "onlyBeforeQuest": 67934,
               "sources": [{"via": "other", "name": "Quest from Automaton", "at": {"name": "Automaton", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}}]
             },
             {
               "name": "Words of Wisdom",
-              "questStep": 67939,
+              "questToFinish": 67939,
               "count": 1,
-              "once": 67939,
+              "onlyBeforeQuest": 67939,
               "sources": [{"via": "other", "name": "Quest from Ardashir", "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}}]
             },
             {
@@ -2074,25 +2109,25 @@
                 {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 500, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
                 {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 500, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
               ],
-              "unlock": 67939
+              "soldAfterQuest": 67939
             },
             {
               "name": "Twelve trials in four groups",
-              "during": 67940,
-              "progress": 67940,
+              "dropsDuringQuest": 67940,
+              "trackedByQuest": 67940,
               "checks": [
-                {"name": "The Bowl of Embers (Hard)", "duty": 59, "past": 1, "part": 2},
-                {"name": "The Howling Eye (Hard)", "duty": 61, "past": 1, "part": 0},
-                {"name": "The Navel (Hard)", "duty": 60, "past": 1, "part": 3},
-                {"name": "Thornmarch (Hard)", "duty": 66, "past": 2, "part": 5},
-                {"name": "The Whorleater (Hard)", "duty": 72, "past": 2, "part": 0},
-                {"name": "The Striking Tree (Hard)", "duty": 77, "past": 2, "part": 3},
-                {"name": "The Akh Afah Amphitheatre (Hard)", "duty": 79, "past": 2, "part": 2},
-                {"name": "Thok ast Thok (Hard)", "duty": 86, "past": 3, "part": 3},
-                {"name": "The Limitless Blue (Hard)", "duty": 88, "past": 3, "part": 0},
-                {"name": "Containment Bay S1T7", "duty": 134, "past": 4, "part": 2},
-                {"name": "Containment Bay P1T6", "duty": 183, "past": 4, "part": 0},
-                {"name": "Containment Bay Z1T9", "duty": 223, "past": 4, "part": 3}
+                {"name": "The Bowl of Embers (Hard)", "duty": 59, "doneAfterStep": 1, "halfByte": 2},
+                {"name": "The Howling Eye (Hard)", "duty": 61, "doneAfterStep": 1, "halfByte": 0},
+                {"name": "The Navel (Hard)", "duty": 60, "doneAfterStep": 1, "halfByte": 3},
+                {"name": "Thornmarch (Hard)", "duty": 66, "doneAfterStep": 2, "halfByte": 5},
+                {"name": "The Whorleater (Hard)", "duty": 72, "doneAfterStep": 2, "halfByte": 0},
+                {"name": "The Striking Tree (Hard)", "duty": 77, "doneAfterStep": 2, "halfByte": 3},
+                {"name": "The Akh Afah Amphitheatre (Hard)", "duty": 79, "doneAfterStep": 2, "halfByte": 2},
+                {"name": "Thok ast Thok (Hard)", "duty": 86, "doneAfterStep": 3, "halfByte": 3},
+                {"name": "The Limitless Blue (Hard)", "duty": 88, "doneAfterStep": 3, "halfByte": 0},
+                {"name": "Containment Bay S1T7", "duty": 134, "doneAfterStep": 4, "halfByte": 2},
+                {"name": "Containment Bay P1T6", "duty": 183, "doneAfterStep": 4, "halfByte": 0},
+                {"name": "Containment Bay Z1T9", "duty": 223, "doneAfterStep": 4, "halfByte": 3}
               ],
               "count": 1,
               "weapon": "Equipped",
@@ -2131,9 +2166,9 @@
           "tasks": [
             {
               "name": "And We Shall Call It Eureka",
-              "questStep": 68614,
+              "questToFinish": 68614,
               "count": 1,
-              "once": 68614,
+              "onlyBeforeQuest": 68614,
               "sources": [{"via": "other", "name": "Quest from Galiena", "at": {"name": "Galiena", "zone": "Rhalgr's Reach", "territory": 635, "map": 366, "x": 9.8, "y": 12.5}}]
             },
             {
@@ -2156,7 +2191,7 @@
         {
           "name": "Base",
           "itemLevel": 335,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
           "tip": "On your first visit talk to Krile, then Gerolt, then show Krile one Protean Crystal. That unlocks the upgrades and the crystal trade.",
           "weapons": {
             "19": [21942, 21957],
@@ -2199,7 +2234,7 @@
         {
           "name": "Base +1",
           "itemLevel": 340,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
           "weapons": {
             "19": [21958, 21973],
             "20": [21959],
@@ -2241,7 +2276,7 @@
         {
           "name": "Base +2",
           "itemLevel": 345,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
           "weapons": {
             "19": [21974, 21989],
             "20": [21975],
@@ -2283,7 +2318,7 @@
         {
           "name": "Anemos",
           "itemLevel": 355,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Anemos", "territory": 732, "map": 414, "x": 18.0, "y": 32.3}},
           "tip": "Be on the job the weapon is for, or Gerolt does not offer the upgrade.",
           "weapons": {
             "19": [21990, 22005],
@@ -2324,7 +2359,7 @@
         {
           "name": "Pagos",
           "itemLevel": 360,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
           "tip": "Entering Pagos needs elemental level 20 and the finished Anemos story with Krile, whose last step costs 99 Anemos Crystals. The kettle needs elemental level 25 and an Anemos weapon. The forge is in the cavern at 6.0, 21.5.",
           "weapons": {
             "19": [22925, 22940],
@@ -2346,9 +2381,9 @@
           "tasks": [
             {
               "name": "And We Shall Call It Pagos",
-              "questStep": 68478,
+              "questToFinish": 68478,
               "count": 1,
-              "once": 68478,
+              "onlyBeforeQuest": 68478,
               "sources": [{"via": "other", "name": "Quest from Rodney", "at": {"name": "Rodney", "zone": "Kugane", "territory": 628, "map": 370, "x": 8.6, "y": 14.2}}]
             },
             {
@@ -2364,7 +2399,7 @@
         {
           "name": "Pagos +1",
           "itemLevel": 365,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
           "weapons": {
             "19": [22941, 22956],
             "20": [22942],
@@ -2403,7 +2438,7 @@
         {
           "name": "Elemental",
           "itemLevel": 370,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pagos", "territory": 763, "map": 467, "x": 4.3, "y": 25.1}},
           "weapons": {
             "19": [22957, 22972],
             "20": [22958],
@@ -2451,7 +2486,7 @@
         {
           "name": "Elemental +1",
           "itemLevel": 375,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
           "tip": "Entering Pyros needs elemental level 35 and the finished Pagos story. On arrival talk to Krile and follow the quest line past Gerolt and Drake to unlock the Logos Manipulator and the upgrades.",
           "weapons": {
             "19": [24039, 24054],
@@ -2473,9 +2508,9 @@
           "tasks": [
             {
               "name": "And We Shall Call It Pyros",
-              "questStep": 68148,
+              "questToFinish": 68148,
               "count": 1,
-              "once": 68148,
+              "onlyBeforeQuest": 68148,
               "sources": [{"via": "other", "name": "Quest from Rodney", "at": {"name": "Rodney", "zone": "Kugane", "territory": 628, "map": 370, "x": 8.6, "y": 14.2}}]
             },
             {
@@ -2504,7 +2539,7 @@
         {
           "name": "Elemental +2",
           "itemLevel": 380,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
           "weapons": {
             "19": [24055, 24070],
             "20": [24056],
@@ -2549,7 +2584,7 @@
         {
           "name": "Pyros",
           "itemLevel": 385,
-          "turnIn": {"text": "Trade at Gerolt", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
+          "turnIn": {"text": "Trade at Gerolt. Take the materia out of the old weapon first, or it is lost", "at": {"name": "Gerolt", "zone": "Eureka Pyros", "territory": 795, "map": 484, "x": 15.3, "y": 23.6}},
           "tip": "If you want secondary stats, roll them at the Mnemeworks in Pyros while you have this weapon. From the Hydatos step until the Eureka step you cannot.",
           "weapons": {
             "19": [24071, 24086],
@@ -2633,9 +2668,9 @@
           "tasks": [
             {
               "name": "And We Shall Call It Hydatos",
-              "questStep": 68149,
+              "questToFinish": 68149,
               "count": 1,
-              "once": 68149,
+              "onlyBeforeQuest": 68149,
               "sources": [{"via": "other", "name": "Quest from Rodney", "at": {"name": "Rodney", "zone": "Kugane", "territory": 628, "map": 370, "x": 8.6, "y": 14.2}}]
             },
             {
@@ -2806,7 +2841,7 @@
           "name": "Resistance",
           "itemLevel": 485,
           "turnIn": {"quest": 69381, "text": "Hand 4 Scalepowder to Zlatan", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
-          "tip": "The first weapon is free from Fire in the Forge. The questline needs the main quest Shadowbringers and the Return to Ivalice alliance raids. You get the weapon for the job you are on, so switch before you talk to the quest giver.",
+          "tip": "The first weapon is free from the quest \"Fire in the Forge\". Needs the main quest \"Shadowbringers\" and the Return to Ivalice raids. You get the weapon for the job you are on.",
           "weapons": {
             "19": [30228, 30245],
             "20": [30229],
@@ -2829,50 +2864,54 @@
           "tasks": [
             {
               "name": "Hail to the Queen",
-              "questStep": 69370,
+              "questToFinish": 69370,
               "count": 1,
-              "once": 69370,
+              "onlyBeforeQuest": 69370,
               "sources": [{"via": "other", "name": "Quest from Keiten", "at": {"name": "Keiten", "zone": "Kugane", "territory": 628, "map": 370, "x": 12.2, "y": 12.4}}]
             },
             {
               "name": "Path to the Past",
-              "questStep": 69371,
+              "questToFinish": 69371,
               "count": 1,
-              "once": 69371,
+              "onlyBeforeQuest": 69371,
               "sources": [{"via": "other", "name": "Quest from Marsak", "at": {"name": "Marsak", "zone": "Yanxia", "territory": 614, "map": 354, "x": 16.3, "y": 8.6}}]
             },
             {
               "name": "The Bozja Incident",
-              "questStep": 69372,
+              "questToFinish": 69372,
               "count": 1,
-              "once": 69372,
+              "onlyBeforeQuest": 69372,
               "sources": [{"via": "other", "name": "Quest from Ironworks engineer", "at": {"name": "Ironworks engineer", "zone": "Rhalgr's Reach", "territory": 635, "map": 366, "x": 11.8, "y": 11.9}}]
             },
             {
               "name": "Fire in the Forge",
-              "questStep": 69380,
+              "questToFinish": 69380,
               "count": 1,
-              "once": 69380,
+              "onlyBeforeQuest": 69380,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.3, "y": 5.1}}]
             },
             {
               "name": "Thavnairian Scalepowder",
-              "after": 69380,
+              "onlyAfterQuest": 69380,
               "item": 30273,
               "count": 4,
               "sources": [
                 {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 250, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
                 {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 250, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
               ],
-              "unlock": 69380
+              "soldAfterQuest": 69380
             }
           ]
         },
         {
           "name": "Augmented Resistance",
           "itemLevel": 500,
-          "turnIn": {"quest": 69506, "text": "Hand 20 of each memory to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
-          "tip": "Needs the main quest Vows of Virtue, Deeds of Cruelty. These FATEs also drop Luminous Crystals for the Anima weapon. In Bozja, Old Bozja needs rank 5 and The Alermuc Climb rank 8. Accept the quest before you farm.",
+          "turnIn": {
+            "quest": 69506,
+            "text": "Hand 20 of each memory to Zlatan. Unequip the old weapon and take its materia out first, or the materia is lost",
+            "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}
+          },
+          "tip": "Take the quest before you farm. Needs the main quest \"Vows of Virtue, Deeds of Cruelty\". Old Bozja needs rank 5 and The Alermuc Climb rank 8.",
           "weapons": {
             "19": [30767, 30784],
             "20": [30768],
@@ -2895,16 +2934,16 @@
           "tasks": [
             {
               "name": "Where Eagles Nest",
-              "questStep": 69477,
+              "questToFinish": 69477,
               "count": 1,
-              "once": 69477,
+              "onlyBeforeQuest": 69477,
               "sources": [{"via": "other", "name": "Quest from Marsak", "at": {"name": "Marsak", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.5, "y": 5.8}}]
             },
             {
               "name": "A Sober Proposal",
-              "questStep": 69505,
+              "questToFinish": 69505,
               "count": 1,
-              "once": 69505,
+              "onlyBeforeQuest": 69505,
               "sources": [{"via": "other", "name": "Quest from Stressed soldier", "at": {"name": "Stressed soldier", "zone": "Gangos", "territory": 915, "map": 603, "x": 5.6, "y": 5.4}}]
             },
             {
@@ -2945,8 +2984,12 @@
         {
           "name": "Recollection",
           "itemLevel": 500,
-          "turnIn": {"quest": 69507, "text": "Hand 6 Bitter Memories to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
-          "tip": "Accept the quest before you farm.",
+          "turnIn": {
+            "quest": 69507,
+            "text": "Hand 6 Bitter Memories to Zlatan. Unequip the old weapon and take its materia out first, or the materia is lost",
+            "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}
+          },
+          "tip": "Take the quest before you farm.",
           "weapons": {
             "19": [30785, 30802],
             "20": [30786],
@@ -2987,10 +3030,10 @@
           "itemLevel": 510,
           "turnIn": {
             "quest": 69574,
-            "text": "Hand 15 Loathsome Memories to Zlatan. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Hand 15 Loathsome Memories to Zlatan. Unequip the old weapon and take its materia out first, or the materia is lost",
             "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}
           },
-          "tip": "Finish the Bozja story up to The Lady of Blades first, which needs resistance rank 10 and one clear of Castrum Lacus Litore. Fit for a Queen includes a solo duty and one Delubrum Reginae clear.",
+          "tip": "Finish the Bozja story up to \"The Lady of Blades\" first. It needs rank 10 and one clear of Castrum Lacus Litore. \"Fit for a Queen\" needs one clear of Delubrum Reginae.",
           "weapons": {
             "19": [32651, 32668],
             "20": [32652],
@@ -3013,23 +3056,23 @@
           "tasks": [
             {
               "name": "A Sign of What's to Come",
-              "questStep": 69561,
+              "questToFinish": 69561,
               "count": 1,
-              "once": 69561,
+              "onlyBeforeQuest": 69561,
               "sources": [{"via": "other", "name": "Quest from Marsak", "at": {"name": "Marsak", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.5, "y": 5.8}}]
             },
             {
               "name": "Fit for a Queen",
-              "questStep": 69562,
+              "questToFinish": 69562,
               "count": 1,
-              "once": 69562,
+              "onlyBeforeQuest": 69562,
               "sources": [{"via": "other", "name": "Quest from Bajsaljen", "at": {"name": "Bajsaljen", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.6, "y": 5.8}}]
             },
             {
               "name": "In the Queen's Image",
-              "questStep": 69573,
+              "questToFinish": 69573,
               "count": 1,
-              "once": 69573,
+              "onlyBeforeQuest": 69573,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.2, "y": 5.1}}]
             },
             {
@@ -3053,7 +3096,7 @@
           "itemLevel": 515,
           "turnIn": {
             "quest": 69576,
-            "text": "Accept it from Zlatan, then use the Allagan node next to him to hand over 15 Timeworn Artifacts and the weapon. For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "Hand 15 Timeworn Artifacts and the weapon in at the Allagan node next to Zlatan. Unequip the old weapon and take its materia out first, or the materia is lost",
             "at": {"name": "Allagan node", "zone": "Gangos", "territory": 915, "map": 603, "x": 5.9, "y": 4.8}
           },
           "weapons": {
@@ -3078,7 +3121,7 @@
           "tasks": [
             {
               "name": "Haunting Memory of the Dying",
-              "once": 69575,
+              "onlyBeforeQuest": 69575,
               "quest": 69575,
               "item": 32957,
               "count": 18,
@@ -3095,7 +3138,7 @@
             },
             {
               "name": "Vexatious Memory of the Dying",
-              "once": 69575,
+              "onlyBeforeQuest": 69575,
               "quest": 69575,
               "item": 32958,
               "count": 18,
@@ -3112,9 +3155,9 @@
             },
             {
               "name": "The Resistance Remembers",
-              "questStep": 69575,
+              "questToFinish": 69575,
               "count": 1,
-              "once": 69575,
+              "onlyBeforeQuest": 69575,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.2, "y": 5.1}}]
             },
             {
@@ -3129,8 +3172,8 @@
         {
           "name": "Blade's",
           "itemLevel": 535,
-          "turnIn": {"quest": 69637, "text": "Hand 15 Raw Emotions to Zlatan. For the hand-in keep the old weapon in your bags, not equipped", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
-          "tip": "Needs the main quest Futures Rewritten. Take Spare Parts, Tell Me a Story and A Fond Memory together. Raids must be done synced to give items. In Zadnor, zone 2 needs rank 18, zone 3 rank 22 and the Dalriada rank 25.",
+          "turnIn": {"quest": 69637, "text": "Hand 15 Raw Emotions to Zlatan. Unequip the old weapon first", "at": {"name": "Zlatan", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.1, "y": 4.9}},
+          "tip": "Needs the main quest \"Futures Rewritten\". Do \"Spare Parts\", \"Tell Me a Story\" and \"A Fond Memory\" at the same time. Raids only count synced. In Zadnor, zone 2 needs rank 18, zone 3 rank 22 and the Dalriada rank 25.",
           "weapons": {
             "19": [33462, 33479],
             "20": [33463],
@@ -3153,23 +3196,23 @@
           "tasks": [
             {
               "name": "A New Playing Field",
-              "questStep": 69620,
+              "questToFinish": 69620,
               "count": 1,
-              "once": 69620,
+              "onlyBeforeQuest": 69620,
               "sources": [{"via": "other", "name": "Quest from Marsak", "at": {"name": "Marsak", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.5, "y": 5.8}}]
             },
             {
               "name": "What Dreams Are Made Of",
-              "questStep": 69632,
+              "questToFinish": 69632,
               "count": 1,
-              "once": 69632,
+              "onlyBeforeQuest": 69632,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.2, "y": 5.1}}]
             },
             {
               "name": "Compact Axle",
-              "once": 69633,
+              "onlyBeforeQuest": 69633,
               "quest": 69633,
-              "during": 69633,
+              "dropsDuringQuest": 69633,
               "item": 33757,
               "count": 30,
               "sources": [
@@ -3186,9 +3229,9 @@
             },
             {
               "name": "Compact Spring",
-              "once": 69633,
+              "onlyBeforeQuest": 69633,
               "quest": 69633,
-              "during": 69633,
+              "dropsDuringQuest": 69633,
               "item": 33758,
               "count": 30,
               "sources": [
@@ -3205,9 +3248,9 @@
             },
             {
               "name": "A Day in the Life: Battles for the Realm",
-              "once": 69634,
+              "onlyBeforeQuest": 69634,
               "quest": 69634,
-              "during": 69634,
+              "dropsDuringQuest": 69634,
               "item": 33759,
               "count": 30,
               "sources": [
@@ -3224,9 +3267,9 @@
             },
             {
               "name": "A Day in the Life: Beyond the Rift",
-              "once": 69634,
+              "onlyBeforeQuest": 69634,
               "quest": 69634,
-              "during": 69634,
+              "dropsDuringQuest": 69634,
               "item": 33760,
               "count": 30,
               "sources": [
@@ -3243,9 +3286,9 @@
             },
             {
               "name": "Bleak Memory of the Dying",
-              "once": 69635,
+              "onlyBeforeQuest": 69635,
               "quest": 69635,
-              "during": 69635,
+              "dropsDuringQuest": 69635,
               "item": 33763,
               "count": 30,
               "sources": [
@@ -3262,9 +3305,9 @@
             },
             {
               "name": "Lurid Memory of the Dying",
-              "once": 69635,
+              "onlyBeforeQuest": 69635,
               "quest": 69635,
-              "during": 69635,
+              "dropsDuringQuest": 69635,
               "item": 33764,
               "count": 30,
               "sources": [
@@ -3281,9 +3324,9 @@
             },
             {
               "name": "A Done Deal",
-              "questStep": 69636,
+              "questToFinish": 69636,
               "count": 1,
-              "once": 69636,
+              "onlyBeforeQuest": 69636,
               "sources": [{"via": "other", "name": "Quest from Gerolt", "at": {"name": "Gerolt", "zone": "Gangos", "territory": 915, "map": 603, "x": 6.2, "y": 5.1}}]
             },
             {
@@ -3311,12 +3354,8 @@
         {
           "name": "Manderville",
           "itemLevel": 615,
-          "turnIn": {
-            "quest": 70189,
-            "text": "First weapon: Make It a Manderville, from the House Manderville manservant. Later ones: the artisan (Make Another Manderville)",
-            "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}
-          },
-          "tip": "Needs the main quest Endwalker and the Hildibrand quests up to the one listed here, starting from A Realm Reborn. You get the weapon for the job you are on, so switch before you talk to the quest giver.",
+          "turnIn": {"quest": 70189, "text": "First weapon: Gerolt in Radz-at-Han. Later ones: the artisan next to him", "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}},
+          "tip": "Needs the main quest \"Endwalker\" and all Hildibrand quests up to the one below. You get the weapon for the job you are on.",
           "weapons": {
             "19": [38400, 38419],
             "20": [38401],
@@ -3341,14 +3380,14 @@
           "tasks": [
             {
               "name": "The Imperfect Gentleman",
-              "questStep": 70178,
+              "questToFinish": 70178,
               "count": 1,
-              "once": 70178,
+              "onlyBeforeQuest": 70178,
               "sources": [{"via": "other", "name": "Quest from Hildibrand", "at": {"name": "Hildibrand", "zone": "Mare Lamentorum", "territory": 959, "map": 698, "x": 28.0, "y": 35.8}}]
             },
             {
               "name": "Manderium Meteorite",
-              "during": 70188,
+              "dropsDuringQuest": 70188,
               "item": 38420,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Jubrunnah", "currency": 28, "price": 500, "at": {"name": "Jubrunnah", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.2, "y": 11.0}}]
@@ -3360,7 +3399,7 @@
           "itemLevel": 630,
           "turnIn": {
             "quest": 70262,
-            "text": "First weapon: Well-oiled, from Gerolt. Later ones: the artisan (The Next Mander-level). For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "First weapon: Gerolt in Radz-at-Han. Later ones: the artisan next to him. Unequip the old weapon and take its materia out first, or the materia is lost",
             "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}
           },
           "weapons": {
@@ -3387,14 +3426,14 @@
           "tasks": [
             {
               "name": "Generational Bonding",
-              "questStep": 70255,
+              "questToFinish": 70255,
               "count": 1,
-              "once": 70255,
+              "onlyBeforeQuest": 70255,
               "sources": [{"via": "other", "name": "Quest from Hildibrand", "at": {"name": "Hildibrand", "zone": "Thavnair", "territory": 957, "map": 696, "x": 32.8, "y": 26.4}}]
             },
             {
               "name": "Complementary Chondrite",
-              "during": 70261,
+              "dropsDuringQuest": 70261,
               "item": 38940,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Jubrunnah", "currency": 28, "price": 500, "at": {"name": "Jubrunnah", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.2, "y": 11.0}}]
@@ -3406,7 +3445,7 @@
           "itemLevel": 645,
           "turnIn": {
             "quest": 70308,
-            "text": "First weapon: A Spirited Reforging, from Gerolt. Later ones: the artisan (In Need of Adjustment). For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "First weapon: Gerolt in Radz-at-Han. Later ones: the artisan next to him. Unequip the old weapon and take its materia out first, or the materia is lost",
             "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}
           },
           "weapons": {
@@ -3433,14 +3472,14 @@
           "tasks": [
             {
               "name": "Not from Around Here",
-              "questStep": 70291,
+              "questToFinish": 70291,
               "count": 1,
-              "once": 70291,
+              "onlyBeforeQuest": 70291,
               "sources": [{"via": "other", "name": "Quest from Hildibrand", "at": {"name": "Hildibrand", "zone": "Thavnair", "territory": 957, "map": 696, "x": 15.2, "y": 15.2}}]
             },
             {
               "name": "Amplifying Achondrite",
-              "during": 70307,
+              "dropsDuringQuest": 70307,
               "item": 40322,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Jubrunnah", "currency": 28, "price": 500, "at": {"name": "Jubrunnah", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.2, "y": 11.0}}]
@@ -3452,7 +3491,7 @@
           "itemLevel": 665,
           "turnIn": {
             "quest": 70343,
-            "text": "First weapon: Resonating with Perfection, from Gerolt. Later ones: the artisan (Positively Mandervillous). For the hand-in keep the old weapon in your bags, not equipped",
+            "text": "First weapon: Gerolt in Radz-at-Han. Later ones: the artisan next to him. Unequip the old weapon first",
             "at": {"name": "House Manderville artisan", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.1, "y": 7.2}
           },
           "weapons": {
@@ -3479,14 +3518,14 @@
           "tasks": [
             {
               "name": "Gentlemen at Heart",
-              "questStep": 70336,
+              "questToFinish": 70336,
               "count": 1,
-              "once": 70336,
+              "onlyBeforeQuest": 70336,
               "sources": [{"via": "other", "name": "Quest from Godbert", "at": {"name": "Godbert", "zone": "Thavnair", "territory": 957, "map": 696, "x": 22.0, "y": 34.1}}]
             },
             {
               "name": "Cosmic Crystallite",
-              "during": 70342,
+              "dropsDuringQuest": 70342,
               "item": 41032,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Jubrunnah", "currency": 28, "price": 500, "at": {"name": "Jubrunnah", "zone": "Radz-at-Han", "territory": 963, "map": 694, "x": 12.2, "y": 11.0}}]
@@ -3503,8 +3542,8 @@
         {
           "name": "Penumbrae",
           "itemLevel": 745,
-          "turnIn": {"quest": 70856, "text": "Trade the arcanite at Dodokkuli. For the first weapon take the quest from Lydirceil", "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}},
-          "tip": "Needs the main quest Dawntrail. Save 600 Bicolor Gemstones from the FATEs for the next stage.",
+          "turnIn": {"quest": 70856, "text": "Trade the arcanite at Dodokkuli", "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}},
+          "tip": "Needs the main quest \"Dawntrail\". Save 600 Bicolor Gemstones for the next step.",
           "weapons": {
             "19": [47869, 47890],
             "20": [47870],
@@ -3531,30 +3570,30 @@
           "tasks": [
             {
               "name": "One Last Hurrah",
-              "questStep": 70845,
+              "questToFinish": 70845,
               "count": 1,
-              "once": 70845,
+              "onlyBeforeQuest": 70845,
               "sources": [{"via": "other", "name": "Quest from Expedition messenger", "at": {"name": "Expedition messenger", "zone": "Tuliyollal", "territory": 1185, "map": 855, "x": 17.2, "y": 11.9}}]
             },
             {
               "name": "The Phantom Village",
-              "questStep": 70846,
+              "questToFinish": 70846,
               "count": 1,
-              "once": 70846,
+              "onlyBeforeQuest": 70846,
               "sources": [{"via": "other", "name": "Quest from Ketenramm", "at": {"name": "Ketenramm", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 7.0, "y": 6.9}}]
             },
             {
               "name": "Unfamiliar Territory",
-              "questStep": 70847,
+              "questToFinish": 70847,
               "count": 1,
-              "once": 70847,
+              "onlyBeforeQuest": 70847,
               "sources": [{"via": "other", "name": "Quest from Archive", "at": {"name": "Archive", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.1, "y": 6.5}}]
             },
             {
               "name": "Azurite Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47744,
               "count": 3,
               "sources": [
@@ -3565,9 +3604,9 @@
             },
             {
               "name": "Verdigris Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47745,
               "count": 3,
               "sources": [
@@ -3578,9 +3617,9 @@
             },
             {
               "name": "Malachite Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47746,
               "count": 3,
               "sources": [
@@ -3591,9 +3630,9 @@
             },
             {
               "name": "Realgar Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47747,
               "count": 3,
               "sources": [
@@ -3604,9 +3643,9 @@
             },
             {
               "name": "Caput Mortuum Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47748,
               "count": 3,
               "sources": [
@@ -3623,9 +3662,9 @@
             },
             {
               "name": "Orpiment Demiatma",
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "quest": 70855,
-              "during": 70855,
+              "dropsDuringQuest": 70855,
               "item": 47749,
               "count": 3,
               "sources": [
@@ -3642,14 +3681,14 @@
             },
             {
               "name": "Arcane Artistry",
-              "questStep": 70855,
+              "questToFinish": 70855,
               "count": 1,
-              "once": 70855,
+              "onlyBeforeQuest": 70855,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Arcanite",
-              "during": 70856,
+              "dropsDuringQuest": 70856,
               "item": 47750,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Ermina", "currency": 48, "price": 500, "at": {"name": "Ermina", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.9, "y": 7.3}}]
@@ -3661,10 +3700,10 @@
           "itemLevel": 760,
           "turnIn": {
             "quest": 70918,
-            "text": "Trade the arcanite and the previous weapon at Dodokkuli. For the first weapon take the quest from Lydirceil",
+            "text": "Trade the arcanite and the old weapon at Dodokkuli. Take its materia out first, or it is lost",
             "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
           },
-          "tip": "One of each roulette a day fills the wells in about two weeks, up to three for blue. Abandoning the quest loses all progress. Occult Crescent gives nothing here. A roulette you already did that day gives no first run bonus until the reset. Finish the first weapon on the job you accepted its quest with. Take the materia out of the old weapon first, the trade destroys it.",
+          "tip": "One of each roulette a day takes about two weeks. A roulette you already did today gives no bonus. If you abandon the quest, all progress is lost. Occult Crescent gives nothing here. Finish the first weapon on the job you took its quest with.",
           "weapons": {
             "19": [47006, 47027],
             "20": [47007],
@@ -3691,16 +3730,16 @@
           "tasks": [
             {
               "name": "Rroneek Glue",
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46854,
               "count": 1,
               "sources": [{"via": "gil", "name": "Goplu", "currency": 1, "price": 300000, "at": {"name": "Goplu", "zone": "Tuliyollal", "territory": 1185, "map": 855, "x": 13.2, "y": 12.8}}],
-              "unlock": 70856
+              "soldAfterQuest": 70856
             },
             {
               "name": "Ut'ohmu Siderite",
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46852,
               "count": 1,
@@ -3708,11 +3747,11 @@
                 {"via": "other", "name": "Rral Wuruq", "currency": 26807, "price": 600, "at": {"name": "Rral Wuruq", "zone": "Yak T'el", "territory": 1189, "map": 859, "x": 13.9, "y": 12.8}},
                 {"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}
               ],
-              "unlock": 70856
+              "soldAfterQuest": 70856
             },
             {
               "name": "Synthetic Dark Matter Alpha",
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46855,
               "count": 1,
@@ -3723,7 +3762,7 @@
             },
             {
               "name": "Synthetic Dark Matter Beta",
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46856,
               "count": 1,
@@ -3734,7 +3773,7 @@
             },
             {
               "name": "Synthetic Dark Matter Gamma",
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46857,
               "count": 1,
@@ -3745,17 +3784,17 @@
             },
             {
               "name": "Keeping the Old Ways Alive",
-              "questStep": 70916,
+              "questToFinish": 70916,
               "count": 1,
-              "once": 70916,
+              "onlyBeforeQuest": 70916,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Green aetherwell",
               "counter": "green",
               "manual": true,
-              "during": 70917,
-              "once": 70917,
+              "dropsDuringQuest": 70917,
+              "onlyBeforeQuest": 70917,
               "quest": 70917,
               "count": 10000,
               "sources": [
@@ -3769,8 +3808,8 @@
               "name": "Blue aetherwell",
               "counter": "blue",
               "manual": true,
-              "during": 70917,
-              "once": 70917,
+              "dropsDuringQuest": 70917,
+              "onlyBeforeQuest": 70917,
               "quest": 70917,
               "count": 10000,
               "sources": [
@@ -3784,8 +3823,8 @@
               "name": "Red aetherwell",
               "counter": "red",
               "manual": true,
-              "during": 70917,
-              "once": 70917,
+              "dropsDuringQuest": 70917,
+              "onlyBeforeQuest": 70917,
               "quest": 70917,
               "count": 10000,
               "sources": [
@@ -3799,8 +3838,8 @@
               "name": "Yellow aetherwell",
               "counter": "yellow",
               "manual": true,
-              "during": 70917,
-              "once": 70917,
+              "dropsDuringQuest": 70917,
+              "onlyBeforeQuest": 70917,
               "quest": 70917,
               "count": 10000,
               "sources": [
@@ -3812,14 +3851,14 @@
             },
             {
               "name": "Aether, Aether, Everywhere",
-              "questStep": 70917,
+              "questToFinish": 70917,
               "count": 1,
-              "once": 70917,
+              "onlyBeforeQuest": 70917,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Waxing Arcanite",
-              "during": 70918,
+              "dropsDuringQuest": 70918,
               "item": 46850,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Ermina", "currency": 48, "price": 500, "at": {"name": "Ermina", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.9, "y": 7.3}}]
@@ -3831,7 +3870,7 @@
           "itemLevel": 775,
           "turnIn": {
             "quest": 70992,
-            "text": "Trade the arcanite and the previous weapon at Dodokkuli. For the first weapon take the quest from Lydirceil",
+            "text": "Trade the arcanite and the old weapon at Dodokkuli. Take its materia out first, or it is lost",
             "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
           },
           "weapons": {
@@ -3860,16 +3899,16 @@
           "tasks": [
             {
               "name": "Umbral Clay",
-              "once": 70990,
+              "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50054,
               "count": 1,
               "sources": [{"via": "gil", "name": "Goplu", "currency": 1, "price": 500000, "at": {"name": "Goplu", "zone": "Tuliyollal", "territory": 1185, "map": 855, "x": 13.2, "y": 12.8}}],
-              "unlock": 70918
+              "soldAfterQuest": 70918
             },
             {
               "name": "Aspected Aetheroconductor",
-              "once": 70990,
+              "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50056,
               "count": 1,
@@ -3880,7 +3919,7 @@
             },
             {
               "name": "Aspected Aether Agglomerate",
-              "once": 70990,
+              "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50055,
               "count": 1,
@@ -3891,7 +3930,7 @@
             },
             {
               "name": "Aspected Aetherocatalyst",
-              "once": 70990,
+              "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50057,
               "count": 1,
@@ -3902,16 +3941,16 @@
             },
             {
               "name": "Timeworn Techniques",
-              "questStep": 70990,
+              "questToFinish": 70990,
               "count": 1,
-              "once": 70990,
+              "onlyBeforeQuest": 70990,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Crystal Paste",
-              "during": 70991,
+              "dropsDuringQuest": 70991,
               "counter": "paste",
-              "once": 70991,
+              "onlyBeforeQuest": 70991,
               "quest": 70991,
               "tip": "Handed in as 100, 200, 300 and 600. Do not abandon the quest.",
               "item": 50059,
@@ -3941,14 +3980,14 @@
             },
             {
               "name": "In Pursuit of Perfection",
-              "questStep": 70991,
+              "questToFinish": 70991,
               "count": 1,
-              "once": 70991,
+              "onlyBeforeQuest": 70991,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Waning Arcanite",
-              "during": 70992,
+              "dropsDuringQuest": 70992,
               "item": 50058,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Ermina", "currency": 48, "price": 500, "at": {"name": "Ermina", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.9, "y": 7.3}}]
@@ -3960,10 +3999,10 @@
           "itemLevel": 790,
           "turnIn": {
             "quest": 71040,
-            "text": "Trade the arcanite and the previous weapon at Dodokkuli. For the first weapon take the quest from Lydirceil",
+            "text": "Trade the arcanite and the old weapon at Dodokkuli. Take its materia out first, or it is lost",
             "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
           },
-          "tip": "North Horn is optional, the roulettes alone also work. Farm it until two dispellers are at 100, then finish the last one with its roulette.",
+          "tip": "North Horn is optional, roulettes alone also work. Farm it until two dispellers are at 100, then finish the last one with its roulette.",
           "weapons": {
             "19": [50978, 50999],
             "20": [50979],
@@ -3990,16 +4029,16 @@
           "tasks": [
             {
               "name": "Monarch Whetstone",
-              "once": 71038,
+              "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50970,
               "count": 1,
               "sources": [{"via": "gil", "name": "Goplu", "currency": 1, "price": 500000, "at": {"name": "Goplu", "zone": "Tuliyollal", "territory": 1185, "map": 855, "x": 13.2, "y": 12.8}}],
-              "unlock": 70992
+              "soldAfterQuest": 70992
             },
             {
               "name": "Ancestral Alloy Ingot",
-              "once": 71038,
+              "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50972,
               "count": 1,
@@ -4010,7 +4049,7 @@
             },
             {
               "name": "Ascendant Twine",
-              "once": 71038,
+              "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50971,
               "count": 1,
@@ -4021,7 +4060,7 @@
             },
             {
               "name": "Majestic Polish",
-              "once": 71038,
+              "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50973,
               "count": 1,
@@ -4032,15 +4071,15 @@
             },
             {
               "name": "Under No Illusion",
-              "questStep": 71038,
+              "questToFinish": 71038,
               "count": 1,
-              "once": 71038,
+              "onlyBeforeQuest": 71038,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Phantom Dispeller α",
-              "during": 71039,
-              "once": 71039,
+              "dropsDuringQuest": 71039,
+              "onlyBeforeQuest": 71039,
               "quest": 71039,
               "item": 50974,
               "count": 100,
@@ -4068,8 +4107,8 @@
             },
             {
               "name": "Phantom Dispeller β",
-              "during": 71039,
-              "once": 71039,
+              "dropsDuringQuest": 71039,
+              "onlyBeforeQuest": 71039,
               "quest": 71039,
               "item": 50975,
               "count": 100,
@@ -4093,8 +4132,8 @@
             },
             {
               "name": "Phantom Dispeller γ",
-              "during": 71039,
-              "once": 71039,
+              "dropsDuringQuest": 71039,
+              "onlyBeforeQuest": 71039,
               "quest": 71039,
               "item": 50976,
               "count": 100,
@@ -4122,14 +4161,14 @@
             },
             {
               "name": "Phantoms to Fillet",
-              "questStep": 71039,
+              "questToFinish": 71039,
               "count": 1,
-              "once": 71039,
+              "onlyBeforeQuest": 71039,
               "sources": [{"via": "other", "name": "Quest from Lydirceil", "at": {"name": "Lydirceil", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.6, "y": 7.2}}]
             },
             {
               "name": "Ecliptic Arcanite",
-              "during": 71040,
+              "dropsDuringQuest": 71040,
               "item": 50977,
               "count": 3,
               "sources": [{"via": "tomestones", "name": "Ermina", "currency": 48, "price": 500, "at": {"name": "Ermina", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.9, "y": 7.3}}]
@@ -4141,10 +4180,10 @@
           "itemLevel": 795,
           "turnIn": {
             "quest": 71041,
-            "text": "First weapon: Gerolt, on the job you accepted the quest with. Later ones: free trade at Dodokkuli",
+            "text": "First weapon: Gerolt in the Phantom Village, on the job you took the quest with. Later ones: free trade at Dodokkuli, close to him. Unequip the old weapon and take its materia out first, or the materia is lost",
             "at": {"name": "Dodokkuli", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 6.7, "y": 7.1}
           },
-          "tip": "Take Final Phantasm from Lydirceil first, older clears should not count. Trials and raids must be normal mode. Abandoning loses everything. At hand-in keep the Eclipticum weapon in your bags, not equipped, with its materia removed, and pick two main stats and one small one. Brigid in the Phantom Village can change them later for Ecliptic Arcanite. After the first weapon every Eclipticum upgrades for free.",
+          "tip": "Take the quest \"Final Phantasm\" from Lydirceil first, older clears should not count. Trials and raids must be normal mode. If you abandon it, all progress is lost. You pick two main stats and one small one, and can change them later at Brigid for Ecliptic Arcanite.",
           "weapons": {
             "19": [51000, 51021],
             "20": [51001],
@@ -4171,8 +4210,8 @@
           "tasks": [
             {
               "name": "Overworld memories",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [
                 {"name": "Urqopacha: 5 gold FATEs"},
                 {"name": "Urqopacha: Turali ratel, megamaguey, longjaw, Chirwagur engraver"},
@@ -4201,8 +4240,8 @@
             },
             {
               "name": "Leveling dungeons",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [{"name": "Ihuykatumu", "duty": 826}, {"name": "Worqor Zormor", "duty": 824}, {"name": "The Skydeep Cenote", "duty": 829}, {"name": "Vanguard", "duty": 831}, {"name": "Origenics", "duty": 825}],
               "count": 1,
               "weapon": "Bags",
@@ -4210,8 +4249,8 @@
             },
             {
               "name": "Expert dungeons",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [
                 {"name": "Alexandria", "duty": 827},
                 {"name": "Tender Valley", "duty": 834},
@@ -4228,8 +4267,8 @@
             },
             {
               "name": "Trials",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [
                 {"name": "Worqor Lar Dor", "duty": 832},
                 {"name": "Everkeep", "duty": 995},
@@ -4245,8 +4284,8 @@
             },
             {
               "name": "Alliance raids",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [{"name": "Jeuno: The First Walk", "duty": 1015}, {"name": "San d'Oria: The Second Walk", "duty": 1058}, {"name": "Windurst: The Third Walk", "duty": 1117}],
               "count": 1,
               "weapon": "Bags",
@@ -4254,8 +4293,8 @@
             },
             {
               "name": "The Arcadion",
-              "once": 71041,
-              "during": 71041,
+              "onlyBeforeQuest": 71041,
+              "dropsDuringQuest": 71041,
               "checks": [
                 {"name": "AAC Light-heavyweight M1", "duty": 985},
                 {"name": "AAC Light-heavyweight M2", "duty": 987},
@@ -4302,7 +4341,7 @@
         {
           "id": 611,
           "at": {"name": "The Enmity of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.4, "y": 21.7},
-          "after": {"id": 610, "at": {"name": "The Enemy of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.7, "y": 21.1}, "tip": "Talk to Mianne Thousandmalm at Larkscall to start it."}
+          "startsAfter": {"id": 610, "at": {"name": "The Enemy of My Enemy", "zone": "East Shroud", "territory": 152, "map": 5, "x": 27.7, "y": 21.1}, "tip": "Talk to Mianne Thousandmalm at Larkscall to start it."}
         }
       ],
       "leves": [
@@ -4331,7 +4370,7 @@
         {
           "id": 571,
           "at": {"name": "Breaching South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8},
-          "after": {"id": 570, "at": {"name": "Gauging South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8}}
+          "startsAfter": {"id": 570, "at": {"name": "Gauging South Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 18.7, "y": 21.8}}
         },
         {"id": 424, "at": {"name": "Heroes of the 2nd", "zone": "Southern Thanalan", "territory": 146, "map": 23, "x": 21.2, "y": 16.8}},
         {"id": 633, "at": {"name": "Air Supply", "zone": "North Shroud", "territory": 154, "map": 7, "x": 19.5, "y": 19.2}, "tip": "Only the Airstones and Ixali Swiftbeaks count."}
@@ -4416,7 +4455,7 @@
         {
           "id": 569,
           "at": {"name": "Breaching North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.3},
-          "after": {"id": 568, "at": {"name": "Gauging North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.2}}
+          "startsAfter": {"id": 568, "at": {"name": "Gauging North Tidegate", "zone": "Western La Noscea", "territory": 138, "map": 18, "x": 20.8, "y": 19.2}}
         },
         {"id": 516, "at": {"name": "Black and Nburu", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 15.7, "y": 14.3}},
         {"id": 616, "at": {"name": "Breaking Dawn", "zone": "East Shroud", "territory": 152, "map": 5, "x": 32.5, "y": 14.4}}
@@ -4545,7 +4584,8 @@
     {"territory": 399, "from": 478},
     {"territory": 128, "from": 129},
     {"territory": 1278, "from": 1185, "at": {"name": "Aetherial current", "zone": "Tuliyollal", "territory": 1185, "map": 855, "x": 17.5, "y": 12.2}},
-    {"territory": 1346, "from": 1185, "at": {"name": "Jeffroy", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 4.6, "y": 6.6}}
+    {"territory": 1346, "from": 1185, "at": {"name": "Jeffroy", "zone": "Phantom Village", "territory": 1278, "map": 1025, "x": 4.6, "y": 6.6}},
+    {"territory": 419, "from": 418}
   ],
   "quartermasters": [
     {"name": "Storm quartermaster", "zone": "Limsa Lominsa Upper Decks", "territory": 128, "map": 11, "x": 13.2, "y": 12.8},
@@ -4761,5 +4801,6 @@
     "1071": {"at": {"name": "Gabbro", "zone": "Solution Nine", "territory": 1186, "map": 856, "x": 22.4, "y": 17.1}, "earlierFights": true},
     "1073": {"at": {"name": "Gabbro", "zone": "Solution Nine", "territory": 1186, "map": 856, "x": 22.4, "y": 17.1}, "earlierFights": true},
     "1075": {"at": {"name": "Gabbro", "zone": "Solution Nine", "territory": 1186, "map": 856, "x": 22.4, "y": 17.1}, "earlierFights": true}
-  }
+  },
+  "fateAetherytes": [14, 13, 19, 20, 73, 72, 79, 78, 76, 77, 98, 99, 100, 101, 102, 103, 105, 106, 107, 108, 110, 109, 128, 200, 201, 204, 202, 238, 203, 205, 206, 209, 207, 208, 210, 212, 211, 213, 215, 214]
 }

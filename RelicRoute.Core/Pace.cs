@@ -7,7 +7,6 @@ public sealed class RunTime
     public double Minutes { get; set; }
 }
 
-// What the player really earns and how long their duties take, kept for the last two weeks. Days are DateOnly day numbers.
 public sealed class Pace
 {
     public const int DaysNeeded = 3;

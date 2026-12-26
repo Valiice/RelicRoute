@@ -4,15 +4,14 @@ public sealed record AetherytePoint(uint Id, string Name, uint Territory, float 
 
 public static class TravelMath
 {
-    // Teleporting inside the zone you are in only pays off when it cuts the walk to less than half.
     private const float WorthTeleporting = 0.5f;
 
-    public static AetherytePoint? Nearest(IEnumerable<AetherytePoint> attuned, uint territory, Spot? target)
+    public static AetherytePoint? Nearest(IEnumerable<AetherytePoint> attuned, uint territory, Spot? target, IReadOnlyList<uint> byFates)
     {
-        var inZone = attuned.Where(a => a.Territory == territory);
+        var inZone = attuned.Where(a => a.Territory == territory).ToList();
         return target is { HasCoordinates: true } && target.Territory == territory
             ? inZone.MinBy(a => Distance(a.X, a.Y, target))
-            : inZone.FirstOrDefault();
+            : byFates.Select(id => inZone.Find(a => a.Id == id)).FirstOrDefault(a => a is not null) ?? inZone.FirstOrDefault();
     }
 
     public static bool ShouldTeleportWithinZone(float playerX, float playerY, AetherytePoint aetheryte, Spot target) =>
