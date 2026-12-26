@@ -5,7 +5,7 @@
 [![GitHub License](https://img.shields.io/github/license/Valiice/RelicRoute?style=flat-square&color=orange)](LICENSE.md)
 [![GitHub Issues](https://img.shields.io/github/issues/Valiice/RelicRoute?style=flat-square)](https://github.com/Valiice/RelicRoute/issues)
 [![Download Latest Zip](https://img.shields.io/badge/Download-Latest%20Zip-blue?style=flat-square)](https://github.com/Valiice/RelicRoute/releases/latest/download/RelicRoute.zip)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/bvsj3ZDWpF)
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/hugEwtvCGM)
 
 Make any relic weapon without keeping the wiki open.
 
@@ -13,7 +13,7 @@ Pick a relic and a job. RelicRoute looks at what you already own and shows your 
 
 It covers the Zodiac, Anima, Eureka, Resistance, Manderville and Phantom weapons.
 
-**RelicRoute is in beta.** If RelicRoute and your quest journal disagree, trust the journal and please tell me on [Discord](https://discord.gg/bvsj3ZDWpF).
+**RelicRoute is in beta.** If RelicRoute and your quest journal disagree, trust the journal and please tell me on [Discord](https://discord.gg/hugEwtvCGM).
 
 ## Installation
 
@@ -81,7 +81,7 @@ From then on, one click on the link in chat takes you to the FATE, even on anoth
 
 ## Help and support
 
-Questions, bug reports and ideas are welcome on Discord: [join Vali's Plugins](https://discord.gg/bvsj3ZDWpF).
+Questions, bug reports and ideas are welcome on Discord: [join Vali's Plugins](https://discord.gg/hugEwtvCGM).
 
 The plugin is free and stays free. If you want to say thanks, you can [buy me a coffee on Ko-fi](https://ko-fi.com/valiice). A donation is only a thank-you and buys nothing extra.
 

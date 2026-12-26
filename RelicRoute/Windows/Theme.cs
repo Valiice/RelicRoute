@@ -25,7 +25,7 @@ internal static class Theme
     public static readonly Vector4 Blue = new(0.48f, 0.68f, 0.98f, 1f);
     public static readonly Vector4 Green = new(0.42f, 0.83f, 0.56f, 1f);
 
-    public const string DiscordLink = "https://discord.gg/bvsj3ZDWpF";
+    public const string DiscordLink = "https://discord.gg/hugEwtvCGM";
     public static readonly Vector4 Discord = new(0.345f, 0.396f, 0.949f, 1f);
 
     public const float PanelPadding = 12;
