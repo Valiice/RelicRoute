@@ -75,6 +75,10 @@ internal sealed class Tracker : IDisposable
 
     public bool NeedsEquip { get; private set; }
 
+    // Paladins do some books with the shield, so the book decides which piece has to be worn.
+    public uint CurrentWeapon => this.OwnBook is { Weapon: not 0 } book ? book.Weapon
+        : this.Owned >= 0 ? this.Relic.Stages[this.Owned].Weapons[this.Job][0] : 0;
+
     public SonarLink Sonar { get; } = new();
 
     public Pace Pace => this.Progress.Pace;
@@ -185,12 +189,11 @@ internal sealed class Tracker : IDisposable
         Services.ClientState.Login -= this.OnLogin;
     }
 
-    // Paladins do some books with the shield, so the book decides which piece has to be worn.
     private bool IsWeaponMissing() =>
         this.Plans.Count > 0
         && this.Plans[0].Tasks.Any(t => t is { Done: false, Task.Equip: true })
         && this.Owned >= 0
-        && !GameState.IsEquipped(this.OwnBook is { Weapon: not 0 } book ? book.Weapon : this.Relic.Stages[this.Owned].Weapons[this.Job][0]);
+        && !GameState.IsEquipped(this.CurrentWeapon);
 
     // A previewed book has no weapon and shows for every Zodiac job.
     private static bool IsFor(ActiveBook book, Relic relic, uint job) =>

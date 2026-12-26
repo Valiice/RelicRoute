@@ -72,8 +72,11 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
     public TimeRow? RouteTime { get; private set; }
 
+    public string? MissingWeapon { get; private set; }
+
     public void Rebuild()
     {
+        this.MissingWeapon = tracker.NeedsEquip ? $"Equip {this.Info(tracker.CurrentWeapon).Name}" : null;
         this.StepTime = this.DescribeTime(tracker.Plans.Take(1).ToList());
         this.RouteTime = this.DescribeTime(tracker.Plans);
         this.Stages = tracker.Plans.Select(this.Describe).ToList();
@@ -194,14 +197,24 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
     private StageRow Describe(StagePlan plan)
     {
-        var rows = plan.Tasks.Select(this.Describe).ToList();
+        var weapon = this.WeaponBefore(plan);
+        var rows = plan.Tasks.Select(t => this.Describe(t, weapon)).ToList();
         return new StageRow(plan, $"{plan.Stage.Name}, item level {plan.Stage.ItemLevel}", rows.Where(r => !r.Plan.Done).ToList(), rows.Where(r => r.Plan.Done).ToList());
     }
 
-    private TaskRow Describe(TaskPlan plan)
+    // A step is done with the weapon from the step before it.
+    private string WeaponBefore(StagePlan plan)
     {
-        var weapon = plan.Task.WeaponAdvice(plan.Source);
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), this.Note(s))).ToList();
+        if (plan.Index == 0)
+            return "Weapon";
+        var weapon = plan.Index == tracker.Owned + 1 ? tracker.CurrentWeapon : tracker.Relic.Stages[plan.Index - 1].Weapons[tracker.Job][0];
+        return this.Info(weapon).Name;
+    }
+
+    private TaskRow Describe(TaskPlan plan, string weaponName)
+    {
+        var weapon = plan.Task.WeaponAdvice(plan.Source, weaponName);
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
         var quest = plan.Task.QuestStep == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
@@ -239,8 +252,8 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         }
     }
 
-    private static string OwnAdvice(RelicTask task, Source source, string? shown) =>
-        task.WeaponAdvice(source) is { } advice && shown?.Contains(advice, StringComparison.Ordinal) != true ? $". {advice}" : string.Empty;
+    private static string OwnAdvice(RelicTask task, Source source, string? shown, string weaponName) =>
+        task.WeaponAdvice(source, weaponName) is { } advice && shown?.Contains(advice, StringComparison.Ordinal) != true ? $". {advice}" : string.Empty;
 
     private string? DescribeLock(RelicTask task, Source source)
     {

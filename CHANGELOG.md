@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 (2026-12-26)
+- Improved: Steps now name the exact weapon to equip, like "Equip Cronus", and show which weapon you are working towards.
+- Improved: Clearer notes on which weapon to wear for the Anima steps and the first Zodiac step.
+
 ## 1.0.5 (2026-12-26)
 - New: If a duty for your current step is still locked, you see which quest opens it, how many quests are left and where the next one starts.
 - New: Relic quests, like the Hildibrand ones for Manderville, show how many quests come before them and which one is next.

@@ -115,7 +115,7 @@ public sealed record RelicTask(string Name)
     public IReadOnlyList<Source> Sources { get; init; } = [];
 
     // How to bring the weapon when using this source, or for the checklist when there is none.
-    public string? WeaponAdvice(Source? source)
+    public string? WeaponAdvice(Source? source, string weapon = "Weapon")
     {
         // A book is bought, but its checklist still has to be done with the weapon.
         if (this.Checks.Count > 0)
@@ -124,8 +124,8 @@ public sealed record RelicTask(string Name)
             return null;
         var rule = this.Weapon switch
         {
-            WeaponRule.Equipped => $"Weapon equipped {this.WeaponNote ?? "when the last boss dies"}.",
-            WeaponRule.Bags => $"Weapon can stay in your bags{(this.WeaponNote is null ? string.Empty : $", {this.WeaponNote}")}.",
+            WeaponRule.Equipped => $"{weapon} equipped {this.WeaponNote ?? "when the last boss dies"}.",
+            WeaponRule.Bags => $"{weapon} can stay in your bags{(this.WeaponNote is null ? string.Empty : $", {this.WeaponNote}")}.",
             WeaponRule.NotNeeded => $"Weapon not needed, {this.WeaponNote ?? "any job works"}.",
             _ => null,
         };

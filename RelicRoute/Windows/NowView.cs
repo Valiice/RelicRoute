@@ -42,9 +42,11 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         using var panel = new Theme.Panel(stage.Open.Count == 0 ? Theme.Green : Theme.Amber, Theme.Track, width);
         widgets.WeaponIcon(stage.Plan.Stage);
         ImGui.SameLine();
+        ImGui.TextColored(Theme.Muted, "Next weapon:");
+        ImGui.SameLine();
         ImGui.TextColored(Theme.Bright, stage.Title);
-        if (tracker.NeedsEquip)
-            Theme.Pill("weapon not equipped", Theme.Red, "Progress for this step only counts with the current relic equipped.");
+        if (texts.MissingWeapon is { } missing)
+            Theme.Pill(missing, Theme.Red, "Progress for this step only counts with the weapon you are upgrading equipped.");
         if (tracker.Owned < 0)
             Widgets.Wrapped("Already further? Click the weapon you have in the row of steps above.", Theme.Blue);
         if (stage.Plan.Stage.Tip is { } tip)

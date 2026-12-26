@@ -28,6 +28,7 @@ internal sealed class DevTools(
         density = AnimaGlass.Density,
         quests = tracker.Snapshot.Quests.Select(q => $"{q.Key} step {q.Value.Step} {Convert.ToHexString(q.Value.Variables)}"),
         needsEquip = tracker.NeedsEquip,
+        missingWeapon = texts.MissingWeapon,
         refreshMs = this.TimeRefresh(),
         lifestreamBusy = travel.IsBusy(),
         sonar = $"{tracker.Sonar.State} {string.Join(", ", tracker.Sonar.Missing)}",

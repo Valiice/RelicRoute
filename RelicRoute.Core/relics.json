@@ -61,7 +61,7 @@
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -106,7 +106,7 @@
               "sources": [{"via": "other", "name": "Zahar'ak, Southern Thanalan", "at": {"name": "Southern Thanalan", "zone": "Southern Thanalan", "territory": 146, "map": 23}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -151,7 +151,7 @@
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -196,7 +196,7 @@
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -241,7 +241,7 @@
               "sources": [{"via": "other", "name": "U'Ghamaro Mines, Outer La Noscea", "at": {"name": "Outer La Noscea", "zone": "Outer La Noscea", "territory": 180, "map": 30}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -286,7 +286,7 @@
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -331,7 +331,7 @@
               "sources": [{"via": "other", "name": "Natalan, Coerthas Central Highlands", "at": {"name": "Coerthas Central Highlands", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -376,7 +376,7 @@
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -421,7 +421,7 @@
               "sources": [{"via": "other", "name": "Sapsa Spawning Grounds, Western La Noscea", "at": {"name": "Western La Noscea", "zone": "Western La Noscea", "territory": 138, "map": 18}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -466,7 +466,7 @@
               "sources": [{"via": "other", "name": "Sylphlands, East Shroud", "at": {"name": "East Shroud", "zone": "East Shroud", "territory": 152, "map": 5}}],
               "weapon": "Equipped",
               "ownJob": true,
-              "weaponNote": "for the beastmen and the Hydra. The other fights only need the right job",
+              "weaponNote": "for the beastmen and the Hydra. That is the unfinished weapon Gerolt gives you. The other fights only need the right job",
               "unsync": true
             },
             {
@@ -1502,7 +1502,7 @@
           "itemLevel": 200,
           "turnIn": {
             "quest": 67749,
-            "text": "Talk to Ardashir between the sets. Wear the weapon the whole time, except for the last talk in Azys Lla. Then keep it in your bags",
+            "text": "Talk to Ardashir between the sets. Wear the Animated weapon the whole time, except for the last talk in Azys Lla. Then keep it in your bags",
             "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
           },
           "tip": "Must be done in order with the Animated weapon equipped. Talk to Ardashir after dungeons 3, 6 and 10. He waits in Southern Thanalan, the South Shroud, the Pillars and then Azys Lla.",
@@ -1904,7 +1904,7 @@
           "itemLevel": 270,
           "turnIn": {
             "quest": 67932,
-            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. Wear the weapon to accept the quest and for density. Keep it in your bags for the first visit to the Verification Node and for the hand-in",
+            "text": "Hand the Newborn Soulstone to Gerolt in Azys Lla. Wear the Sharpened weapon to accept the quest and for density. Keep it in your bags for the first visit to the Verification Node and for the hand-in",
             "at": {"name": "Gerolt", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.4, "y": 11.6}
           },
           "tip": "Order: the three dungeons, their items to Gerolt, the Processing Node, then the Verification Node. From there the pneumite and the density can be done at the same time, then the node again. For density the Sharpened weapon must be equipped when the last boss dies.",
@@ -2046,10 +2046,10 @@
           "itemLevel": 275,
           "turnIn": {
             "quest": 67940,
-            "text": "Return to Ardashir. Wear the weapon until you talked to Ardashir after the trials. Then keep it in your bags to hand in the ink",
+            "text": "Return to Ardashir. Wear the Complete weapon to accept the quest, for all trials and until you talked to Ardashir after them. Then keep it in your bags to hand in the ink. That gives you the Lux weapon",
             "at": {"name": "Ardashir", "zone": "Azys Lla", "territory": 402, "map": 216, "x": 7.5, "y": 11.6}
           },
-          "tip": "The last three need the Warring Triad quests, starting with Gods of Eld. Groups: first three, next four, next two, last three. Order inside a group is free. Wear the weapon when you talk to Ardashir after the trials.",
+          "tip": "The last three need the Warring Triad quests, starting with Gods of Eld. Groups: first three, next four, next two, last three. Order inside a group is free.",
           "weapons": {"19": [16050, 16063], "20": [16051], "21": [16052], "22": [16053], "23": [16054], "24": [16058], "25": [16059], "27": [16060], "28": [16061], "30": [16055], "31": [16057], "32": [16056], "33": [16062]},
           "tasks": [
             {

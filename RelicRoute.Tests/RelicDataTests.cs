@@ -39,6 +39,13 @@ public class RelicDataTests
     }
 
     [Fact]
+    public void TrialsForLuxNameTheWeaponToWear()
+    {
+        var trials = Data.Relics.First(r => r.Id == "anima").Stages.First(s => s.Name == "Lux").Tasks.First(t => t.Checks.Count > 0);
+        Assert.StartsWith("Cronus equipped when the last boss dies.", trials.WeaponAdvice(null, "Cronus"), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void OnlyDutiesMentionSync()
     {
         var task = new RelicTask("Light") { Weapon = WeaponRule.NotNeeded, Unsync = true };
