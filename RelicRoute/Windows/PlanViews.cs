@@ -63,6 +63,8 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
             using var id = ImRaii.PushId(stage.Title);
             using var panel = new Theme.Panel(stage.Open.Count == 0 ? Theme.Green : Theme.Blue, Theme.Track, width);
             this.DrawStepBox(stage.Plan.Index);
+            widgets.WeaponIcon(stage.Plan.Stage);
+            ImGui.SameLine();
             ImGui.TextColored(Theme.Bright, stage.Title);
             foreach (var row in stage.Open)
             {
@@ -85,6 +87,8 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         {
             using var id = ImRaii.PushId(i);
             this.DrawStepBox(i);
+            widgets.WeaponIcon(tracker.Relic.Stages[i]);
+            ImGui.SameLine();
             ImGui.TextColored(Theme.Green, tracker.Relic.Stages[i].Name);
         }
     }

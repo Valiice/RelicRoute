@@ -12,6 +12,8 @@ namespace RelicRoute.Windows;
 internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, Texts texts)
 {
     private const float TooltipWidth = 320;
+    private const float WeaponPictureSize = 40;
+    private const uint JobIcons = 62100;
     private static readonly TimeSpan DescribeInterval = TimeSpan.FromSeconds(1);
     private static readonly string Map = FontAwesomeIcon.MapMarkerAlt.ToIconString();
     private static readonly string Door = FontAwesomeIcon.DoorOpen.ToIconString();
@@ -131,11 +133,39 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
             tracker.SetTick(plan.Key, !ticked);
     }
 
-    private void ItemIcon(uint item)
+    public static void JobIcon(uint job, float size) => Icon(JobIcons + job, size);
+
+    public void RelicIcon(Relic relic, uint job)
     {
-        var size = new Vector2(ImGui.GetTextLineHeight());
-        ImGui.Image(Services.TextureProvider.GetFromGameIcon(new GameIconLookup(texts.Icon(item))).GetWrapOrEmpty().Handle, size);
+        var weapons = relic.Stages[^1].Weapons;
+        this.ItemIcon((weapons.TryGetValue(job, out var own) ? own : weapons.Values.First())[0]);
     }
+
+    public void WeaponIcon(Stage stage)
+    {
+        var weapon = this.Weapon(stage);
+        this.ItemIcon(weapon);
+        if (ImGui.IsItemHovered())
+            ImGui.SetTooltip(texts.Info(weapon).Name);
+    }
+
+    public void WeaponTooltip(Stage stage, string hint)
+    {
+        var weapon = this.Weapon(stage);
+        using var tooltip = ImRaii.Tooltip();
+        Icon(texts.Icon(weapon), WeaponPictureSize * ImGuiHelpers.GlobalScale);
+        ImGui.SameLine();
+        ImGui.TextColored(Theme.Bright, texts.Info(weapon).Name);
+        ImGui.TextColored(Theme.Muted, hint);
+    }
+
+    // Paladins have a sword and a shield, the sword comes first.
+    private uint Weapon(Stage stage) => stage.Weapons[tracker.Job][0];
+
+    private void ItemIcon(uint item) => Icon(texts.Icon(item), ImGui.GetTextLineHeight());
+
+    private static void Icon(uint icon, float size) =>
+        ImGui.Image(Services.TextureProvider.GetFromGameIcon(new GameIconLookup(icon)).GetWrapOrEmpty().Handle, new Vector2(size));
 
     public void TravelButton(Spot spot, string id)
     {

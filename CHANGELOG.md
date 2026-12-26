@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+- New: Icons for jobs and relic weapons.
+- Improved: Jobs are sorted by role.
+- Improved: The chat message for relic progress is easier to read.
+
 ## 1.0.2 (2026-12-26)
 - New: The leves in Zodiac books show which Grand Company they belong to. You can take them from any company, not only your own.
 - Improved: Duties that give the same amount are now one line under "Other ways". Click it to see them all.

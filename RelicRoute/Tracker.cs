@@ -1,5 +1,6 @@
 using Dalamud.Game.Chat;
 using Dalamud.Game.DutyState;
+using Dalamud.Game.Text.SeStringHandling;
 using RelicRoute.Core;
 
 namespace RelicRoute;
@@ -13,6 +14,8 @@ internal sealed class Tracker : IDisposable
     private const int AetherwellSize = 10000;
     private const string PhantomId = "phantom";
     private const string Density = "density";
+    private const ushort GainColour = 45;
+    private const ushort TotalColour = 500;
     private static readonly string[] Aetherwells = ["green", "red", "blue", "yellow"];
     private static readonly TimeSpan WeaponUpdateDelay = TimeSpan.FromSeconds(1);
 
@@ -433,12 +436,23 @@ internal sealed class Tracker : IDisposable
         if (Diagnostics.Enabled)
             Diagnostics.Event($"{gain.Counter} +{gain.Amount}, weapon value {GameState.WeaponValue(weapons[0])}, glass {AnimaGlass.Density}, anima quest {GameState.AnimaQuestState()}, now {task?.Have} of {task?.Need}");
         if (task is not null)
-        {
-            var runs = task.Runs(new Source(string.Empty, string.Empty) { Yield = gain.Amount });
-            Services.ChatGui.Print($"{task.Task.Name} +{gain.Amount}: {task.Have:N0} of {task.Need:N0}, {runs} more like this.", "RelicRoute");
-        }
+            PrintGain(task, gain.Amount);
 
         this.Refresh();
+    }
+
+    public static void PrintGain(TaskPlan task, int amount)
+    {
+        var runs = task.Runs(new Source(string.Empty, string.Empty) { Yield = amount });
+        Services.ChatGui.Print(
+            new SeStringBuilder()
+                .AddText($"{task.Task.Name} ")
+                .AddUiForeground($"+{amount}", GainColour)
+                .AddText("  |  ")
+                .AddUiForeground($"{task.Have:N0} / {task.Need:N0}", TotalColour)
+                .AddText(task.Done ? "  |  done" : $"  |  {runs:N0} more like this")
+                .Build(),
+            "RelicRoute");
     }
 
     private void OnAether(int well, int amount)

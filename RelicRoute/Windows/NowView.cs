@@ -40,6 +40,8 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
     private void DrawHeading(StageRow stage, float width)
     {
         using var panel = new Theme.Panel(stage.Open.Count == 0 ? Theme.Green : Theme.Amber, Theme.Track, width);
+        widgets.WeaponIcon(stage.Plan.Stage);
+        ImGui.SameLine();
         ImGui.TextColored(Theme.Bright, stage.Title);
         if (tracker.NeedsEquip)
             Theme.Pill("weapon not equipped", Theme.Red, "Progress for this step only counts with the current relic equipped.");

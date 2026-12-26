@@ -16,11 +16,13 @@ internal enum View
     Route,
 }
 
+internal sealed record JobRow(uint Id, string Role);
+
 internal sealed class MainWindow : Window
 {
-    private const float RelicComboWidth = 170;
+    private const float RelicComboWidth = 160;
     private const float JobComboWidth = 130;
-    private const float RouteComboWidth = 144;
+    private const float RouteComboWidth = 134;
     private const string BetaHint = "RelicRoute is in beta and still needs testing.\nFound a problem or a wrong number? Tell us on Discord.\nClick to join.";
     private static readonly WindowSizeConstraints Resizable = new() { MinimumSize = new Vector2(504, 320), MaximumSize = new Vector2(float.MaxValue) };
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
@@ -42,6 +44,8 @@ internal sealed class MainWindow : Window
     private readonly NowView nowView;
     private readonly PlanViews planViews;
     private readonly Dictionary<uint, string> jobs;
+    private readonly IReadOnlyList<JobRow> jobList;
+    private readonly Widgets widgets;
     private DateTime nextRefresh;
     private bool showSettings;
     private bool collapsed;
@@ -56,10 +60,15 @@ internal sealed class MainWindow : Window
         this.fates = fates;
         this.texts = texts;
         this.tracker.Refreshed += this.OnRefreshed;
-        var widgets = new Widgets(travel, tracker, fates, texts);
-        this.nowView = new NowView(tracker, fates, texts, widgets);
-        this.planViews = new PlanViews(tracker, texts, widgets);
-        this.jobs = Services.DataManager.GetExcelSheet<ClassJob>().ToDictionary(j => j.RowId, j => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(j.Name.ExtractText()));
+        this.widgets = new Widgets(travel, tracker, fates, texts);
+        this.nowView = new NowView(tracker, fates, texts, this.widgets);
+        this.planViews = new PlanViews(tracker, texts, this.widgets);
+        var sheet = Services.DataManager.GetExcelSheet<ClassJob>();
+        this.jobs = sheet.ToDictionary(j => j.RowId, j => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(j.Name.ExtractText()));
+        this.jobList = sheet.Where(j => data.Relics.Any(r => r.Stages[0].Weapons.ContainsKey(j.RowId)))
+            .OrderBy(j => j.UIPriority)
+            .Select(j => new JobRow(j.RowId, RoleName(j.JobType)))
+            .ToList();
     }
 
     public View View { get; set; }
@@ -167,6 +176,8 @@ internal sealed class MainWindow : Window
             {
                 foreach (var relic in this.data.Relics)
                 {
+                    this.widgets.RelicIcon(relic, this.tracker.Job);
+                    ImGui.SameLine();
                     if (ImGui.Selectable(relic.Name, relic == this.tracker.Relic))
                         this.tracker.Select(relic.Id, this.tracker.Job);
                     if (ImGui.IsItemHovered())
@@ -176,17 +187,13 @@ internal sealed class MainWindow : Window
         }
 
         ImGui.SameLine();
+        Widgets.JobIcon(this.tracker.Job, ImGui.GetFrameHeight());
+        ImGui.SameLine();
         ImGui.SetNextItemWidth(JobComboWidth * scale);
-        using (var combo = ImRaii.Combo("##job", this.jobs[this.tracker.Job]))
+        using (var combo = ImRaii.Combo("##job", this.jobs[this.tracker.Job], ImGuiComboFlags.HeightLargest))
         {
             if (combo)
-            {
-                foreach (var job in this.tracker.Relic.Stages[0].Weapons.Keys)
-                {
-                    if (ImGui.Selectable(this.jobs[job], job == this.tracker.Job))
-                        this.tracker.Select(this.tracker.Relic.Id, job);
-                }
-            }
+                this.DrawJobs();
         }
 
         ImGui.SameLine();
@@ -200,6 +207,32 @@ internal sealed class MainWindow : Window
                 this.tracker.SetRoute(via);
         }
     }
+
+    private void DrawJobs()
+    {
+        var shown = string.Empty;
+        foreach (var (job, role) in this.jobList)
+        {
+            if (!this.tracker.Relic.Stages[0].Weapons.ContainsKey(job))
+                continue;
+            if (role != shown)
+                ImGui.TextColored(Theme.Muted, role);
+            shown = role;
+            Widgets.JobIcon(job, ImGui.GetTextLineHeight());
+            ImGui.SameLine();
+            if (ImGui.Selectable(this.jobs[job], job == this.tracker.Job))
+                this.tracker.Select(this.tracker.Relic.Id, job);
+        }
+    }
+
+    private static string RoleName(byte type) => type switch
+    {
+        1 => "Tanks",
+        2 or 6 => "Healers",
+        3 => "Melee",
+        4 => "Ranged",
+        _ => "Casters",
+    };
 
     private string RouteName()
     {
@@ -218,7 +251,8 @@ internal sealed class MainWindow : Window
         var x = 0f;
         for (var i = 0; i < this.tracker.Relic.Stages.Count; i++)
         {
-            var name = this.tracker.Relic.Stages[i].Name;
+            var stage = this.tracker.Relic.Stages[i];
+            var name = stage.Name;
             var size = Theme.PillWidth(name);
             if (i > 0 && x + size <= width)
                 ImGui.SameLine();
@@ -227,7 +261,9 @@ internal sealed class MainWindow : Window
             x += size + spacing;
 
             var color = i <= this.tracker.Owned ? Theme.Green : i == this.tracker.Owned + 1 ? Theme.Amber : Theme.Muted;
-            Theme.Pill(name, color, "Click if you already have this one, for example on a retainer. Right-click to undo.");
+            Theme.Pill(name, color);
+            if (ImGui.IsItemHovered())
+                this.widgets.WeaponTooltip(stage, "Click if you already have this one, for example on a retainer. Right-click to undo.");
             if (ImGui.IsItemClicked())
                 this.tracker.SetOwned(i);
             if (ImGui.IsItemClicked(ImGuiMouseButton.Right))

@@ -62,6 +62,7 @@ internal sealed class DevTools(
         gaps.AddRange(tasks.SelectMany(t => new[] { t.Quest, t.Once, t.After, t.Unlock, t.During, t.QuestStep }).Where(q => q != 0).Distinct()
             .Where(q => Texts.QuestName(q).Length == 0).Select(q => $"quest {q}"));
         var names = Services.DataManager.GetExcelSheet<Fate>();
+        gaps.AddRange(data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).Where(w => texts.Icon(w) == 0).Select(w => $"weapon {w}"));
         gaps.AddRange(data.Fates.Where(f => names.GetRowOrDefault(f.Id)?.Name.ExtractText() != f.At.Name).Select(f => $"fate {f.Id} {f.At.Name}"));
         return gaps;
     }
@@ -78,6 +79,12 @@ internal sealed class DevTools(
             ["discord-reset"] = () => config.DiscordNoticeDismissed = false,
             ["trace-on"] = () => Diagnostics.Enabled = true,
             ["trace-off"] = () => Diagnostics.Enabled = false,
+            ["gain-sample"] = () =>
+            {
+                var density = data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).First(t => t.Counter == "density");
+                Tracker.PrintGain(new TaskPlan(density, string.Empty, density.Count, 580, [], 0), 16);
+                Tracker.PrintGain(new TaskPlan(density, string.Empty, density.Count, density.Count, [], 0), 16);
+            },
             ["gain-light"] = () => tracker.SimulateGain(4652),
             ["relay"] = () => PrintRelay(data.Books[0].Fates[1].At),
             ["relay-away"] = () => PrintRelay(data.Books[0].Fates[1].At, "Shiva"),
