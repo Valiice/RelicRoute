@@ -154,6 +154,9 @@ public sealed record Source(string Via, string Name)
 
     public double Yield { get; init; }
 
+    // What the currency really buys when the item itself comes from a trade.
+    public Trade? Trade { get; init; }
+
     // The amount differs per run, so the yield is an average.
     public bool Average { get; init; }
 
@@ -173,6 +176,13 @@ public sealed record Source(string Via, string Name)
 
     public IReadOnlyList<FateSpot> Fates { get; init; } = [];
 }
+
+public sealed record Trade(string From, Spot At, IReadOnlyList<TradeItem> Items)
+{
+    public bool OneAtATime { get; init; }
+}
+
+public sealed record TradeItem(string Name, uint Item, int Each, int Price);
 
 public sealed record Spot(string Name, string Zone, uint Territory, uint Map, float X, float Y)
 {

@@ -71,8 +71,19 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
                 using var task = ImRaii.PushId(row.Plan.Key);
                 widgets.Item(row.Plan, row.Title, Theme.Bright);
                 Widgets.RightAligned(row.Amount, Theme.Muted, width);
+                if (row.Stored is not null)
+                    Widgets.Wrapped(row.Stored, Theme.Amber);
                 if (row.Best is not null)
                     widgets.SourceLine(row.Best, Theme.Muted);
+            }
+
+            foreach (var row in stage.Done)
+            {
+                using var task = ImRaii.PushId(row.Plan.Key);
+                widgets.Item(row.Plan, row.Title, Theme.Green);
+                Widgets.RightAligned(row.Amount.Length > 0 ? row.Amount : "done", Theme.Green, width);
+                if (row.Stored is not null)
+                    Widgets.Wrapped(row.Stored, Theme.Amber);
             }
         }
     }
@@ -104,7 +115,7 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(held ? "RelicRoute sees this weapon, or a later one, in your bags." : "Tick this if you already have this weapon. That also ticks the steps before it.");
+            ImGui.SetTooltip(held ? "RelicRoute sees this weapon, or a later one, in your bags, saddlebag or on a retainer." : "Tick this if you already have this weapon. That also ticks the steps before it.");
         ImGui.SameLine();
     }
 
@@ -114,7 +125,7 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         widgets.Item(row.Purchase.Task, row.Title, Theme.Bright);
         var color = row.Purchase.Affordable > 0 ? Theme.Green : Theme.Amber;
         Widgets.RightAligned(row.Verdict, color, width);
-        if (row.Purchase.Source.At is { } spot)
+        if (row.Purchase.Task.Place(row.Purchase.Source) is { } spot)
         {
             widgets.TravelButton(spot, "buy");
             ImGui.SameLine();

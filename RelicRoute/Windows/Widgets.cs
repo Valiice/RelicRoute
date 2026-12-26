@@ -223,7 +223,7 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
             DutyButton(row.Source.Duty, "duty");
             ImGui.SameLine();
         }
-        else if (row.Source.At is { } spot)
+        else if (row.At is { } spot)
         {
             this.TravelButton(spot, "travel");
             ImGui.SameLine();

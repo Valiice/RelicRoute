@@ -123,10 +123,14 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             ImGui.TextColored(Theme.Muted, row.AskedBy);
         if (row.Locked is not null)
             Widgets.Wrapped(row.Locked, Theme.Amber);
+        if (row.Stored is not null)
+            Widgets.Wrapped(row.Stored, Theme.Amber);
         if (row.Weapon is not null)
             Widgets.Wrapped(row.Weapon, !row.Plan.Task.Equip ? Theme.Green : tracker.NeedsEquip ? Theme.Red : Theme.Amber);
         if (row.Best is not null)
             widgets.SourceLine(row.Best, Theme.Bright);
+        if (row.Best?.Hint is { } hint)
+            Widgets.Wrapped(hint, Theme.Muted);
         foreach (var fate in row.Best?.Source.Fates ?? [])
         {
             using var fateId = ImRaii.PushId(fate.Id);
@@ -331,7 +335,16 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         if (stage.Done.Count == 0)
             return;
         using var panel = new Theme.Panel(Theme.Green, Theme.Track, width);
-        using var node = ImRaii.TreeNode("Done or in your bags", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        foreach (var row in stage.Done)
+        {
+            if (row.Stored is null)
+                continue;
+            ImGui.TextColored(Theme.Bright, row.Title);
+            ImGui.SameLine();
+            Widgets.Wrapped(row.Stored, Theme.Amber);
+        }
+
+        using var node = ImRaii.TreeNode("Done or already yours", ImGuiTreeNodeFlags.NoTreePushOnOpen);
         if (!node)
             return;
         foreach (var row in stage.Done)

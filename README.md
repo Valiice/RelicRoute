@@ -46,7 +46,7 @@ Good to know:
 - "Other ways" lists the other places to get something. Click "Use" to switch to one.
 - RelicRoute ticks off what you already have or did. That includes most things from before you installed it, such as finished quests, the duties of the relic quest you are on and finished Zodiac books. If something is missing, tick it yourself.
 - For the Complete Anima weapon you see the exact aetheric density out of 2,000 while you are on that quest.
-- If the weapon is on a retainer, RelicRoute may not know how far you are. Click the weapon's name in the row of steps, or tick the step under Whole route.
+- Items and weapons on your retainers and in your saddlebag count too, and RelicRoute tells you where they are. The game only knows what was there the last time you opened them, so open each one once if something is missing.
 - For the Trials of the Braves, the Now tab lists what is left in your current book: FATEs, dungeons, leves and enemies, with where to find them. It also says when a FATE only starts after another one, or when you have to talk to someone first.
 - Drag an edge or corner to resize the window. It remembers its size.
 - Double-click the top of the window to make it small.

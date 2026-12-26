@@ -699,6 +699,7 @@
                   "price": 75,
                   "yield": 5,
                   "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7},
+                  "trade": {"from": "Auriana", "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}, "oneAtATime": true, "items": [{"name": "Mysterious Map", "item": 7884, "each": 1, "price": 75}]},
                   "note": "5 alexandrite per map, one map at a time. Needs Decipher and Dig from Treasures and Tribulations"
                 },
                 {"via": "seals", "name": "Hunt billmaster", "currency": 27, "price": 50, "at": {"name": "Hunt billmaster", "zone": "Limsa Lominsa Upper Decks", "territory": 128, "map": 11, "x": 13.2, "y": 12.5}},
@@ -1713,10 +1714,38 @@
                   "price": 225,
                   "yield": 2,
                   "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
-                  "note": "Buy the ink and mist from Hismena in Idyllshire"
+                  "trade": {
+                    "from": "Hismena in Idyllshire",
+                    "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3},
+                    "items": [{"name": "Superior Enchanted Ink", "item": 7885, "each": 5, "price": 25}, {"name": "Thavnairian Mist", "item": 6268, "each": 5, "price": 20}]
+                  }
                 },
-                {"via": "other", "name": "5 Blue Crafters' Scrip Tokens at Ulan", "currency": 33913, "price": 125, "yield": 2, "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7}},
-                {"via": "other", "name": "5 Blue Gatherers' Scrip Tokens at Ulan", "currency": 33914, "price": 125, "yield": 2, "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7}},
+                {
+                  "via": "other",
+                  "name": "5 Blue Crafters' Scrip Tokens at Ulan",
+                  "currency": 33913,
+                  "price": 125,
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "trade": {
+                    "from": "a Scrip Exchange",
+                    "at": {"name": "Scrip Exchange", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.7, "y": 7.1},
+                    "items": [{"name": "Blue Crafters' Scrip Token", "item": 12839, "each": 5, "price": 25}]
+                  }
+                },
+                {
+                  "via": "other",
+                  "name": "5 Blue Gatherers' Scrip Tokens at Ulan",
+                  "currency": 33914,
+                  "price": 125,
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "trade": {
+                    "from": "a Scrip Exchange",
+                    "at": {"name": "Scrip Exchange", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.7, "y": 7.1},
+                    "items": [{"name": "Blue Gatherers' Scrip Token", "item": 12841, "each": 5, "price": 25}]
+                  }
+                },
                 {
                   "via": "seals",
                   "name": "5 Moonstone at Ulan",
@@ -1724,8 +1753,9 @@
                   "price": 20000,
                   "yield": 2,
                   "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "trade": {"from": "your Grand Company quartermaster", "at": {"name": "Grand Company quartermaster", "zone": "Your Grand Company"}, "items": [{"name": "Moonstone", "item": 10124, "each": 5, "price": 4000}]},
                   "ungated": true,
-                  "note": "The Grand Company quartermaster sells moonstone for 4,000 seals. Needs Second Lieutenant"
+                  "note": "Needs Second Lieutenant"
                 },
                 {
                   "via": "other",
@@ -1741,7 +1771,13 @@
                   "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
                   "note": "From Garuda, Leviathan and Ramuh (Extreme), or the market board"
                 },
-                {"via": "crafting", "name": "Garlond Steel + Celestine + High Allagan Chimera Leather", "yield": 2, "note": "Or buy the set on the market board"},
+                {
+                  "via": "crafting",
+                  "name": "Garlond Steel + Celestine + High Allagan Chimera Leather",
+                  "yield": 2,
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "Trade the set with Ulan in Idyllshire. You can also buy it on the market board"
+                },
                 {
                   "via": "other",
                   "name": "Battlecraft and Fieldcraft Demimateria, 3 of grade I and 2 of grade II each",
@@ -1762,7 +1798,8 @@
                   "currency": 28,
                   "price": 600,
                   "yield": 2,
-                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7}
+                  "at": {"name": "Ulan", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 6.4, "y": 4.7},
+                  "note": "Buy them from Auriana or Hismena, then trade with Ulan in Idyllshire"
                 }
               ]
             },
@@ -2059,7 +2096,16 @@
               "name": "Antiquated weapon",
               "checks": [{"name": "Finish the level 70 job quest, or rebuy it from a Calamity Salvager"}],
               "count": 1,
-              "sources": [{"via": "gil", "name": "Calamity Salvager", "currency": 1, "price": 1000, "note": "1,000 gil per item, so 2,000 for the paladin sword and shield"}]
+              "sources": [
+                {
+                  "via": "gil",
+                  "name": "Calamity Salvager",
+                  "currency": 1,
+                  "price": 1000,
+                  "at": {"name": "Calamity Salvager", "zone": "Old Gridania", "territory": 133, "map": 3, "x": 10.0, "y": 8.4},
+                  "note": "Also in Limsa Lominsa and Ul'dah. 1,000 gil per item, so 2,000 for the paladin sword and shield"
+                }
+              ]
             }
           ]
         },

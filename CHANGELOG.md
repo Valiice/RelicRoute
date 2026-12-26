@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+- New: Items on your retainers and in your saddlebag count too, and you see where they are.
+- New: For things you trade for, like Crystal Sand, you see exactly what to buy, how many and from whom. What you already have is subtracted.
+- Improved: Buy ahead names the seller and the rank you need.
+- Improved: Whole route also shows what you already have, in green.
+- Fixed: Materials you turned in for one job no longer count for another job.
+
 ## 1.0.3 (2026-12-26)
 - New: Icons for jobs and relic weapons.
 - Improved: Jobs are sorted by role.

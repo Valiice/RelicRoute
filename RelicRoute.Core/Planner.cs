@@ -2,7 +2,11 @@ namespace RelicRoute.Core;
 
 public sealed class Snapshot
 {
+    // Everything the player has, wherever it is.
     public Dictionary<uint, int> Items { get; } = [];
+
+    // The part of Items that is not in the bags.
+    public Dictionary<uint, Stored> Stored { get; } = [];
 
     public HashSet<uint> QuestsDone { get; } = [];
 
@@ -23,6 +27,22 @@ public sealed class Snapshot
     public uint ActiveBook { get; set; }
 }
 
+public readonly record struct Stored(int Retainers, int Saddlebag)
+{
+    public int Total => this.Retainers + this.Saddlebag;
+
+    public static Stored operator +(Stored a, Stored b) => new(a.Retainers + b.Retainers, a.Saddlebag + b.Saddlebag);
+
+    // Where to fetch an item from, or null when the bags hold enough.
+    public string? Describe(int have, int need)
+    {
+        if (this.Total == 0 || have - this.Total >= need)
+            return null;
+        var places = new[] { (this.Retainers, "on your retainers"), (this.Saddlebag, "in your saddlebag") };
+        return string.Join(", ", places.Where(p => p.Item1 > 0).Select(p => $"{p.Item1:N0} {p.Item2}"));
+    }
+}
+
 public sealed record QuestState(int Step, byte[] Variables)
 {
     public bool IsPast(int step, int? part = null) =>
@@ -33,6 +53,9 @@ public sealed record TaskPlan(RelicTask Task, string Key, int Need, int Have, IR
 {
     // Bought but not finished, so it still counts as remaining.
     public int Paid { get; init; }
+
+    // Everything the player has, to see which trade items are still missing.
+    public IReadOnlyDictionary<uint, int> Stock { get; init; } = new Dictionary<uint, int>();
 
     public int Remaining => Math.Max(0, this.Need - this.Have);
 
@@ -52,8 +75,18 @@ public sealed record TaskPlan(RelicTask Task, string Key, int Need, int Have, IR
         return (int)Math.Ceiling(current / source.Yield) + (whole * (int)Math.Ceiling(this.Task.Chunk / source.Yield));
     }
 
+    public IReadOnlyList<(TradeItem Item, int Count)> ToBuy(Source source) =>
+        (source.Trade?.Items ?? [])
+            .Select(i => (Item: i, Count: ((this.Runs(source) ?? 0) * i.Each) - this.Stock.GetValueOrDefault(i.Item)))
+            .Where(i => i.Count > 0)
+            .ToList();
+
+    // Where to go next: the seller while something is missing, then whoever takes the trade.
+    public Spot? Place(Source source) => this.ToBuy(source).Count > 0 ? source.Trade!.At : source.At;
+
     public int Cost(Source source) =>
-        source.Price * (source.Yield > 0 ? this.Runs(source) ?? 0 : this.Remaining - this.Paid);
+        source.Trade is not null ? this.ToBuy(source).Sum(i => i.Count * i.Item.Price)
+        : source.Price * (source.Yield > 0 ? this.Runs(source) ?? 0 : this.Remaining - this.Paid);
 }
 
 public sealed record StagePlan(int Index, Stage Stage, IReadOnlyList<TaskPlan> Tasks)
@@ -160,9 +193,10 @@ public static class Planner
                     continue;
 
                 var lockedBy = LockedBy(task.Task, source, snapshot);
-                var stockable = lockedBy == 0 && task.Task.Item != 0 && source.Yield <= 0;
-                var affordable = !stockable ? 0 : Math.Min(task.Remaining, balance / source.Price);
-                balance -= affordable * source.Price;
+                var stockable = lockedBy == 0 && task.Task.Item != 0 && (source.Trade is null ? source.Yield <= 0 : !source.Trade.OneAtATime);
+                var cost = task.Cost(source);
+                var affordable = !stockable ? 0 : Math.Min((int)Math.Ceiling(cost / (double)source.Price), balance / source.Price);
+                balance -= Math.Min(affordable * source.Price, cost);
                 purchases.Add(new Purchase(task, plan.Stage, source, affordable, 0, lockedBy));
             }
         }
@@ -212,7 +246,7 @@ public static class Planner
         var need = task.Checks.Count > 0 ? task.Checks.Count : task.Count;
         List<Check> checksDone = [];
         var have = 0;
-        var proven = task.Proofs.Length == 0 ? 0 : need * task.Proofs.Count(p => bag.GetValueOrDefault(p) > 0) / task.Proofs.Length;
+        var proven = task.Proofs.Length == 0 || !isNext || IsForOtherJob(relic.Stages[stage], snapshot) ? 0 : need * task.Proofs.Count(p => bag.GetValueOrDefault(p) > 0) / task.Proofs.Length;
         var progress = snapshot.Quests.GetValueOrDefault(task.Progress);
 
         if (snapshot.Ticks.Contains(key) || (task.Past != 0 && progress?.IsPast(task.Past) == true) || (proven > 0 && proven == need))
@@ -244,8 +278,12 @@ public static class Planner
         }
 
         var started = have < need && isNext && task.Checks.Except(checksDone).Any(c => c.Book != 0 && c.Book == snapshot.ActiveBook);
-        return new TaskPlan(task, key, need, have, checksDone, ChooseSource(task, key, route, choices)) { Paid = started ? 1 : 0 };
+        return new TaskPlan(task, key, need, have, checksDone, ChooseSource(task, key, route, choices)) { Paid = started ? 1 : 0, Stock = snapshot.Items };
     }
+
+    // The bags are shared by all jobs, so what is in them may belong to the weapon another job is working on.
+    private static bool IsForOtherJob(Stage stage, Snapshot snapshot) =>
+        stage.TurnIn is { } turnIn && snapshot.QuestsActive.Contains(turnIn.Quest) && !snapshot.Quests.ContainsKey(turnIn.Quest);
 
     private static bool IsSeen(Check check, QuestState? progress, Snapshot snapshot) =>
         (check.Past != 0 && progress?.IsPast(check.Past, check.Part) == true) || (check.Book != 0 && snapshot.BooksDone.Contains(check.Book));

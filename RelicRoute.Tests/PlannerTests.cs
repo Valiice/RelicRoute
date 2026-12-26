@@ -106,6 +106,69 @@ public class PlannerTests
         Assert.False(Task(plan, "Labor of Love").Done);
     }
 
+    [Theory]
+    [InlineData(5, true, true, true)]
+    [InlineData(5, false, false, true)]
+    [InlineData(5, true, false, false)]
+    [InlineData(1, true, false, false)]
+    public void ItemsMadeForAnotherJobDoNotTickThisOne(int owned, bool active, bool own, bool done)
+    {
+        const uint newbornSoulstone = 16932;
+        var snapshot = new Snapshot { Items = { [newbornSoulstone] = 1 } };
+        if (active)
+            snapshot.QuestsActive.Add(BornAgainAnima);
+        if (own)
+            snapshot.Quests[BornAgainAnima] = new QuestState(1, NoVariables);
+
+        var complete = Plan("anima", Warrior, owned, snapshot).Single(p => p.Stage.Name == "Complete");
+
+        Assert.Equal(done, Task(complete, "Pneumite").Done);
+    }
+
+    [Theory]
+    [InlineData(10, 10, 0, "10 on your retainers")]
+    [InlineData(10, 4, 3, "4 on your retainers, 3 in your saddlebag")]
+    [InlineData(14, 4, 0, null)]
+    [InlineData(3, 0, 0, null)]
+    public void StoredItemsSayWhereToFetchThem(int have, int retainers, int saddlebag, string? text) =>
+        Assert.Equal(text, new Stored(retainers, saddlebag).Describe(have, need: 10));
+
+    [Fact]
+    public void TradesSayWhatToBuyWithTheCurrency()
+    {
+        var snapshot = new Snapshot { Items = { [Item("Crystal Sand")] = 3 } };
+        var sand = Task(Plan("anima", Warrior, 3, snapshot)[0], "Crystal Sand");
+        var moonstone = sand.Task.Sources.Single(s => s.Via == "seals");
+
+        Assert.Equal(580_000, sand.Cost(moonstone));
+        Assert.Equal(("Moonstone", 145), sand.ToBuy(moonstone).Select(i => (i.Item.Name, i.Count)).Single());
+        Assert.Equal("Grand Company quartermaster", sand.Place(moonstone)!.Name);
+    }
+
+    [Theory]
+    [InlineData(20, 500_000, 2)]
+    [InlineData(143, 8_000, 1)]
+    [InlineData(150, 0, 0)]
+    public void TradeItemsYouHaveAreNotBoughtAgain(int owned, int cost, int affordable)
+    {
+        var moonstone = Relic("anima").Stages[4].Tasks.Single(t => t.Name == "Crystal Sand").Sources.Single(s => s.Via == "seals");
+        var snapshot = new Snapshot { Items = { [Item("Crystal Sand")] = 3, [moonstone.Trade!.Items[0].Item] = owned, [moonstone.Currency] = 47_021 } };
+
+        var purchase = Planner.BuyAhead(Plan("anima", Warrior, 3, snapshot), snapshot, moonstone.Currency)[0];
+
+        Assert.Equal((cost, affordable), (purchase.Task.Cost(moonstone), purchase.Affordable));
+        Assert.Equal(cost > 0 ? "Grand Company quartermaster" : "Ulan", purchase.Task.Place(moonstone)!.Name);
+    }
+
+    [Fact]
+    public void TradePricesAddUp()
+    {
+        var trades = Data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources).Where(s => s.Trade is not null).ToList();
+
+        Assert.NotEmpty(trades);
+        Assert.All(trades, s => Assert.Equal(s.Price, s.Trade!.Items.Sum(i => i.Each * i.Price)));
+    }
+
     [Fact]
     public void FinishedBooksOnTheWeaponAreChecked()
     {

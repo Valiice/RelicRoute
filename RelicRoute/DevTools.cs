@@ -34,6 +34,7 @@ internal sealed class DevTools(
         watching = fateWatch.Watching,
         fatesHere = fateWatch.Here.Select(f => $"{f.Name} {f.At.X:0.0} {f.At.Y:0.0}"),
         stages = texts.Stages.Select(s => new { s.Title, open = s.Open.Select(t => $"{t.Title} {t.Amount} | {t.Best?.Text}"), done = s.Done.Select(t => t.Title) }),
+        stored = tracker.Snapshot.Stored.Where(s => s.Value.Total > 0).Select(s => $"{texts.Info(s.Key).Name}: {s.Value.Retainers} retainers, {s.Value.Saddlebag} saddlebag, {tracker.Snapshot.Items[s.Key]} in total"),
         otherWays = texts.Stages.SelectMany(s => s.Open).SelectMany(t => t.Others.Select(g => $"{t.Title}: {g.Title ?? g.Rows[0].Text}")),
         buyAhead = texts.BuyAhead.Select(c => new { c.Title, items = c.Purchases.Select(p => $"{p.Title} | {p.Detail} | {p.Verdict}") }),
         waits = texts.Waits.Select(w => $"{w.Title}: {string.Join(", ", w.Tasks.Select(t => t.Task.Name))}"),

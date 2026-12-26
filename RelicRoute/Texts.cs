@@ -4,12 +4,12 @@ using RelicRoute.Core;
 
 namespace RelicRoute;
 
-internal sealed record SourceRow(Source Source, int Index, string Text, string? Hint);
+internal sealed record SourceRow(Source Source, Spot? At, int Index, string Text, string? Hint);
 
 // Without a title there is only one row and nothing to fold.
 internal sealed record SourceGroup(string? Title, IReadOnlyList<SourceRow> Rows);
 
-internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, SourceRow? Best, IReadOnlyList<SourceGroup> Others)
+internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, string? Stored, SourceRow? Best, IReadOnlyList<SourceGroup> Others)
 {
     public float Fraction => this.Plan.Need == 0 ? 1 : (float)this.Plan.Have / this.Plan.Need;
 }
@@ -179,7 +179,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
     private TaskRow Describe(TaskPlan plan)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source);
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), s.Note)).ToList();
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), s.Note)).ToList();
         var quest = plan.Task.QuestStep == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
@@ -188,8 +188,16 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
             quest,
             plan is { Done: false, Source: { } best } ? this.DescribeLock(plan.Task, best) : null,
             weapon,
+            this.DescribeStored(plan),
             sources.FirstOrDefault(s => s.Index == plan.SourceIndex),
             Fold(sources.Where(s => s.Index != plan.SourceIndex)).ToList());
+    }
+
+    private string? DescribeStored(TaskPlan plan)
+    {
+        var snapshot = tracker.Snapshot;
+        return snapshot.Ticks.Contains(plan.Key) ? null
+            : snapshot.Stored.GetValueOrDefault(plan.Task.Item).Describe(snapshot.Items.GetValueOrDefault(plan.Task.Item), plan.Need);
     }
 
     // Some tasks accept dozens of duties that all give the same, so those share one line.
@@ -223,6 +231,9 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
 
     private string Describe(TaskPlan plan, Source source)
     {
+        if (source.Trade is { } trade)
+            return plan.Done ? source.Name : this.DescribeTrade(plan, source, trade);
+
         if (source.Price > 0)
         {
             var each = $"{source.Name}: {source.Price:N0} {this.Currency(source.Currency)}";
@@ -255,15 +266,47 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
 
     private PurchaseRow Describe(Purchase purchase)
     {
-        var remaining = purchase.Task.Remaining;
-        var cost = purchase.Task.Cost(purchase.Source);
-        var verdict = purchase.Affordable == 0 ? (purchase.Saved == cost ? "saved up" : $"save {cost - purchase.Saved:N0} more")
-            : purchase.Affordable == remaining ? "buy all" : $"buy {purchase.Affordable}";
-        var detail = $"{purchase.Stage.Name}, {purchase.Source.Price:N0} each, {cost:N0} in total";
-        if (this.DescribeLock(purchase.Task.Task, purchase.Source) is { } locked)
+        var (task, source) = (purchase.Task, purchase.Source);
+        var detail = source.Trade is { } trade ? $"{purchase.Stage.Name}. {this.DescribeTrade(task, source, trade)}"
+            : $"{purchase.Stage.Name}. {Seller(source)}, {source.Price:N0} each, {task.Cost(source):N0} in total";
+        if (this.DescribeLock(task.Task, source) is { } locked)
             detail += $". {locked}";
-        else if (purchase.Task.Task.Item == 0)
+        else if (task.Task.Item == 0)
             detail += ". Only bought during that step";
-        return new PurchaseRow(purchase, $"{remaining}x {purchase.Task.Task.Name}", detail, verdict);
+        if (source.Note is not null)
+            detail += $". {source.Note}";
+        return new PurchaseRow(purchase, $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
+    }
+
+    private static string Seller(Source source) => source.At is { HasCoordinates: true } at ? $"{source.Name} in {at.Zone}" : source.Name;
+
+    private static string Verdict(Purchase purchase)
+    {
+        var cost = purchase.Task.Cost(purchase.Source);
+        if (cost == 0)
+            return "ready to trade";
+        if (purchase.Affordable == 0)
+            return purchase.Saved == cost ? "saved up" : $"save {cost - purchase.Saved:N0} more";
+        if (purchase.Affordable * purchase.Source.Price >= cost)
+            return "buy all";
+        return purchase.Source.Trade?.Items switch
+        {
+            null => $"buy {purchase.Affordable}",
+            [var only] => $"buy {purchase.Affordable * only.Each} {only.Name}",
+            var items => $"buy {purchase.Affordable * items[0].Each} of each",
+        };
+    }
+
+    private string DescribeTrade(TaskPlan plan, Source source, Trade trade)
+    {
+        var swap = source.At is { } at && at != trade.At ? $"trade with {at.Name} in {at.Zone}" : null;
+        var missing = plan.ToBuy(source);
+        if (missing.Count == 0)
+            return swap is null ? "You have all you need" : $"You have all you need, {swap}";
+
+        var items = missing.Select(m => plan.Stock.GetValueOrDefault(m.Item.Item) is > 0 and { } owned
+            ? $"{m.Count:N0}x {m.Item.Name} (you have {owned:N0})" : $"{m.Count:N0}x {m.Item.Name}");
+        var buy = $"Buy {string.Join(" and ", items)} from {trade.From} for {plan.Cost(source):N0} {this.Currency(source.Currency)}";
+        return swap is null ? buy : $"{buy}, then {swap}";
     }
 }

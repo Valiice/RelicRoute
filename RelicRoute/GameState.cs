@@ -28,14 +28,17 @@ internal static unsafe class GameState
     public static Snapshot Read(Relic relic, uint job, CharacterProgress progress)
     {
         var snapshot = new Snapshot();
+        var storage = new Storage();
         foreach (var stage in relic.Stages)
         {
             foreach (var weapon in stage.Weapons.GetValueOrDefault(job, []))
-                snapshot.Items[weapon] = Count(weapon);
+                AddItem(snapshot, weapon, Count(weapon), storage.Of(weapon));
             AddQuest(snapshot, stage.TurnIn?.Quest ?? 0);
             AddState(snapshot, stage.TurnIn?.Quest ?? 0, job);
+            if (stage.TurnIn is { Quest: not 0 } turnIn && IsActive(turnIn.Quest))
+                snapshot.QuestsActive.Add(turnIn.Quest);
             foreach (var task in stage.Tasks)
-                AddTask(snapshot, task, job);
+                AddTask(snapshot, task, job, storage);
         }
 
         snapshot.Ticks.UnionWith(progress.Ticks);
@@ -139,16 +142,24 @@ internal static unsafe class GameState
             snapshot.Quests[quest] = new QuestState(state->Sequence, state->Variables.ToArray());
     }
 
-    private static void AddTask(Snapshot snapshot, RelicTask task, uint job)
+    private static void AddItem(Snapshot snapshot, uint item, int inBags, Stored stored)
+    {
+        snapshot.Items[item] = inBags + stored.Total;
+        snapshot.Stored[item] = stored;
+    }
+
+    private static void AddTask(Snapshot snapshot, RelicTask task, uint job, Storage storage)
     {
         if (task.Item != 0)
-            snapshot.Items[task.Item] = task.Hq ? CountHq(task.Item) : Count(task.Item);
+            AddItem(snapshot, task.Item, task.Hq ? CountHq(task.Item) : Count(task.Item), storage.Of(task.Item, task.Hq));
         foreach (var proof in task.Proofs)
             snapshot.Items[proof] = Count(proof);
         foreach (var source in task.Sources)
         {
             if (source.Currency != 0)
                 snapshot.Items[source.Currency] = CurrencyCount(source.Currency);
+            foreach (var item in source.Trade?.Items ?? [])
+                AddItem(snapshot, item.Item, Count(item.Item), storage.Of(item.Item));
         }
 
         AddQuest(snapshot, task.Quest);
