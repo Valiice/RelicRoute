@@ -209,14 +209,30 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         using var node = ImRaii.TreeNode("Other ways", ImGuiTreeNodeFlags.NoTreePushOnOpen);
         if (!node)
             return;
-        foreach (var other in row.Others)
+        foreach (var group in row.Others)
         {
-            using var id = ImRaii.PushId(other.Index);
-            if (ImGui.SmallButton("Use"))
-                tracker.Choose(row.Plan, other.Source);
-            ImGui.SameLine();
-            widgets.SourceLine(other, Theme.Muted);
+            if (group.Title is null)
+            {
+                this.DrawOther(row, group.Rows[0]);
+                continue;
+            }
+
+            using var duties = ImRaii.TreeNode(group.Title, ImGuiTreeNodeFlags.NoTreePushOnOpen);
+            if (!duties)
+                continue;
+            using var indent = ImRaii.PushIndent();
+            foreach (var other in group.Rows)
+                this.DrawOther(row, other);
         }
+    }
+
+    private void DrawOther(TaskRow row, SourceRow other)
+    {
+        using var id = ImRaii.PushId(other.Index);
+        if (ImGui.SmallButton("Use"))
+            tracker.Choose(row.Plan, other.Source);
+        ImGui.SameLine();
+        widgets.SourceLine(other, Theme.Muted);
     }
 
     private void DrawBook(float width)
@@ -240,13 +256,13 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         }
 
         PartTitle(book.Leves);
-        foreach (var leve in book.Leves.Open)
+        foreach (var row in book.Leves.Open)
         {
-            widgets.TravelButton(leve.At, leve.Name);
+            widgets.TravelButton(row.Leve.At, row.Leve.Name);
             ImGui.SameLine();
-            ImGui.TextColored(Theme.Bright, leve.Name);
+            ImGui.TextColored(Theme.Bright, row.Leve.Name);
             ImGui.SameLine();
-            ImGui.TextColored(Theme.Muted, leve.At.Name);
+            ImGui.TextColored(Theme.Muted, row.Text);
         }
 
         PartTitle(book.Monsters);

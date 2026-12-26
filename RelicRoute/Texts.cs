@@ -6,7 +6,10 @@ namespace RelicRoute;
 
 internal sealed record SourceRow(Source Source, int Index, string Text, string? Hint);
 
-internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, SourceRow? Best, IReadOnlyList<SourceRow> Others)
+// Without a title there is only one row and nothing to fold.
+internal sealed record SourceGroup(string? Title, IReadOnlyList<SourceRow> Rows);
+
+internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, SourceRow? Best, IReadOnlyList<SourceGroup> Others)
 {
     public float Fraction => this.Plan.Need == 0 ? 1 : (float)this.Plan.Have / this.Plan.Need;
 }
@@ -24,9 +27,11 @@ internal sealed record MonsterRow(BookMonster Monster, string Text);
 
 internal sealed record DungeonRow(BookDungeon Dungeon, string Text);
 
+internal sealed record LeveRow(BookLeve Leve, string Text);
+
 internal sealed record BookPart<T>(string Title, IReadOnlyList<T> Open);
 
-internal sealed record BookRows(string Name, BookPart<MonsterRow> Monsters, BookPart<FateSpot> Fates, BookPart<DungeonRow> Dungeons, BookPart<BookLeve> Leves);
+internal sealed record BookRows(string Name, BookPart<MonsterRow> Monsters, BookPart<FateSpot> Fates, BookPart<DungeonRow> Dungeons, BookPart<LeveRow> Leves);
 
 internal sealed record TimeRow(string Pace, string PaceHint, string Fastest, string FastestHint, IReadOnlyList<TotalRow> Waits, string? Runs, string? Uncounted);
 
@@ -41,6 +46,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
 {
     private const float NearCap = 0.75f;
     private const uint Gil = 1;
+    private const int FoldedDuties = 3;
     private static readonly uint[] Currencies = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones, Gil];
 
     private readonly Dictionary<uint, string> names = [];
@@ -109,7 +115,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
             Part("Enemies", book.Monsters.Select((m, i) => new MonsterRow(m, $"{m.Name} {active.Kills[i]} / {m.Count}")), i => active.Kills[i] >= book.Monsters[i].Count),
             Part("FATEs", book.Fates, i => active.FatesDone[i]),
             Part("Dungeons", book.Dungeons.Select(d => new DungeonRow(d, $"{DutyName(d.Duty)}: {d.Name}")), i => active.DungeonsDone[i]),
-            Part("Leves", book.Leves, i => active.LevesDone[i]));
+            Part("Leves", book.Leves.Select(l => new LeveRow(l, l.Company is null ? l.At.Name : $"{l.At.Name}, {l.Company} leve")), i => active.LevesDone[i]));
     }
 
     private static BookPart<T> Part<T>(string name, IEnumerable<T> rows, Func<int, bool> done)
@@ -183,7 +189,24 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
             plan is { Done: false, Source: { } best } ? this.DescribeLock(plan.Task, best) : null,
             weapon,
             sources.FirstOrDefault(s => s.Index == plan.SourceIndex),
-            sources.Where(s => s.Index != plan.SourceIndex).ToList());
+            Fold(sources.Where(s => s.Index != plan.SourceIndex)).ToList());
+    }
+
+    // Some tasks accept dozens of duties that all give the same, so those share one line.
+    private static IEnumerable<SourceGroup> Fold(IEnumerable<SourceRow> rows)
+    {
+        foreach (var same in rows.GroupBy(r => r.Source.Duty == 0 ? $"{r.Index}" : r.Text[r.Source.Name.Length..]).Select(g => g.ToList()))
+        {
+            if (same.Count >= FoldedDuties)
+            {
+                // The part after ### keeps the line open when the numbers in it change.
+                yield return new SourceGroup($"{same.Count} duties{same[0].Text[same[0].Source.Name.Length..]}###{same[0].Source.Yield}", same.Select(r => r with { Text = r.Source.Name }).ToList());
+                continue;
+            }
+
+            foreach (var row in same)
+                yield return new SourceGroup(null, [row]);
+        }
     }
 
     private static string OwnAdvice(RelicTask task, Source source, string? shown) =>

@@ -99,6 +99,7 @@ public class RelicDataTests
         Assert.Equal(9, Data.Books.Count);
         Assert.All(Data.Books, b => Assert.Equal((10, 3, 3, 3), (b.Monsters.Count, b.Dungeons.Count, b.Fates.Count, b.Leves.Count)));
         Assert.All(Data.Books.SelectMany(b => b.Fates), f => Assert.True(f.At.HasCoordinates));
+        Assert.Equal(["Immortal Flames 4", "Maelstrom 4", "Twin Adder 4"], Data.Books.SelectMany(b => b.Leves).Where(l => l.Company is not null).GroupBy(l => l.Company).Select(g => $"{g.Key} {g.Count()}").Order());
         var enemySpots = Data.Books.SelectMany(b => b.Monsters).Select(m => (m.At.Territory, m.At.X, m.At.Y)).ToList();
         Assert.True(enemySpots.Distinct().Count() > 60, "enemies in one area must not all share the area's own position");
         var chained = Data.Books.SelectMany(b => b.Fates).Where(f => f.After is not null).ToList();

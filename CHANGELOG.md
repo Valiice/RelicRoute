@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+- New: The leves in Zodiac books show which Grand Company they belong to. You can take them from any company, not only your own.
+- Improved: Duties that give the same amount are now one line under "Other ways". Click it to see them all.
+- Improved: The Zodiac book step says which Grand Company rank you need for the leves.
+
 ## 1.0.1 (2026-12-26)
 - New: Things you did before installing are now ticked off where the game remembers them: relic quests, their duties, handed-in items and finished Zodiac books.
 - New: Shows the exact aetheric density for the Complete Anima weapon.

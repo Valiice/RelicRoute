@@ -623,7 +623,7 @@
             "text": "Bring the Atma weapon to Jalzahn when all nine books are done. Wear the Atma weapon to accept and continue the quests. For the hand-in keep it in your bags, not equipped",
             "at": {"name": "Jalzahn", "zone": "North Shroud", "territory": 154, "map": 7, "x": 29.6, "y": 19.7}
           },
-          "tip": "Wear the Atma weapon to buy a book too. One book at a time: finish it first, because an unfinished book loses its progress. Not all nine are on sale at first. The Grand Company leves in Mor Dhona need the Chief Sergeant rank. Paladins do seven books with the sword and two with the shield. From your second weapon on, these dungeons can double as Zodiac Braves drops.",
+          "tip": "Wear the Atma weapon to buy a book too. One book at a time: finish it first, because an unfinished book loses its progress. Not all nine are on sale at first. You can take the leves of every Grand Company, not only your own. The company leves in Coerthas need the Sergeant Third Class rank and those in Mor Dhona Chief Sergeant. Paladins do seven books with the sword and two with the shield. From your second weapon on, these dungeons can double as Zodiac Braves drops.",
           "weapons": {"19": [7834, 7843], "20": [7835], "21": [7836], "22": [7837], "23": [7838], "24": [7839], "25": [7840], "27": [7841], "28": [7842], "30": [9252]},
           "tasks": [
             {
@@ -4217,8 +4217,8 @@
       ],
       "leves": [
         {"name": "Necrologos: Pale Oblation", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
-        {"name": "An Imp Mobile", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
-        {"name": "The Awry Salvages", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "An Imp Mobile", "company": "Maelstrom", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
+        {"name": "The Awry Salvages", "company": "Twin Adder", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4248,8 +4248,8 @@
       ],
       "leves": [
         {"name": "Don't Forget to Cry", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
-        {"name": "Yellow Is the New Black", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
-        {"name": "The Museum Is Closed", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "Yellow Is the New Black", "company": "Twin Adder", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
+        {"name": "The Museum Is Closed", "company": "Immortal Flames", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4275,8 +4275,8 @@
       ],
       "leves": [
         {"name": "Circling the Ceruleum", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
-        {"name": "If You Put It That Way", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
-        {"name": "One Big Problem Solved", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "If You Put It That Way", "company": "Immortal Flames", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}},
+        {"name": "One Big Problem Solved", "company": "Maelstrom", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4303,7 +4303,7 @@
       "leves": [
         {"name": "Circling the Ceruleum", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
         {"name": "Necrologos: Whispers of the Gem", "at": {"name": "Voilinaut", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.7, "y": 16.8}},
-        {"name": "Go Home to Mama", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "Go Home to Mama", "company": "Maelstrom", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4334,7 +4334,7 @@
       "leves": [
         {"name": "Someone's in the Doghouse", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
         {"name": "The Area's a Bit Sketchy", "at": {"name": "Voilinaut", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.7, "y": 16.8}},
-        {"name": "Get off Our Lake", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "Get off Our Lake", "company": "Twin Adder", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4361,7 +4361,7 @@
       "leves": [
         {"name": "Got a Gut Feeling about This", "at": {"name": "Voilinaut", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.7, "y": 16.8}},
         {"name": "Subduing the Subprime", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
-        {"name": "Who Writes History", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
+        {"name": "Who Writes History", "company": "Immortal Flames", "at": {"name": "Eidhart", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 30.8, "y": 12.1}}
       ]
     },
     {
@@ -4388,7 +4388,7 @@
       "leves": [
         {"name": "Subduing the Subprime", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
         {"name": "Big, Bad Idea", "at": {"name": "K'leytai", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 29.8, "y": 12.6}},
-        {"name": "Someone's Got a Big Mouth", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
+        {"name": "Someone's Got a Big Mouth", "company": "Maelstrom", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
       ]
     },
     {
@@ -4415,7 +4415,7 @@
       "leves": [
         {"name": "Necrologos: Pale Oblation", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
         {"name": "Put Your Stomp on It", "at": {"name": "K'leytai", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 29.8, "y": 12.6}},
-        {"name": "The Bloodhounds of Coerthas", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
+        {"name": "The Bloodhounds of Coerthas", "company": "Twin Adder", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
       ]
     },
     {
@@ -4442,7 +4442,7 @@
       "leves": [
         {"name": "Don't Forget to Cry", "at": {"name": "Rurubana", "zone": "Northern Thanalan", "territory": 147, "map": 24, "x": 22.2, "y": 29.4}},
         {"name": "Necrologos: The Liminal Ones", "at": {"name": "K'leytai", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 29.8, "y": 12.6}},
-        {"name": "No Big Whoop", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
+        {"name": "No Big Whoop", "company": "Immortal Flames", "at": {"name": "Lodille", "zone": "Coerthas Central Highlands", "territory": 155, "map": 53, "x": 12.0, "y": 16.8}}
       ]
     }
   ],

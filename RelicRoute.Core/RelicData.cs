@@ -199,7 +199,8 @@ public sealed record BookMonster(string Name, int Count, Spot At);
 
 public sealed record BookDungeon(string Name, uint Duty);
 
-public sealed record BookLeve(string Name, Spot At);
+// Company is null for the leves that anyone can take.
+public sealed record BookLeve(string Name, string? Company, Spot At);
 
 // A zone without its own aetheryte, and where you leave for it.
 public sealed record Gateway(uint Territory, uint From, Spot? At);
