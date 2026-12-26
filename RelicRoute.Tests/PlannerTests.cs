@@ -152,12 +152,25 @@ public class PlannerTests
     public void TradeItemsYouHaveAreNotBoughtAgain(int owned, int cost, int affordable)
     {
         var moonstone = Relic("anima").Stages[4].Tasks.Single(t => t.Name == "Crystal Sand").Sources.Single(s => s.Via == "seals");
-        var snapshot = new Snapshot { Items = { [Item("Crystal Sand")] = 3, [moonstone.Trade!.Items[0].Item] = owned, [moonstone.Currency] = 47_021 } };
+        var snapshot = new Snapshot { CompanyRank = 9, Items = { [Item("Crystal Sand")] = 3, [moonstone.Trade!.Items[0].Item] = owned, [moonstone.Currency] = 47_021 } };
 
         var purchase = Planner.BuyAhead(Plan("anima", Warrior, 3, snapshot), snapshot, moonstone.Currency)[0];
 
         Assert.Equal((cost, affordable), (purchase.Task.Cost(moonstone), purchase.Affordable));
         Assert.Equal(cost > 0 ? "Grand Company quartermaster" : "Ulan", purchase.Task.Place(moonstone)!.Name);
+    }
+
+    [Theory]
+    [InlineData(8, 0)]
+    [InlineData(9, 2)]
+    public void SealsOnlyBuyWithTheRankForIt(int rank, int affordable)
+    {
+        var seals = Relic("zodiac").Stages.SelectMany(s => s.Tasks).First(t => t.Name == "Bombard Core").Sources[0].Currency;
+        var snapshot = new Snapshot { CompanyRank = rank, Items = { [seals] = 40_000 } };
+
+        var purchase = Planner.BuyAhead(Plan("zodiac", Warrior, 5, snapshot), snapshot, seals)[0];
+
+        Assert.Equal(("Bombard Core", affordable), (purchase.Task.Task.Name, purchase.Affordable));
     }
 
     [Fact]

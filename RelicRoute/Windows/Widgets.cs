@@ -190,6 +190,17 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
         return this.description;
     }
 
+    public void QuestHintLine(QuestHint hint)
+    {
+        if (hint.At is { } spot)
+        {
+            this.TravelButton(spot, "hint");
+            ImGui.SameLine();
+        }
+
+        Wrapped(hint.Text, Theme.Amber);
+    }
+
     public static void DutyButton(uint duty, string id)
     {
         if (IconButton(Door, id, Theme.Blue))

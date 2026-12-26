@@ -80,6 +80,8 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             ImGui.TextColored(Theme.Bright, row.Title);
             ImGui.SameLine();
             ImGui.TextColored(Theme.Muted, row.Best.Text);
+            if (texts.ClosedQuests.TryGetValue(row.Plan.Task.QuestStep, out var hint))
+                widgets.QuestHintLine(hint);
         }
     }
 
@@ -131,6 +133,8 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             widgets.SourceLine(row.Best, Theme.Bright);
         if (row.Best?.Hint is { } hint)
             Widgets.Wrapped(hint, Theme.Muted);
+        if (row.Best is not null)
+            this.DrawClosedDuty(row.Best.Source.Duty);
         foreach (var fate in row.Best?.Source.Fates ?? [])
         {
             using var fateId = ImRaii.PushId(fate.Id);
@@ -192,7 +196,15 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             }
 
             Widgets.Wrapped(check.Name, done ? Theme.Muted : Theme.Bright);
+            if (!done)
+                this.DrawClosedDuty(check.Duty);
         }
+    }
+
+    private void DrawClosedDuty(uint duty)
+    {
+        if (texts.ClosedDuties.TryGetValue(duty, out var hint))
+            widgets.QuestHintLine(hint);
     }
 
     private void DrawCheckBox(string key, bool done)
@@ -256,9 +268,11 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         PartTitle(book.Dungeons);
         foreach (var row in book.Dungeons.Open)
         {
+            using var dungeonId = ImRaii.PushId(row.Dungeon.Name);
             Widgets.DutyButton(row.Dungeon.Duty, row.Dungeon.Name);
             ImGui.SameLine();
             ImGui.TextColored(Theme.Bright, row.Text);
+            this.DrawClosedDuty(row.Dungeon.Duty);
         }
 
         PartTitle(book.Leves);

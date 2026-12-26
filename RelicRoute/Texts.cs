@@ -42,7 +42,7 @@ internal sealed record ItemInfo(string Name, string Description, bool HasRecipe,
 internal sealed record CurrencyRows(uint Currency, string Title, bool NearCap, IReadOnlyList<PurchaseRow> Purchases);
 
 // Everything the window shows as text, built once per refresh so drawing stays free of allocations.
-internal sealed class Texts(Tracker tracker, DutyFacts duties)
+internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 {
     private const float NearCap = 0.75f;
     private const uint Gil = 1;
@@ -63,6 +63,11 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
 
     public IReadOnlyList<TotalRow> Totals { get; private set; } = [];
 
+    // For the step being worked on: duties and quests that are still closed, and what opens them.
+    public IReadOnlyDictionary<uint, QuestHint> ClosedDuties { get; private set; } = new Dictionary<uint, QuestHint>();
+
+    public IReadOnlyDictionary<uint, QuestHint> ClosedQuests { get; private set; } = new Dictionary<uint, QuestHint>();
+
     public TimeRow? StepTime { get; private set; }
 
     public TimeRow? RouteTime { get; private set; }
@@ -78,7 +83,24 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
             .ToList();
         this.Book = tracker.OwnBook is { } active ? DescribeBook(active) : null;
         this.Totals = Planner.Totals(tracker.Plans).Select(t => new TotalRow(t.Key, $"{t.Value:N0} {this.Currency(t.Key)}")).ToList();
+        this.DescribeClosed(this.Stages.Count > 0 ? this.Stages[0].Open : []);
     }
+
+    private void DescribeClosed(IReadOnlyList<TaskRow> open)
+    {
+        var duties = open.SelectMany(r => r.Plan.Task.Checks.Except(r.Plan.ChecksDone).Select(c => c.Duty).Append(r.Best?.Source.Duty ?? 0))
+            .Concat(this.Book?.Dungeons.Open.Select(d => d.Dungeon.Duty) ?? []);
+        this.ClosedDuties = Closed(duties, guide.ForDuty);
+
+        var quests = open.Select(r => r.Plan.Task.QuestStep).ToHashSet();
+        this.ClosedQuests = Closed(quests, q => guide.ForQuest(q) is { } hint && !quests.Contains(hint.Next) ? hint : null);
+    }
+
+    private static Dictionary<uint, QuestHint> Closed(IEnumerable<uint> ids, Func<uint, QuestHint?> describe) =>
+        ids.Where(id => id != 0).Distinct()
+            .Select(id => (Id: id, Hint: describe(id)))
+            .Where(c => c.Hint is not null)
+            .ToDictionary(c => c.Id, c => c.Hint!);
 
     public uint Icon(uint item)
     {
@@ -179,7 +201,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
     private TaskRow Describe(TaskPlan plan)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source);
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), s.Note)).ToList();
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon), this.Note(s))).ToList();
         var quest = plan.Task.QuestStep == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
@@ -273,9 +295,21 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties)
             detail += $". {locked}";
         else if (task.Task.Item == 0)
             detail += ". Only bought during that step";
-        if (source.Note is not null)
-            detail += $". {source.Note}";
+        if (this.Note(source) is { } note)
+            detail += $". {note}";
+        var others = task.Task.Sources.Where(s => s.Price > 0 && s.Currency != purchase.Source.Currency && Currencies.Contains(s.Currency)).DistinctBy(s => s.Currency)
+            .Select(s => $"{task.Cost(s):N0} {this.Currency(s.Currency)}").ToList();
+        if (others.Count > 0)
+            detail += $". Or use {string.Join(" or ", others)} instead";
         return new PurchaseRow(purchase, $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
+    }
+
+    private string? Note(Source source)
+    {
+        if (tracker.Snapshot.HasRankFor(source))
+            return source.Note;
+        var rank = $"Your Grand Company rank is too low, this needs {source.Rank!.Name}";
+        return source.Note is null ? rank : $"{rank}. {source.Note}";
     }
 
     private static string Seller(Source source) => source.At is { HasCoordinates: true } at ? $"{source.Name} in {at.Zone}" : source.Name;

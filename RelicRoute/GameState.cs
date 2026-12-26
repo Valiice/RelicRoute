@@ -27,7 +27,7 @@ internal static unsafe class GameState
 
     public static Snapshot Read(Relic relic, uint job, CharacterProgress progress)
     {
-        var snapshot = new Snapshot();
+        var snapshot = new Snapshot { CompanyRank = CompanyRank() };
         var storage = new Storage();
         foreach (var stage in relic.Stages)
         {
@@ -46,6 +46,9 @@ internal static unsafe class GameState
     }
 
     public static uint CompanySeals => StormSeals - 1 + Math.Max(1, Services.PlayerState.GrandCompany.RowId);
+
+    private static int CompanyRank() =>
+        Services.PlayerState.GrandCompany.ValueNullable is { RowId: not 0 } company ? Services.PlayerState.GetGrandCompanyRank(company) : 0;
 
     public static void FindItem(uint item) => ItemFinderModule.Instance()->SearchForItem(item);
 
@@ -113,6 +116,10 @@ internal static unsafe class GameState
         return quest is null ? "not accepted" : $"step {quest->Sequence}, variables {Convert.ToHexString(quest->Variables)}";
     }
 
+    public static bool IsQuestDone(uint quest) => QuestManager.IsQuestComplete(quest);
+
+    public static bool IsCleared(uint instanceContent) => UIState.IsInstanceContentCompleted(instanceContent);
+
     public static bool IsActive(uint quest) => QuestManager.Instance()->IsQuestAccepted(quest);
 
     public static ActiveBook? ReadBook(IReadOnlyList<TrialsBook> books)
@@ -176,7 +183,7 @@ internal static unsafe class GameState
 
     private static void AddQuest(Snapshot snapshot, uint quest)
     {
-        if (quest != 0 && QuestManager.IsQuestComplete(quest))
+        if (quest != 0 && IsQuestDone(quest))
             snapshot.QuestsDone.Add(quest);
     }
 

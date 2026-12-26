@@ -7,7 +7,9 @@ public sealed record RelicData(
     IReadOnlyList<Relic> Relics,
     IReadOnlyList<TrialsBook> Books,
     IReadOnlyList<Gateway> Gateways,
-    IReadOnlyList<Spot> Quartermasters)
+    IReadOnlyList<Spot> Quartermasters,
+    IReadOnlyDictionary<uint, uint> Unlocks,
+    IReadOnlyDictionary<uint, UnlockTalk> UnlockTalks)
 {
     // Every FATE in the data, including the ones that only start another.
     [JsonIgnore]
@@ -25,6 +27,9 @@ public sealed record RelicData(
             ?? throw new InvalidOperationException("relics.json is empty");
     }
 }
+
+// The newest duties open by talking to someone after the quest.
+public sealed record UnlockTalk(Spot At, bool EarlierFights);
 
 public sealed record Relic(string Id, string Name, string Expansion, IReadOnlyList<Stage> Stages);
 
@@ -163,6 +168,8 @@ public sealed record Source(string Via, string Name)
     // Sold by a vendor that ignores the quest other vendors ask for.
     public bool Ungated { get; init; }
 
+    public CompanyRank? Rank { get; init; }
+
     public string? Unit { get; init; }
 
     public Spot? At { get; init; }
@@ -176,6 +183,8 @@ public sealed record Source(string Via, string Name)
 
     public IReadOnlyList<FateSpot> Fates { get; init; } = [];
 }
+
+public sealed record CompanyRank(int Level, string Name);
 
 public sealed record Trade(string From, Spot At, IReadOnlyList<TradeItem> Items)
 {

@@ -40,7 +40,8 @@ public sealed class Plugin : IDalamudPlugin
             this.worldTravel = new WorldTravel(travel);
             this.fateWatch = new FateWatch(config, this.worldTravel);
             this.tracker = new Tracker(data, config, this.fateWatch);
-            var texts = new Texts(this.tracker, duties);
+            var guide = new QuestGuide(data);
+            var texts = new Texts(this.tracker, duties, guide);
             this.mainWindow = new MainWindow(data, config, this.tracker, this.fateWatch, travel, texts);
             this.windowSystem.AddWindow(this.mainWindow);
             this.windowSystem.AddWindow(this.changelogWindow);
@@ -61,7 +62,7 @@ public sealed class Plugin : IDalamudPlugin
             });
             if (pluginInterface.IsDev)
             {
-                var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases);
+                var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases, guide);
                 this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
             }
 

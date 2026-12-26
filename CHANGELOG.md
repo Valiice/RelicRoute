@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.5 (2026-12-26)
+- New: If a duty for your current step is still locked, you see which quest opens it, how many quests are left and where the next one starts.
+- New: Relic quests, like the Hildibrand ones for Manderville, show how many quests come before them and which one is next.
+- New: Buy ahead shows when you can also buy an item with another currency, so you do not buy it twice.
+- Improved: The Novus step says how much materia of each grade to buy.
+- Improved: The Grand Company rank is only mentioned if yours is too low.
+
 ## 1.0.4 (2026-12-26)
 - New: Items on your retainers and in your saddlebag count too, and you see where they are.
 - New: For things you trade for, like Crystal Sand, you see exactly what to buy, how many and from whom. What you already have is subtracted.

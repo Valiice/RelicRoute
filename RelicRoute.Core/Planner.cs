@@ -25,6 +25,10 @@ public sealed class Snapshot
     public HashSet<uint> BooksDone { get; } = [];
 
     public uint ActiveBook { get; set; }
+
+    public int CompanyRank { get; init; }
+
+    public bool HasRankFor(Source source) => source.Rank is null || this.CompanyRank >= source.Rank.Level;
 }
 
 public readonly record struct Stored(int Retainers, int Saddlebag)
@@ -193,7 +197,7 @@ public static class Planner
                     continue;
 
                 var lockedBy = LockedBy(task.Task, source, snapshot);
-                var stockable = lockedBy == 0 && task.Task.Item != 0 && (source.Trade is null ? source.Yield <= 0 : !source.Trade.OneAtATime);
+                var stockable = lockedBy == 0 && snapshot.HasRankFor(source) && task.Task.Item != 0 && (source.Trade is null ? source.Yield <= 0 : !source.Trade.OneAtATime);
                 var cost = task.Cost(source);
                 var affordable = !stockable ? 0 : Math.Min((int)Math.Ceiling(cost / (double)source.Price), balance / source.Price);
                 balance -= Math.Min(affordable * source.Price, cost);

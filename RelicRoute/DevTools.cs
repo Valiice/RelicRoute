@@ -16,7 +16,7 @@ internal sealed class DevTools(
     Texts texts,
     MainWindow mainWindow,
     ChangelogWindow changelogWindow,
-    IReadOnlyList<Release> releases)
+    IReadOnlyList<Release> releases, QuestGuide guide)
 {
     public object ReadState() => new
     {
@@ -37,6 +37,8 @@ internal sealed class DevTools(
         stored = tracker.Snapshot.Stored.Where(s => s.Value.Total > 0).Select(s => $"{texts.Info(s.Key).Name}: {s.Value.Retainers} retainers, {s.Value.Saddlebag} saddlebag, {tracker.Snapshot.Items[s.Key]} in total"),
         otherWays = texts.Stages.SelectMany(s => s.Open).SelectMany(t => t.Others.Select(g => $"{t.Title}: {g.Title ?? g.Rows[0].Text}")),
         buyAhead = texts.BuyAhead.Select(c => new { c.Title, items = c.Purchases.Select(p => $"{p.Title} | {p.Detail} | {p.Verdict}") }),
+        closed = texts.ClosedDuties.Select(d => $"{Texts.DutyName(d.Key)}: {d.Value.Text}").Concat(texts.ClosedQuests.Select(q => $"{Texts.QuestName(q.Key)}: {q.Value.Text}")),
+        lockedDuties = data.Unlocks.Keys.Select(d => (d, guide.ForDuty(d))).Where(d => d.Item2 is not null).Select(d => $"{Texts.DutyName(d.d)}: {d.Item2!.Text}"),
         waits = texts.Waits.Select(w => $"{w.Title}: {string.Join(", ", w.Tasks.Select(t => t.Task.Name))}"),
         weapons = texts.Stages.SelectMany(s => s.Open).Where(t => t.Weapon is not null).Select(t => $"{t.Title}: {t.Weapon}"),
         time = new[] { texts.StepTime, texts.RouteTime }.OfType<TimeRow>().Select(t => $"{t.Pace} | {t.Fastest} | {t.FastestHint} | {string.Join("; ", t.Waits.Select(w => w.Text))} | {t.Runs} | {t.Uncounted}"),
@@ -64,6 +66,7 @@ internal sealed class DevTools(
             .Where(q => Texts.QuestName(q).Length == 0).Select(q => $"quest {q}"));
         var names = Services.DataManager.GetExcelSheet<Fate>();
         gaps.AddRange(data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).Where(w => texts.Icon(w) == 0).Select(w => $"weapon {w}"));
+        gaps.AddRange(data.Unlocks.Where(u => Texts.QuestName(u.Value).Length == 0 || QuestGuide.StartOf(u.Value) is null).Select(u => $"unlock {Texts.DutyName(u.Key)}: quest {u.Value} {Texts.QuestName(u.Value)}"));
         gaps.AddRange(data.Fates.Where(f => names.GetRowOrDefault(f.Id)?.Name.ExtractText() != f.At.Name).Select(f => $"fate {f.Id} {f.At.Name}"));
         return gaps;
     }

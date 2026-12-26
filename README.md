@@ -34,7 +34,7 @@ Type `/relicroute` and choose a relic and a job at the top. The third list says 
 
 The window has three tabs:
 
-- **Now** is the step you are on. It also says if the weapon has to be equipped or can stay in your bags, and if you can run the duty unsynced.
+- **Now** is the step you are on. It also says if the weapon has to be equipped or can stay in your bags, and if you can run the duty unsynced. If a duty or quest is still locked, it tells you which quest to do next and where it starts.
 - **Buy ahead** shows what you can already buy for later steps, so capped tomestones do not go to waste. It also warns you about items that do not drop yet.
 - **Whole route** shows everything left and what it costs in total.
 
