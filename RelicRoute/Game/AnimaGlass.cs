@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Dalamud.Plugin.Services;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal static class AnimaGlass
 {

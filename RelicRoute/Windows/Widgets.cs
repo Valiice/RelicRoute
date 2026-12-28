@@ -6,10 +6,14 @@ using Dalamud.Interface.Textures;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using RelicRoute.Core;
+using RelicRoute.Fates;
+using RelicRoute.Game;
+using RelicRoute.Navigation;
+using RelicRoute.Tracking;
 
 namespace RelicRoute.Windows;
 
-internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, Texts texts)
+internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
 {
     private const float TooltipWidth = 320;
     private const float WeaponPictureSize = 40;
@@ -57,7 +61,7 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
 
         using (ImRaii.Group())
         {
-            this.ItemIcon(item);
+            ItemIcon(item);
             ImGui.SameLine();
             ImGui.TextColored(color, title);
         }
@@ -69,9 +73,9 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
 
     public void CurrencyIcon(uint currency)
     {
-        this.ItemIcon(currency);
+        ItemIcon(currency);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip($"{texts.Currency(currency)}: you have {tracker.Snapshot.Items.GetValueOrDefault(currency):N0}");
+            ImGui.SetTooltip($"{ItemTable.Currency(currency)}: you have {tracker.Snapshot.Items.GetValueOrDefault(currency):N0}");
     }
 
     public void TimeLeft(TimeRow? row, float width)
@@ -100,10 +104,10 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
 
     private void ItemTooltip(TaskPlan plan)
     {
-        var info = texts.Info(plan.Task.Item);
+        var info = ItemTable.Info(plan.Task.Item);
         using var tooltip = ImRaii.Tooltip();
         using var wrap = ImRaii.TextWrapPos(TooltipWidth * ImGuiHelpers.GlobalScale);
-        this.ItemIcon(plan.Task.Item);
+        ItemIcon(plan.Task.Item);
         ImGui.SameLine();
         ImGui.TextColored(Theme.Bright, info.Name);
         ImGui.TextColored(plan.Done ? Theme.Green : Theme.Amber, $"You have {tracker.Snapshot.Items.GetValueOrDefault(plan.Task.Item):N0}, still needed {plan.Remaining:N0}");
@@ -118,7 +122,7 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
         if (!menu)
             return;
         var item = plan.Task.Item;
-        var info = texts.Info(item);
+        var info = ItemTable.Info(item);
         if (!info.IsKeyItem && ImGui.Selectable("Find in my bags and retainers"))
             GameState.FindItem(item);
         if (info.HasRecipe && ImGui.Selectable("Show the recipe"))
@@ -135,33 +139,33 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates, T
 
     public static void JobIcon(uint job, float size) => Icon(JobIcons + job, size);
 
-    public void RelicIcon(Relic relic, uint job)
+    public static void RelicIcon(Relic relic, uint job)
     {
         var weapons = relic.Stages[^1].Weapons;
-        this.ItemIcon((weapons.TryGetValue(job, out var own) ? own : weapons.Values.First())[0]);
+        ItemIcon((weapons.TryGetValue(job, out var own) ? own : weapons.Values.First())[0]);
     }
 
     public void WeaponIcon(Stage stage)
     {
         var weapon = this.Weapon(stage);
-        this.ItemIcon(weapon);
+        ItemIcon(weapon);
         if (ImGui.IsItemHovered())
-            ImGui.SetTooltip(texts.Info(weapon).Name);
+            ImGui.SetTooltip(ItemTable.Info(weapon).Name);
     }
 
     public void WeaponTooltip(Stage stage, string hint)
     {
         var weapon = this.Weapon(stage);
         using var tooltip = ImRaii.Tooltip();
-        Icon(texts.Icon(weapon), WeaponPictureSize * ImGuiHelpers.GlobalScale);
+        Icon(ItemTable.Icon(weapon), WeaponPictureSize * ImGuiHelpers.GlobalScale);
         ImGui.SameLine();
-        ImGui.TextColored(Theme.Bright, texts.Info(weapon).Name);
+        ImGui.TextColored(Theme.Bright, ItemTable.Info(weapon).Name);
         ImGui.TextColored(Theme.Muted, hint);
     }
 
     private uint Weapon(Stage stage) => stage.Weapons[tracker.Job][0];
 
-    private void ItemIcon(uint item) => Icon(texts.Icon(item), ImGui.GetTextLineHeight());
+    private static void ItemIcon(uint item) => Icon(ItemTable.Icon(item), ImGui.GetTextLineHeight());
 
     private static void Icon(uint icon, float size) =>
         ImGui.Image(Services.TextureProvider.GetFromGameIcon(new GameIconLookup(icon)).GetWrapOrEmpty().Handle, new Vector2(size));

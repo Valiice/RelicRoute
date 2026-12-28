@@ -1,7 +1,7 @@
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal sealed unsafe class Storage
 {

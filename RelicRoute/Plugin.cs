@@ -2,6 +2,11 @@ using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
 using RelicRoute.Core;
+using RelicRoute.Dev;
+using RelicRoute.Fates;
+using RelicRoute.Game;
+using RelicRoute.Navigation;
+using RelicRoute.Tracking;
 using RelicRoute.Windows;
 
 namespace RelicRoute;

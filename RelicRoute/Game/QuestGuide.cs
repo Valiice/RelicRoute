@@ -3,7 +3,7 @@ using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal sealed record QuestHint(uint Next, string Text, Spot? At);
 
@@ -28,7 +28,7 @@ internal sealed class QuestGuide(RelicData data)
         var then = talk is null ? "" : $". Then talk to {Describe(talk)}";
         return line.Next == quest
             ? Hint(line, $"Locked. {Start(quest)} to open it{then}")
-            : Hint(line, $"Locked. {Texts.QuestName(quest)} opens it, {line.Left:N0} quests to go. {Start(line.Next)} next{then}");
+            : Hint(line, $"Locked. {GameNames.QuestName(quest)} opens it, {line.Left:N0} quests to go. {Start(line.Next)} next{then}");
     }
 
     public QuestHint? ForQuest(uint quest) =>
@@ -51,10 +51,10 @@ internal sealed class QuestGuide(RelicData data)
     private static string Start(uint quest)
     {
         if (GameState.IsActive(quest))
-            return $"Finish {Texts.QuestName(quest)} from your journal";
-        var fights = FightsBefore(quest).Select(Texts.DutyName).ToList();
+            return $"Finish {GameNames.QuestName(quest)} from your journal";
+        var fights = FightsBefore(quest).Select(GameNames.DutyName).ToList();
         var start = fights.Count == 0 ? "Do" : $"Clear {string.Join(" and ", fights)}, then do";
-        return StartOf(quest) is { } spot ? $"{start} {Texts.QuestName(quest)} from {spot.Name} in {spot.Zone}" : $"{start} {Texts.QuestName(quest)}";
+        return StartOf(quest) is { } spot ? $"{start} {GameNames.QuestName(quest)} from {spot.Name} in {spot.Zone}" : $"{start} {GameNames.QuestName(quest)}";
     }
 
     private QuestLine? LineTo(uint quest)

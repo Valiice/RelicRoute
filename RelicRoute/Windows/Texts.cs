@@ -2,45 +2,10 @@ using System.Globalization;
 using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
+using RelicRoute.Game;
+using RelicRoute.Tracking;
 
-namespace RelicRoute;
-
-internal sealed record SourceRow(Source Source, Spot? At, int Index, string Text, string? Hint);
-
-internal sealed record SourceGroup(string? Title, IReadOnlyList<SourceRow> Rows);
-
-internal sealed record TaskRow(TaskPlan Plan, string Title, string Amount, string? AskedBy, string? Locked, string? Weapon, string? Stored, SourceRow? Best, IReadOnlyList<SourceGroup> Others)
-{
-    public float Fraction => this.Plan.Need == 0 ? 1 : (float)this.Plan.Have / this.Plan.Need;
-}
-
-internal sealed record StageRow(StagePlan Plan, string Title, IReadOnlyList<TaskRow> Open, IReadOnlyList<TaskRow> Done);
-
-internal sealed record QuestRow(uint Quest, string Text, Spot? At, QuestHint? Hint);
-
-internal sealed record QuestRows(string Title, string? Take, IReadOnlyList<QuestRow> Quests);
-
-internal sealed record PurchaseRow(Purchase Purchase, string Title, string Detail, string Verdict);
-
-internal sealed record WaitRow(string Title, IReadOnlyList<TaskPlan> Tasks);
-
-internal sealed record MonsterRow(BookMonster Monster, string Text);
-
-internal sealed record DungeonRow(BookDungeon Dungeon, string Text);
-
-internal sealed record LeveRow(BookLeve Leve, string Text);
-
-internal sealed record BookPart<T>(string Title, IReadOnlyList<T> Open);
-
-internal sealed record BookRows(string Name, BookPart<MonsterRow> Monsters, BookPart<FateSpot> Fates, BookPart<DungeonRow> Dungeons, BookPart<LeveRow> Leves);
-
-internal sealed record TimeRow(string Pace, string PaceHint, string Fastest, string FastestHint, IReadOnlyList<TotalRow> Waits, string? Runs, string? Uncounted);
-
-internal sealed record TotalRow(uint Currency, string Text);
-
-internal sealed record ItemInfo(string Name, string Description, bool HasRecipe, bool IsKeyItem);
-
-internal sealed record CurrencyRows(uint Currency, string Title, bool NearCap, IReadOnlyList<PurchaseRow> Purchases);
+namespace RelicRoute.Windows;
 
 internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 {
@@ -49,9 +14,6 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
     private const int FoldedDuties = 3;
     private static readonly uint[] Currencies = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones, Gil];
 
-    private readonly Dictionary<uint, string> names = [];
-    private readonly Dictionary<uint, uint> icons = [];
-    private readonly Dictionary<uint, ItemInfo> items = [];
     private string lastAdvice = string.Empty;
 
     public IReadOnlyList<StageRow> Stages { get; private set; } = [];
@@ -85,10 +47,10 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         this.Stages = tracker.Plans.Select(this.Describe).ToList();
         this.BuyAhead = Currencies.Select(this.DescribeCurrency).Where(c => c.Purchases.Count > 0).ToList();
         this.Waits = Planner.DropsToWaitFor(tracker.Plans, tracker.Snapshot)
-            .Select(w => new WaitRow($"After you accept the quest \"{QuestName(w.Quest)}\"", w.Tasks))
+            .Select(w => new WaitRow($"After you accept the quest \"{GameNames.QuestName(w.Quest)}\"", w.Tasks))
             .ToList();
         this.Book = tracker.OwnBook is { } active ? DescribeBook(active) : null;
-        this.Totals = Planner.Totals(tracker.Plans).Select(t => new TotalRow(t.Key, $"{t.Value:N0} {this.Currency(t.Key)}")).ToList();
+        this.Totals = Planner.Totals(tracker.Plans).Select(t => new TotalRow(t.Key, $"{t.Value:N0} {ItemTable.Currency(t.Key)}")).ToList();
         this.Quests = tracker.Plans.Count > 0 ? this.DescribeQuests(tracker.Plans[0]) : null;
         this.ClosedDuties = this.DescribeClosedDuties(this.Stages.Count > 0 ? this.Stages[0].Open : []);
         this.TraceAdvice();
@@ -114,7 +76,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
         var advice = new[]
         {
-            choice.NeedsJob && !tracker.OnJob ? $"Switch to {JobName(tracker.Job)} before you take the quest" : null,
+            choice.NeedsJob && !tracker.OnJob ? $"Switch to {GameNames.JobName(tracker.Job)} before you take the quest" : null,
             choice.NeedsWeapon ? turnIn?.Take : null,
         }.OfType<string>().ToList();
 
@@ -136,21 +98,18 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
     private QuestRow Describe(uint quest, QuestStanding standing, HashSet<uint> named)
     {
-        var name = $"\"{QuestName(quest)}\"";
+        var name = $"\"{GameNames.QuestName(quest)}\"";
         var start = QuestGuide.StartOf(quest);
         var giver = start is null ? "" : $" from {start.Name} in {start.Zone}";
         return standing switch
         {
             QuestStanding.Active => new QuestRow(quest, $"Finish {name} from your journal", null, null),
             QuestStanding.OnOtherJob => new QuestRow(quest, $"{name} is still in your journal for another job. Finish that weapon first", null, null),
-            QuestStanding.LevelTooLow => new QuestRow(quest, $"Later: {name}{giver}. Needs level {QuestGuide.LevelFor(quest)}, your {JobName(tracker.Job)} is {GameState.LevelOf(tracker.Job)}", start, null),
+            QuestStanding.LevelTooLow => new QuestRow(quest, $"Later: {name}{giver}. Needs level {QuestGuide.LevelFor(quest)}, your {GameNames.JobName(tracker.Job)} is {GameState.LevelOf(tracker.Job)}", start, null),
             QuestStanding.Later => new QuestRow(quest, $"Later: {name}{giver}", start, guide.ForQuest(quest) is { } hint && named.Add(hint.Next) ? hint : null),
             _ => new QuestRow(quest, $"Take {name}{giver}", start, null),
         };
     }
-
-    public static string JobName(uint job) =>
-        CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Services.DataManager.GetExcelSheet<ClassJob>().GetRow(job).Name.ExtractText());
 
     private Dictionary<uint, QuestHint> DescribeClosedDuties(IReadOnlyList<TaskRow> open)
     {
@@ -162,33 +121,6 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
             .ToDictionary(c => c.Duty, c => c.Hint!);
     }
 
-    public uint Icon(uint item)
-    {
-        if (!this.icons.TryGetValue(item, out var icon))
-            this.icons[item] = icon = ItemRow(item == GameState.StormSeals ? GameState.CompanySeals : item)?.Icon ?? KeyItemRow(item)?.Icon ?? 0;
-        return icon;
-    }
-
-    public ItemInfo Info(uint item)
-    {
-        if (!this.items.TryGetValue(item, out var info))
-        {
-            this.items[item] = info = ItemRow(item) is { } row
-                ? new ItemInfo(row.Name.ExtractText(), row.Description.ExtractText(), Services.DataManager.GetExcelSheet<RecipeLookup>().HasRow(item), IsKeyItem: false)
-                : new ItemInfo(
-                    KeyItemRow(item)?.Name.ExtractText() ?? "?",
-                    Services.DataManager.GetExcelSheet<EventItemHelp>().GetRowOrDefault(item)?.Description.ExtractText() ?? string.Empty,
-                    HasRecipe: false,
-                    IsKeyItem: true);
-        }
-
-        return info;
-    }
-
-    private static Item? ItemRow(uint item) => Services.DataManager.GetExcelSheet<Item>().GetRowOrDefault(item);
-
-    private static EventItem? KeyItemRow(uint item) => Services.DataManager.GetExcelSheet<EventItem>().GetRowOrDefault(item);
-
     private static BookRows DescribeBook(ActiveBook active)
     {
         var book = active.Book;
@@ -196,7 +128,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
             book.Name,
             Part("Enemies", book.Monsters.Select((m, i) => new MonsterRow(m, $"{m.Name} {active.Kills[i]} / {m.Count}")), i => active.Kills[i] >= book.Monsters[i].Count),
             Part("FATEs", book.Fates, i => active.FatesDone[i]),
-            Part("Dungeons", book.Dungeons.Select(d => new DungeonRow(d, $"{DutyName(d.Duty)}: {d.Name}")), i => active.DungeonsDone[i]),
+            Part("Dungeons", book.Dungeons.Select(d => new DungeonRow(d, $"{GameNames.DutyName(d.Duty)}: {d.Name}")), i => active.DungeonsDone[i]),
             Part("Leves", book.Leves.Select(l => new LeveRow(l, l.Company is null ? l.At.Name : $"{l.At.Name}, {l.Company} leve")), i => active.LevesDone[i]));
     }
 
@@ -207,13 +139,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         return new BookPart<T>($"{name} {all.Count - open.Count} / {all.Count}", open);
     }
 
-    public static string DutyName(uint duty) =>
-        Services.DataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(duty)?.Name.ExtractText().FirstCharToUpper() ?? "?";
-
     private static string Plural(string unit, int? count) => count == 1 || unit.EndsWith('s') ? unit : $"{unit}s";
-
-    public static string QuestName(uint quest) =>
-        new string([.. (Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest)?.Name.ExtractText() ?? string.Empty).Where(c => !char.IsBetween(c, '\ue000', '\uf8ff'))]).Trim();
 
     private static string Hours(double minutes) => minutes < 60 ? $"{Math.Max(1, minutes):0} min" : $"{minutes / 60:0.#} h";
 
@@ -226,8 +152,8 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
         var estimate = new Estimator(duties, tracker.Pace, Tracker.Today).For(plans, tracker.Snapshot.Items);
         var spread = estimate.FastestDays > 0 ? $", over at least {Days(estimate.FastestDays)}" : string.Empty;
-        var waits = estimate.Currencies.Select(c => new TotalRow(c.Currency, $"{this.Currency(c.Currency)}: {c.Have:N0} of {c.Need:N0}{(c.Days is { } days ? $", about {Days(days)}" : ", no time known")}")).ToList();
-        var farms = duties.Farms.Where(f => estimate.Currencies.Any(c => c.Currency == f.Key)).Select(f => $"{Environment.NewLine}Best duty to repeat for {this.Currency(f.Key)}: {f.Value.Duty}, {f.Value.PerRun} per run.");
+        var waits = estimate.Currencies.Select(c => new TotalRow(c.Currency, $"{ItemTable.Currency(c.Currency)}: {c.Have:N0} of {c.Need:N0}{(c.Days is { } days ? $", about {Days(days)}" : ", no time known")}")).ToList();
+        var farms = duties.Farms.Where(f => estimate.Currencies.Any(c => c.Currency == f.Key)).Select(f => $"{Environment.NewLine}Best duty to repeat for {ItemTable.Currency(f.Key)}: {f.Value.Duty}, {f.Value.PerRun} per run.");
         return new TimeRow(
             $"{(estimate.OwnPace ? "At your pace" : "At a normal pace")}: about {Days(estimate.Days)}",
             estimate.OwnPace ? "Based on what you earned and how long you spent in duties over the last two weeks."
@@ -237,19 +163,6 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
             waits,
             waits.Count > 0 && estimate.RunMinutes > 0 ? $"Runs and quests: about {Hours(estimate.RunMinutes)}" : null,
             estimate.Uncounted.Count > 0 ? $"Not counted, because it is luck or something you buy or craft: {string.Join(", ", estimate.Uncounted)}" : null);
-    }
-
-    public string Currency(uint item)
-    {
-        if (!this.names.TryGetValue(item, out var name))
-        {
-            name = item == GameState.StormSeals
-                ? "Company Seals"
-                : (ItemRow(item)?.Name.ExtractText() ?? "?").Replace("Allagan Tomestone of ", string.Empty, StringComparison.Ordinal);
-            this.names[item] = name;
-        }
-
-        return name;
     }
 
     private StageRow Describe(StagePlan plan)
@@ -268,27 +181,25 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         {
             var stored = tracker.Snapshot.OnlyStored(weapon);
             if (stored.Total > 0)
-                return $"Get {this.Info(weapon).Name} from your {(stored.Retainers > 0 ? "retainer" : "saddlebag")}";
+                return $"Get {ItemTable.Info(weapon).Name} from your {(stored.Retainers > 0 ? "retainer" : "saddlebag")}";
         }
 
-        return $"Equip {(missing.Count == 1 ? ItemNames(missing) : "sword and shield")}";
+        return $"Equip {(missing.Count == 1 ? ItemTable.Names(missing) : "sword and shield")}";
     }
-
-    public static string ItemNames(IEnumerable<uint> items) => string.Join(" and ", items.Select(i => ItemRow(i)?.Name.ExtractText() ?? "?"));
 
     private string WeaponBefore(StagePlan plan)
     {
         if (plan.Index == 0)
             return "Weapon";
         var weapons = plan.Index == tracker.Owned + 1 ? tracker.CurrentWeapons : tracker.Relic.Stages[plan.Index - 1].Weapons[tracker.Job];
-        return ItemNames(plan.Stage.Tasks.Any(t => t.OneWeaponIsEnough) ? weapons.Take(1) : weapons);
+        return ItemTable.Names(plan.Stage.Tasks.Any(t => t.OneWeaponIsEnough) ? weapons.Take(1) : weapons);
     }
 
     private TaskRow Describe(TaskPlan plan, string weaponName)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source, weaponName);
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, this.Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
-        var quest = plan.Task.QuestToFinish == 0 && plan.Task.Quest != 0 ? $"For {QuestName(plan.Task.Quest)}" : null;
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
+        var quest = plan.Task.QuestToFinish == 0 && plan.Task.Quest != 0 ? $"For {GameNames.QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
             plan.Task.Name,
@@ -333,17 +244,17 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         if (quest == 0)
             return null;
         var opens = source.Price > 0 ? "Sold" : task.Item == 0 ? "Counts" : "Drops";
-        return quest == task.DropsDuringQuest ? $"{opens} once you accept the quest \"{QuestName(quest)}\"" : $"{opens} after the quest \"{QuestName(quest)}\"";
+        return quest == task.DropsDuringQuest ? $"{opens} once you accept the quest \"{GameNames.QuestName(quest)}\"" : $"{opens} after the quest \"{GameNames.QuestName(quest)}\"";
     }
 
-    private string Describe(TaskPlan plan, Source source)
+    private static string Describe(TaskPlan plan, Source source)
     {
         if (source.Trade is { } trade)
-            return plan.Done ? source.Name : this.DescribeTrade(plan, source, trade);
+            return plan.Done ? source.Name : DescribeTrade(plan, source, trade);
 
         if (source.Price > 0)
         {
-            var each = $"{source.Name}: {source.Price:N0} {this.Currency(source.Currency)}";
+            var each = $"{source.Name}: {source.Price:N0} {ItemTable.Currency(source.Currency)}";
             if (source.Yield > 1)
                 each += $" for {source.Yield:0.#}";
             return plan.Done ? each : $"{each}, {plan.Cost(source):N0} in total";
@@ -362,11 +273,11 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
     {
         var purchases = Planner.BuyAhead(tracker.Plans, tracker.Snapshot, currency);
         var balance = tracker.Snapshot.Items.GetValueOrDefault(currency);
-        var cap = ItemRow(currency)?.StackSize ?? 0;
+        var cap = ItemTable.Cap(currency);
         var showCap = currency != Gil && currency != GameState.StormSeals;
         return new CurrencyRows(
             currency,
-            showCap ? $"{this.Currency(currency)}  {balance:N0} / {cap:N0}" : $"{this.Currency(currency)}  {balance:N0}",
+            showCap ? $"{ItemTable.Currency(currency)}  {balance:N0} / {cap:N0}" : $"{ItemTable.Currency(currency)}  {balance:N0}",
             showCap && balance >= cap * NearCap,
             purchases.Select(this.Describe).ToList());
     }
@@ -374,7 +285,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
     private PurchaseRow Describe(Purchase purchase)
     {
         var (task, source) = (purchase.Task, purchase.Source);
-        var detail = source.Trade is { } trade ? $"{purchase.Stage.Name}. {this.DescribeTrade(task, source, trade)}"
+        var detail = source.Trade is { } trade ? $"{purchase.Stage.Name}. {DescribeTrade(task, source, trade)}"
             : $"{purchase.Stage.Name}. {Seller(source)}, {source.Price:N0} each, {task.Cost(source):N0} in total";
         if (this.DescribeLock(task.Task, source) is { } locked)
             detail += $". {locked}";
@@ -383,7 +294,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         if (this.Note(source) is { } note)
             detail += $". {note}";
         var others = task.Task.Sources.Where(s => s.Price > 0 && s.Currency != purchase.Source.Currency && Currencies.Contains(s.Currency)).DistinctBy(s => s.Currency)
-            .Select(s => $"{task.Cost(s):N0} {this.Currency(s.Currency)}").ToList();
+            .Select(s => $"{task.Cost(s):N0} {ItemTable.Currency(s.Currency)}").ToList();
         if (others.Count > 0)
             detail += $". Or use {string.Join(" or ", others)}{(task.Remaining > 1 ? ", or a mix" : "")}";
         return new PurchaseRow(purchase, $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
@@ -416,7 +327,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         };
     }
 
-    private string DescribeTrade(TaskPlan plan, Source source, Trade trade)
+    private static string DescribeTrade(TaskPlan plan, Source source, Trade trade)
     {
         var swap = source.At is { } at && at != trade.At ? $"trade with {at.Name} in {at.Zone}" : null;
         var missing = plan.ToBuy(source);
@@ -425,7 +336,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
 
         var items = missing.Select(m => plan.Stock.GetValueOrDefault(m.Item.Item) is > 0 and { } owned
             ? $"{m.Count:N0}x {m.Item.Name} (you have {owned:N0})" : $"{m.Count:N0}x {m.Item.Name}");
-        var buy = $"Buy {string.Join(" and ", items)} from {trade.From} for {plan.Cost(source):N0} {this.Currency(source.Currency)}";
+        var buy = $"Buy {string.Join(" and ", items)} from {trade.From} for {plan.Cost(source):N0} {ItemTable.Currency(source.Currency)}";
         return swap is null ? buy : $"{buy}, then {swap}";
     }
 }

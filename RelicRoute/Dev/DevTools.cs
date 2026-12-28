@@ -2,9 +2,13 @@ using System.Diagnostics;
 using Dalamud.Game.Text.SeStringHandling;
 using Fate = Lumina.Excel.Sheets.Fate;
 using RelicRoute.Core;
+using RelicRoute.Fates;
+using RelicRoute.Game;
+using RelicRoute.Navigation;
+using RelicRoute.Tracking;
 using RelicRoute.Windows;
 
-namespace RelicRoute;
+namespace RelicRoute.Dev;
 
 internal sealed class DevTools(
     RelicData data,
@@ -35,14 +39,14 @@ internal sealed class DevTools(
         watching = fateWatch.Watching,
         fatesHere = fateWatch.Here.Select(f => $"{f.Name} {f.At.X:0.0} {f.At.Y:0.0}"),
         stages = texts.Stages.Select(s => new { s.Title, open = s.Open.Select(t => $"{t.Title} {t.Amount} | {t.Best?.Text}"), done = s.Done.Select(t => t.Title) }),
-        stored = tracker.Snapshot.Stored.Where(s => s.Value.Total > 0).Select(s => $"{texts.Info(s.Key).Name}: {s.Value.Retainers} retainers, {s.Value.Saddlebag} saddlebag, {tracker.Snapshot.Items[s.Key]} in total"),
+        stored = tracker.Snapshot.Stored.Where(s => s.Value.Total > 0).Select(s => $"{ItemTable.Info(s.Key).Name}: {s.Value.Retainers} retainers, {s.Value.Saddlebag} saddlebag, {tracker.Snapshot.Items[s.Key]} in total"),
         otherWays = texts.Stages.SelectMany(s => s.Open).SelectMany(t => t.Others.Select(g => $"{t.Title}: {g.Title ?? g.Rows[0].Text}")),
         buyAhead = texts.BuyAhead.Select(c => new { c.Title, items = c.Purchases.Select(p => $"{p.Title} | {p.Detail} | {p.Verdict}") }),
-        closed = texts.ClosedDuties.Select(d => $"{Texts.DutyName(d.Key)}: {d.Value.Text}"),
+        closed = texts.ClosedDuties.Select(d => $"{GameNames.DutyName(d.Key)}: {d.Value.Text}"),
         questTitle = $"{texts.Quests?.Title} | {texts.Quests?.Take}",
         questRows = texts.Quests?.Quests.Select(q => $"{q.Text} | {q.At?.X:0.0}, {q.At?.Y:0.0} | {q.Hint?.Text}"),
         turnIn = $"{texts.HandIn?.Text} | {texts.HandIn?.At?.Name} {texts.HandIn?.At?.Zone}",
-        lockedDuties = data.Unlocks.Keys.Select(d => (d, guide.ForDuty(d))).Where(d => d.Item2 is not null).Select(d => $"{Texts.DutyName(d.d)}: {d.Item2!.Text}"),
+        lockedDuties = data.Unlocks.Keys.Select(d => (d, guide.ForDuty(d))).Where(d => d.Item2 is not null).Select(d => $"{GameNames.DutyName(d.d)}: {d.Item2!.Text}"),
         waits = texts.Waits.Select(w => $"{w.Title}: {string.Join(", ", w.Tasks.Select(t => t.Task.Name))}"),
         weapons = texts.Stages.SelectMany(s => s.Open).Where(t => t.Weapon is not null).Select(t => $"{t.Title}: {t.Weapon}"),
         time = new[] { texts.StepTime, texts.RouteTime }.OfType<TimeRow>().Select(t => $"{t.Pace} | {t.Fastest} | {t.FastestHint} | {string.Join("; ", t.Waits.Select(w => w.Text))} | {t.Runs} | {t.Uncounted}"),
@@ -56,20 +60,20 @@ internal sealed class DevTools(
         var tasks = data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).ToList();
         foreach (var task in tasks.Where(t => t.Item != 0))
         {
-            var info = texts.Info(task.Item);
-            if (!info.Name.Equals(task.Name, StringComparison.OrdinalIgnoreCase) || texts.Icon(task.Item) == 0)
-                gaps.Add($"item {task.Item}: {task.Name} is shown as {info.Name}, icon {texts.Icon(task.Item)}");
+            var info = ItemTable.Info(task.Item);
+            if (!info.Name.Equals(task.Name, StringComparison.OrdinalIgnoreCase) || ItemTable.Icon(task.Item) == 0)
+                gaps.Add($"item {task.Item}: {task.Name} is shown as {info.Name}, icon {ItemTable.Icon(task.Item)}");
         }
 
         gaps.AddRange(tasks.SelectMany(t => t.Sources).Select(s => s.Currency).Where(c => c != 0).Distinct()
-            .Where(c => texts.Currency(c) is "?" or "" || texts.Icon(c) == 0).Select(c => $"currency {c}"));
+            .Where(c => ItemTable.Currency(c) is "?" or "" || ItemTable.Icon(c) == 0).Select(c => $"currency {c}"));
         gaps.AddRange(tasks.SelectMany(t => t.Sources.Select(s => s.Duty).Concat(t.Checks.Select(c => c.Duty))).Concat(data.Books.SelectMany(b => b.Dungeons).Select(d => d.Duty))
-            .Where(d => d != 0).Distinct().Where(d => Texts.DutyName(d) is "?" or "").Select(d => $"duty {d}"));
+            .Where(d => d != 0).Distinct().Where(d => GameNames.DutyName(d) is "?" or "").Select(d => $"duty {d}"));
         gaps.AddRange(tasks.SelectMany(t => new[] { t.Quest, t.OnlyBeforeQuest, t.OnlyAfterQuest, t.SoldAfterQuest, t.DropsDuringQuest, t.QuestToFinish }).Where(q => q != 0).Distinct()
-            .Where(q => Texts.QuestName(q).Length == 0).Select(q => $"quest {q}"));
+            .Where(q => GameNames.QuestName(q).Length == 0).Select(q => $"quest {q}"));
         var names = Services.DataManager.GetExcelSheet<Fate>();
-        gaps.AddRange(data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).Where(w => texts.Icon(w) == 0).Select(w => $"weapon {w}"));
-        gaps.AddRange(data.Unlocks.Where(u => Texts.QuestName(u.Value).Length == 0 || QuestGuide.StartOf(u.Value) is null).Select(u => $"unlock {Texts.DutyName(u.Key)}: quest {u.Value} {Texts.QuestName(u.Value)}"));
+        gaps.AddRange(data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Weapons.Values).SelectMany(w => w).Where(w => ItemTable.Icon(w) == 0).Select(w => $"weapon {w}"));
+        gaps.AddRange(data.Unlocks.Where(u => GameNames.QuestName(u.Value).Length == 0 || QuestGuide.StartOf(u.Value) is null).Select(u => $"unlock {GameNames.DutyName(u.Key)}: quest {u.Value} {GameNames.QuestName(u.Value)}"));
         gaps.AddRange(data.Fates.Where(f => names.GetRowOrDefault(f.Id)?.Name.ExtractText() != f.At.Name).Select(f => $"fate {f.Id} {f.At.Name}"));
         return gaps;
     }
@@ -89,8 +93,8 @@ internal sealed class DevTools(
             ["gain-sample"] = () =>
             {
                 var density = data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).First(t => t.Counter == "density");
-                Tracker.PrintGain(new TaskPlan(density, string.Empty, density.Count, 580, [], 0), 16);
-                Tracker.PrintGain(new TaskPlan(density, string.Empty, density.Count, density.Count, [], 0), 16);
+                GainMessage.Print(new TaskPlan(density, string.Empty, density.Count, 580, [], 0), 16);
+                GainMessage.Print(new TaskPlan(density, string.Empty, density.Count, density.Count, [], 0), 16);
             },
             ["gain-light"] = () => tracker.SimulateGain(4652),
             ["relay"] = () => PrintRelay(data.Books[0].Fates[1].At),

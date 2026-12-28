@@ -17,6 +17,14 @@ public class SavedKeysTests
         Assert.Empty(current.Except(saved));
     }
 
+    // Dalamud writes these names into the settings file, so a renamed or moved class loses everything saved.
+    [Fact]
+    public void SavedClassesKeepTheirNames()
+    {
+        Assert.Equal("RelicRoute.Core.Pace", typeof(Pace).FullName);
+        Assert.Equal("RelicRoute.Core.RunTime", typeof(RunTime).FullName);
+    }
+
     private static IEnumerable<string> CurrentKeys()
     {
         foreach (var relic in RelicData.Load().Relics)

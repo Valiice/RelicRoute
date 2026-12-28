@@ -9,7 +9,7 @@
     <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="SavedKeys.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Data\SavedKeys.txt" Link="SavedKeys.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\RelicRoute.Core\RelicRoute.Core.csproj" />

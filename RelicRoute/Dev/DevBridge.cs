@@ -1,7 +1,7 @@
 using System.Text.Json;
 using Dalamud.Plugin.Ipc;
 
-namespace RelicRoute;
+namespace RelicRoute.Dev;
 
 public sealed class DevBridge : IDisposable
 {

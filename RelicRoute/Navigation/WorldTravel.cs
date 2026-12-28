@@ -4,7 +4,7 @@ using Dalamud.Plugin.Ipc.Exceptions;
 using Dalamud.Plugin.Services;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Navigation;
 
 internal sealed class WorldTravel(Travel travel) : IDisposable
 {

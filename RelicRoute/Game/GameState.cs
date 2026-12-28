@@ -6,7 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal static unsafe class GameState
 {
@@ -197,15 +197,4 @@ internal static unsafe class GameState
     private static int Count(uint item) => InventoryManager.Instance()->GetInventoryItemCount(item) + CountHq(item);
 
     private static int CountHq(uint item) => InventoryManager.Instance()->GetInventoryItemCount(item, isHq: true);
-}
-
-internal sealed record ActiveBook(
-    TrialsBook Book,
-    uint Weapon,
-    IReadOnlyList<int> Kills,
-    IReadOnlyList<bool> DungeonsDone,
-    IReadOnlyList<bool> FatesDone,
-    IReadOnlyList<bool> LevesDone)
-{
-    public bool Finished => this.Book.Monsters.Select((m, i) => this.Kills[i] >= m.Count).Concat(this.DungeonsDone).Concat(this.FatesDone).Concat(this.LevesDone).All(done => done);
 }

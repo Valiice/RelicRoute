@@ -2,6 +2,8 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using RelicRoute.Core;
+using RelicRoute.Fates;
+using RelicRoute.Tracking;
 
 namespace RelicRoute.Windows;
 

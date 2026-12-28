@@ -2,7 +2,7 @@ using Dalamud.Game.ClientState.Conditions;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal static class WeaponSwap
 {

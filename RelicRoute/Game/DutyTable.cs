@@ -2,7 +2,7 @@ using Dalamud.Utility;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Game;
 
 internal static class DutyTable
 {

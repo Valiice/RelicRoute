@@ -6,8 +6,9 @@ using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Plugin.Services;
 using Lumina.Excel.Sheets;
 using RelicRoute.Core;
+using RelicRoute.Navigation;
 
-namespace RelicRoute;
+namespace RelicRoute.Fates;
 
 internal sealed record LiveFate(ushort Id, string Name, Spot At, string Status);
 

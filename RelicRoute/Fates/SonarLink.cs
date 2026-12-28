@@ -2,7 +2,7 @@ using System.Text.Json;
 using Dalamud.Interface;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Fates;
 
 internal enum SonarState
 {

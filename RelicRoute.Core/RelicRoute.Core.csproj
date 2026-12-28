@@ -3,6 +3,6 @@
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="relics.json" LogicalName="relics.json" />
+    <EmbeddedResource Include="Data\relics.json" LogicalName="relics.json" />
   </ItemGroup>
 </Project>

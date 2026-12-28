@@ -1,9 +1,10 @@
 using Dalamud.Game.Chat;
 using Dalamud.Game.DutyState;
-using Dalamud.Game.Text.SeStringHandling;
 using RelicRoute.Core;
+using RelicRoute.Fates;
+using RelicRoute.Game;
 
-namespace RelicRoute;
+namespace RelicRoute.Tracking;
 
 internal sealed class Tracker : IDisposable
 {
@@ -12,26 +13,13 @@ internal sealed class Tracker : IDisposable
     private const uint AetherwellFull = 11144;
     private const uint FirstAetherwell = 16551;
     private const int AetherwellSize = 10000;
-    private const string PhantomId = "phantom";
-    private const string Density = "density";
-    private const ushort GainColour = 45;
-    private const ushort TotalColour = 500;
     private static readonly string[] Aetherwells = ["green", "red", "blue", "yellow"];
     private static readonly TimeSpan WeaponUpdateDelay = TimeSpan.FromSeconds(1);
-
-    private static readonly Dictionary<string, (string Relic, int Stage)> WeaponCounters = new()
-    {
-        ["light"] = ("zodiac", 4),
-        ["mahatmaPoints"] = ("zodiac", 6),
-        [Density] = ("anima", 5),
-    };
-
-    private static readonly uint[] Earnings = [GameState.Poetics, GameState.Mathematics, GameState.StormSeals, GameState.AlliedSeals, GameState.BicolorGemstones];
 
     private readonly RelicData data;
     private readonly Configuration config;
     private readonly FateWatch fates;
-    private readonly Dictionary<uint, int> balances = [];
+    private readonly Earnings earnings = new();
     private (uint Duty, DateTime At) dutyStarted;
     private string lastQuests = string.Empty;
     private bool disposed;
@@ -154,7 +142,8 @@ internal sealed class Tracker : IDisposable
         if (!Ready || this.disposed)
             return;
 
-        this.RecordEarnings();
+        if (this.earnings.Record(this.Pace, Today))
+            this.config.Save();
         this.PickDefaults();
         this.Book = this.PreviewBook ?? GameState.ReadBook(this.data.Books);
         this.TickFinishedBook();
@@ -193,7 +182,7 @@ internal sealed class Tracker : IDisposable
     }
 
     private static bool IsFor(ActiveBook book, Relic relic, uint job) =>
-        book.Weapon == 0 ? relic.Id == WeaponCounters["light"].Relic : relic.Stages.Any(s => s.Weapons.GetValueOrDefault(job, []).Contains(book.Weapon));
+        book.Weapon == 0 ? relic.Id == CounterReader.BookRelic : relic.Stages.Any(s => s.Weapons.GetValueOrDefault(job, []).Contains(book.Weapon));
 
     private void TraceQuests()
     {
@@ -226,27 +215,6 @@ internal sealed class Tracker : IDisposable
             return;
         Diagnostics.Event($"duty {duty} ticks {string.Join(", ", ticks)}");
         this.Progress.Ticks.UnionWith(ticks);
-    }
-
-    private void RecordEarnings()
-    {
-        var earned = false;
-        foreach (var currency in Earnings)
-        {
-            var now = GameState.CurrencyCount(currency);
-            // The game reports 0 while a character is still loading.
-            if (this.balances.TryGetValue(currency, out var before) && before > 0 && now > before)
-            {
-                this.Pace.Earn(currency, now - before, Today);
-                Diagnostics.Event($"earned {now - before} of currency {currency}");
-                earned = true;
-            }
-
-            this.balances[currency] = now;
-        }
-
-        if (earned)
-            this.config.Save();
     }
 
     private void PickDefaults()
@@ -284,7 +252,7 @@ internal sealed class Tracker : IDisposable
             this.config.Save();
         }
 
-        ReadCounters(relic, job, owned, snapshot, progress);
+        CounterReader.Read(relic, job, owned, snapshot, progress);
         if (owned >= 0 && owned + 1 < relic.Stages.Count && relic.Stages[owned + 1].Tasks.Any(t => t.Checks.Any(c => c.Book != 0)))
         {
             snapshot.BooksDone.UnionWith(GameState.BooksDone(relic.Stages[owned].Weapons[job]));
@@ -292,36 +260,6 @@ internal sealed class Tracker : IDisposable
         }
 
         return (owned, snapshot, Planner.Plan(relic, job, owned, snapshot, this.config.Route, progress.Choices));
-    }
-
-    private static void ReadCounters(Relic relic, uint job, int owned, Snapshot snapshot, CharacterProgress progress)
-    {
-        foreach (var task in relic.Stages.SelectMany(s => s.Tasks))
-        {
-            if (task.Counter is not null)
-                snapshot.Counters[task.Counter] = progress.Counters.GetValueOrDefault(Planner.CounterKey(relic, job, task));
-        }
-
-        if (relic.Id == PhantomId)
-            snapshot.Counters["paste"] = GameState.PasteDelivered();
-        if (relic.Id == WeaponCounters[Density].Relic && snapshot.Quests.ContainsKey(relic.Stages[WeaponCounters[Density].Stage + 1].TurnIn!.Quest) && AnimaGlass.Density is > 0 and { } density)
-        {
-            snapshot.Counters[Density] = density;
-            snapshot.Exact.Add(Density);
-        }
-
-        if (relic.Id != WeaponCounters["light"].Relic || owned < 0)
-            return;
-
-        var value = GameState.WeaponValue(relic.Stages[owned].Weapons[job][0]);
-        if (owned == WeaponCounters["light"].Stage)
-        {
-            snapshot.Counters["light"] = value;
-        }
-        else if (owned == WeaponCounters["mahatmaPoints"].Stage)
-        {
-            (snapshot.Counters["mahatma"], snapshot.Counters["mahatmaPoints"]) = WeaponProgress.Mahatma(value);
-        }
     }
 
     private IEnumerable<FateSpot> NeededFates()
@@ -350,14 +288,14 @@ internal sealed class Tracker : IDisposable
 
     private void OnLogin()
     {
-        this.balances.Clear();
+        this.earnings.Forget();
         Services.Framework.RunOnTick(this.Refresh, TimeSpan.FromSeconds(5));
     }
 
     // Without this, clicks after logging out would be saved for nobody and the next character's tomestones would count as earned.
     private void OnLogout(int type, int code)
     {
-        this.balances.Clear();
+        this.earnings.Forget();
         this.Job = 0;
     }
 
@@ -376,7 +314,7 @@ internal sealed class Tracker : IDisposable
         if (!this.OnJob || !this.NeedsEquip || !this.Plans[0].Tasks.Any(t => !t.Done && t.Task.Equip && t.Task.IsDoneIn(duty)))
             return;
         Diagnostics.Event($"duty {duty} started without the weapon");
-        Services.ToastGui.ShowError($"Equip {Texts.ItemNames(this.MissingWeapons)} before the last boss dies, or this run will not count.");
+        Services.ToastGui.ShowError($"Equip {ItemTable.Names(this.MissingWeapons)} before the last boss dies, or this run will not count.");
     }
 
     private void OnDutyCompleted(IDutyStateEventArgs args)
@@ -415,13 +353,13 @@ internal sealed class Tracker : IDisposable
     {
         if (this.disposed)
             return;
-        var (relicId, stage) = WeaponCounters[gain.Counter];
+        var (relicId, stage) = CounterReader.StepOf(gain.Counter);
         var relic = this.data.Relics.First(r => r.Id == relicId);
         var job = Services.PlayerState.ClassJob.RowId;
         if (!relic.Stages[stage].Weapons.TryGetValue(job, out var weapons))
             return;
 
-        if (gain.Counter == Density)
+        if (gain.Counter == CounterReader.Density)
         {
             var key = Planner.CounterKey(relic, job, gain.Counter);
             this.Progress.Counters[key] = this.Progress.Counters.GetValueOrDefault(key) + gain.Amount;
@@ -432,23 +370,9 @@ internal sealed class Tracker : IDisposable
         if (Diagnostics.Enabled)
             Diagnostics.Event($"{gain.Counter} +{gain.Amount}, weapon value {GameState.WeaponValue(weapons[0])}, glass {AnimaGlass.Density}, anima quest {GameState.AnimaQuestState()}, now {task?.Have} of {task?.Need}");
         if (task is not null)
-            PrintGain(task, gain.Amount);
+            GainMessage.Print(task, gain.Amount);
 
         this.Refresh();
-    }
-
-    public static void PrintGain(TaskPlan task, int amount)
-    {
-        var runs = task.Runs(new Source(string.Empty, string.Empty) { Yield = amount });
-        Services.ChatGui.Print(
-            new SeStringBuilder()
-                .AddText($"{task.Task.Name} ")
-                .AddUiForeground($"+{amount}", GainColour)
-                .AddText("  |  ")
-                .AddUiForeground($"{task.Have:N0} / {task.Need:N0}", TotalColour)
-                .AddText(task.Done ? "  |  done" : $"  |  {runs:N0} more like this")
-                .Build(),
-            "RelicRoute");
     }
 
     private void OnAether(int well, int amount)
@@ -456,7 +380,7 @@ internal sealed class Tracker : IDisposable
         if (well < 0 || well >= Aetherwells.Length)
             return;
 
-        var phantom = this.data.Relics.First(r => r.Id == PhantomId);
+        var phantom = this.data.Relics.First(r => r.Id == CounterReader.Phantom);
         var key = Planner.CounterKey(phantom, 0, Aetherwells[well]);
         this.Progress.Counters[key] = Math.Min(AetherwellSize, this.Progress.Counters.GetValueOrDefault(key) + amount);
         this.Save();

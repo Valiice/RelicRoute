@@ -8,7 +8,7 @@ using Lumina.Excel.Sheets;
 using Map = Lumina.Excel.Sheets.Map;
 using RelicRoute.Core;
 
-namespace RelicRoute;
+namespace RelicRoute.Navigation;
 
 internal sealed class Travel(RelicData data)
 {
