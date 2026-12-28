@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.8 (2026-12-28)
+- New: "Show all" on the Whole route page lists every dungeon, trial and book in a step, with the finished ones in green.
+
 ## 1.0.7 (2026-12-26)
 - New: "Start here" shows which quest to take first and where.
 - New: "Equip now" puts your relic on with one click.
