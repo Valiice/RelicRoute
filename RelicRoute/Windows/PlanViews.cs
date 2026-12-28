@@ -1,5 +1,6 @@
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Utility.Raii;
+using RelicRoute.Core;
 
 namespace RelicRoute.Windows;
 
@@ -75,6 +76,7 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
                     Widgets.Wrapped(row.Stored, Theme.Amber);
                 if (row.Best is not null)
                     widgets.SourceLine(row.Best, Theme.Muted);
+                DrawChecks(row.Plan);
             }
 
             foreach (var row in stage.Done)
@@ -85,6 +87,26 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
                 if (row.Stored is not null)
                     Widgets.Wrapped(row.Stored, Theme.Amber);
             }
+        }
+    }
+
+    private static void DrawChecks(TaskPlan plan)
+    {
+        if (plan.Task.Checks.Count < 2)
+            return;
+        using var node = ImRaii.TreeNode($"Show all {plan.Task.Checks.Count}", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        if (!node)
+            return;
+        foreach (var check in plan.Task.Checks)
+        {
+            using var id = ImRaii.PushId(check.Name);
+            if (check.Duty != 0)
+            {
+                Widgets.DutyButton(check.Duty, "duty");
+                ImGui.SameLine();
+            }
+
+            Widgets.Wrapped(check.Name, plan.ChecksDone.Contains(check) ? Theme.Green : Theme.Muted);
         }
     }
 
