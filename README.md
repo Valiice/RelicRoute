@@ -40,7 +40,7 @@ The window has three tabs:
 
 Good to know:
 
-- Click a map pin to teleport to the nearest aetheryte. Right-click it to only see the place on the map.
+- Click a map pin to teleport to the nearest aetheryte. Right-click it to only see the place on the map. Either way the NPC gets a red outline, and in a shop the item to buy is marked in red.
 - If the weapon you need is in your bags or armoury, click "Equip now" to put it on. This does not change your gear set, so changing jobs puts the old weapon back.
 - Hover an item to see how many you have. Right-click it to find it in your bags and retainers, see the recipe or copy the name.
 - "About" in front of a number means it is an average, because the amount differs per run.

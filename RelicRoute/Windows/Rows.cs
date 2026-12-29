@@ -3,7 +3,7 @@ using RelicRoute.Game;
 
 namespace RelicRoute.Windows;
 
-internal sealed record SourceRow(Source Source, Spot? At, int Index, string Text, string? Hint);
+internal sealed record SourceRow(Source Source, Spot? At, IReadOnlyList<uint> Items, int Index, string Text, string? Hint);
 
 internal sealed record SourceGroup(string? Title, IReadOnlyList<SourceRow> Rows);
 
@@ -18,7 +18,7 @@ internal sealed record QuestRow(uint Quest, string Text, Spot? At, QuestHint? Hi
 
 internal sealed record QuestRows(string Title, string? Take, IReadOnlyList<QuestRow> Quests);
 
-internal sealed record PurchaseRow(Purchase Purchase, string Title, string Detail, string Verdict);
+internal sealed record PurchaseRow(Purchase Purchase, IReadOnlyList<uint> Items, string Title, string Detail, string Verdict);
 
 internal sealed record WaitRow(string Title, IReadOnlyList<TaskPlan> Tasks);
 

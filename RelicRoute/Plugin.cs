@@ -18,6 +18,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly WindowSystem windowSystem = new("RelicRoute");
     private readonly MainWindow mainWindow;
     private readonly ChangelogWindow changelogWindow;
+    private readonly SellerGuide sellerGuide;
     private readonly WorldTravel worldTravel;
     private readonly FateWatch fateWatch;
     private readonly Tracker tracker;
@@ -40,7 +41,8 @@ public sealed class Plugin : IDalamudPlugin
             this.changelogWindow = new ChangelogWindow(releases, config, () => MarkSeen(config, seenUpTo));
             var data = RelicData.Load();
             var duties = DutyTable.Load();
-            var travel = new Travel(data);
+            this.sellerGuide = new SellerGuide();
+            var travel = new Travel(data, this.sellerGuide);
             this.worldTravel = new WorldTravel(travel);
             this.fateWatch = new FateWatch(config, this.worldTravel);
             this.tracker = new Tracker(data, config, this.fateWatch);
@@ -66,7 +68,7 @@ public sealed class Plugin : IDalamudPlugin
             });
             if (pluginInterface.IsDev)
             {
-                var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases, guide);
+                var devTools = new DevTools(data, config, this.tracker, this.fateWatch, travel, texts, this.mainWindow, this.changelogWindow, releases, guide, this.sellerGuide);
                 this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
             }
 
@@ -92,6 +94,7 @@ public sealed class Plugin : IDalamudPlugin
         this.tracker?.Dispose();
         this.fateWatch?.Dispose();
         this.worldTravel?.Dispose();
+        this.sellerGuide?.Dispose();
     }
 
     private static IReadOnlyList<Release> LoadChangelog()

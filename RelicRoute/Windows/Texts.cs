@@ -198,7 +198,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
     private TaskRow Describe(TaskPlan plan, string weaponName)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source, weaponName);
-        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), i, Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
+        var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), plan.Task.Wares(s), i, Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
         var quest = plan.Task.QuestToFinish == 0 && plan.Task.Quest != 0 ? $"For {GameNames.QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
@@ -297,7 +297,7 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
             .Select(s => $"{task.Cost(s):N0} {ItemTable.Currency(s.Currency)}").ToList();
         if (others.Count > 0)
             detail += $". Or use {string.Join(" or ", others)}{(task.Remaining > 1 ? ", or a mix" : "")}";
-        return new PurchaseRow(purchase, $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
+        return new PurchaseRow(purchase, task.Task.Wares(source), $"{task.Remaining}x {task.Task.Name}", detail, Verdict(purchase));
     }
 
     private string? Note(Source source)

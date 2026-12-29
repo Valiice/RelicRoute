@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.9 (2026-12-29)
+- New: Click a seller's pin and they get a red outline. In their shop, the menu line to pick and the item to buy are marked in red too.
+
 ## 1.0.8 (2026-12-28)
 - New: "Show all" on the Whole route page lists every dungeon, trial and book in a step, with the finished ones in green.
 

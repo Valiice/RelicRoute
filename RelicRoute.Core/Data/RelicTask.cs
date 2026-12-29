@@ -89,6 +89,9 @@ public sealed record RelicTask(string Name)
         };
     }
 
+    public IReadOnlyList<uint> Wares(Source source) =>
+        [.. (source.Trade?.Items ?? []).Select(i => i.Item).Append(this.Item).Where(i => i != 0)];
+
     public bool IsDoneIn(uint duty) => this.Checks.Any(c => c.Duty == duty) || this.Sources.Any(s => s.Duty == duty);
 }
 

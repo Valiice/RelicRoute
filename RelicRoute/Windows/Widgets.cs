@@ -170,15 +170,15 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
     private static void Icon(uint icon, float size) =>
         ImGui.Image(Services.TextureProvider.GetFromGameIcon(new GameIconLookup(icon)).GetWrapOrEmpty().Handle, new Vector2(size));
 
-    public void TravelButton(Spot spot, string id)
+    public void TravelButton(Spot spot, string id, IReadOnlyCollection<uint>? items = null)
     {
         if (IconButton(Map, id, Theme.Blue))
-            travel.Go(spot);
+            travel.Go(spot, items);
         if (!ImGui.IsItemHovered())
             return;
         ImGui.SetTooltip(this.Describe(spot));
         if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
-            travel.ShowOnMap(spot);
+            travel.ShowOnMap(spot, items);
     }
 
     private string Describe(Spot spot)
@@ -239,7 +239,7 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
         }
         else if (row.At is { } spot)
         {
-            this.TravelButton(spot, "travel");
+            this.TravelButton(spot, "travel", row.Items);
             ImGui.SameLine();
         }
 

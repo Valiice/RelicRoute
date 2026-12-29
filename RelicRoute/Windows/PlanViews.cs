@@ -150,7 +150,7 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         Widgets.RightAligned(row.Verdict, color, width);
         if (row.Purchase.Task.Place(row.Purchase.Source) is { } spot)
         {
-            widgets.TravelButton(spot, "buy");
+            widgets.TravelButton(spot, "buy", row.Items);
             ImGui.SameLine();
         }
 

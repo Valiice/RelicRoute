@@ -10,7 +10,7 @@ using RelicRoute.Core;
 
 namespace RelicRoute.Navigation;
 
-internal sealed class Travel(RelicData data)
+internal sealed class Travel(RelicData data, SellerGuide guide)
 {
     private const byte AetheryteMarker = 3;
     public const float RawPerYalm = 1000f;
@@ -19,9 +19,10 @@ internal sealed class Travel(RelicData data)
     private readonly ICallGateSubscriber<uint, byte, bool> lifestreamTeleport = Services.PluginInterface.GetIpcSubscriber<uint, byte, bool>("Lifestream.Teleport");
     private readonly Lazy<List<AetherytePoint>> aetherytes = new(LoadAetherytes);
 
-    public void Go(Spot spot)
+    public void Go(Spot spot, IReadOnlyCollection<uint>? items = null)
     {
         var (flag, territory) = this.Route(spot);
+        guide.Follow([flag, this.Resolve(spot)], items ?? []);
         var aetheryte = this.Nearest(flag, territory);
         if (IsCloseEnough(aetheryte, flag, territory))
         {
@@ -45,9 +46,10 @@ internal sealed class Travel(RelicData data)
             Services.ToastGui.ShowError("Cannot teleport right now.");
     }
 
-    public void ShowOnMap(Spot spot)
+    public void ShowOnMap(Spot spot, IReadOnlyCollection<uint>? items = null)
     {
         var (flag, _) = this.Route(spot);
+        guide.Follow([flag, this.Resolve(spot)], items ?? []);
         if (flag.HasCoordinates)
             OpenMap(flag);
     }

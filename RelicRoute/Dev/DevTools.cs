@@ -1,5 +1,7 @@
 using System.Diagnostics;
+using Dalamud.Game;
 using Dalamud.Game.Text.SeStringHandling;
+using ENpcResident = Lumina.Excel.Sheets.ENpcResident;
 using Fate = Lumina.Excel.Sheets.Fate;
 using RelicRoute.Core;
 using RelicRoute.Fates;
@@ -19,7 +21,9 @@ internal sealed class DevTools(
     Texts texts,
     MainWindow mainWindow,
     ChangelogWindow changelogWindow,
-    IReadOnlyList<Release> releases, QuestGuide guide)
+    IReadOnlyList<Release> releases,
+    QuestGuide guide,
+    SellerGuide sellerGuide)
 {
     public object ReadState() => new
     {
@@ -105,6 +109,7 @@ internal sealed class DevTools(
                              .Concat(data.Books.SelectMany(b => b.Fates.SelectMany(f => new[] { f.At, f.StartsAfter?.At }).OfType<Spot>().Concat(b.Monsters.Select(m => m.At)).Concat(b.Leves.Select(l => l.At)))).DistinctBy(s => (s.Name, s.Territory, s.X)))
                     Diagnostics.Event($"spot {spot.Name} | {spot.Zone} | {travel.Describe(spot).ReplaceLineEndings(" / ")}");
             },
+            ["sellers"] = this.TraceSellers,
             ["equip"] = tracker.EquipWeapons,
             ["watch"] = () => tracker.ToggleFate(data.Books[0].Fates[1].Id),
             ["announce"] = () => fateWatch.Announce(data.Books[0].Fates[1].Id, "Make It Rain", data.Books[0].Fates[1].At, "test"),
@@ -135,6 +140,8 @@ internal sealed class DevTools(
             actions[$"book-half-{book.Id}"] = () => tracker.PreviewBook = new ActiveBook(book, 0, [.. book.Monsters.Select(m => m.Count)], [true, false, true], [true, false, false], [true, true, true]);
         }
 
+        foreach (var (task, source) in this.Bought())
+            actions[$"seller-{source.At!.Name}-{task.Item}"] = () => sellerGuide.Follow([source.Trade?.At ?? source.At], task.Wares(source));
         foreach (var view in Enum.GetValues<View>())
             actions[$"view-{view}"] = () => mainWindow.View = view;
         foreach (var relic in data.Relics)
@@ -146,6 +153,22 @@ internal sealed class DevTools(
         foreach (var spot in data.Books.SelectMany(b => b.Fates).Select(f => f.At).Concat(data.Quartermasters).Concat(data.Gateways.Select(g => g.At).OfType<Spot>()))
             actions[$"describe-{spot.Name}"] = () => Diagnostics.Event(travel.Describe(spot));
         return actions;
+    }
+
+    private IEnumerable<(RelicTask Task, Source Source)> Bought() =>
+        data.Relics.SelectMany(r => r.Stages).SelectMany(s => s.Tasks).SelectMany(t => t.Sources.Where(s => s is { At: not null } && (s.Price > 0 || s.Trade is not null)).Select(s => (t, s)));
+
+    private void TraceSellers()
+    {
+        var names = Services.DataManager.GetExcelSheet<ENpcResident>(ClientLanguage.English).ToLookup(n => n.Singular.ExtractText(), n => n.RowId, StringComparer.OrdinalIgnoreCase);
+        foreach (var (task, source) in this.Bought())
+        {
+            foreach (var spot in new[] { source.Trade?.At, source.At }.OfType<Spot>().Distinct())
+            {
+                var menus = names[spot.Name].SelectMany(n => ShopTable.MenusTo(n, task.Wares(source))).Distinct();
+                Diagnostics.Event($"seller {spot.Name} | {spot.Zone} | {task.Name} {task.Item} | {names[spot.Name].Count()} npcs | {string.Join(" > ", menus)}");
+            }
+        }
     }
 
     private double TimeRefresh()
