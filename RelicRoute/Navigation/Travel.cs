@@ -1,3 +1,4 @@
+using System.Reflection;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using Dalamud.Plugin.Ipc;
 using Dalamud.Plugin.Ipc.Exceptions;
@@ -69,13 +70,16 @@ internal sealed class Travel(RelicData data, SellerGuide guide)
         Diagnostics.Event($"opened duty {duty}");
     }
 
+    // Dalamud wraps whatever the other plugin throws in a TargetInvocationException.
+    public static bool IsLifestreamError(Exception e) => e is IpcError or TargetInvocationException;
+
     public bool IsBusy()
     {
         try
         {
             return this.lifestreamBusy.InvokeFunc();
         }
-        catch (IpcError)
+        catch (Exception e) when (IsLifestreamError(e))
         {
             return false;
         }
@@ -144,7 +148,7 @@ internal sealed class Travel(RelicData data, SellerGuide guide)
         {
             return !this.IsBusy() && this.lifestreamTeleport.InvokeFunc(aetheryte, 0);
         }
-        catch (IpcError e)
+        catch (Exception e) when (IsLifestreamError(e))
         {
             Diagnostics.Event($"Lifestream not available ({e.GetType().Name}), using the game teleport");
             return Telepo.Instance()->Teleport(aetheryte, 0);

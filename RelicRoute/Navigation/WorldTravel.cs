@@ -1,6 +1,5 @@
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Plugin.Ipc;
-using Dalamud.Plugin.Ipc.Exceptions;
 using Dalamud.Plugin.Services;
 using RelicRoute.Core;
 
@@ -12,7 +11,7 @@ internal sealed class WorldTravel(Travel travel) : IDisposable
     private static readonly TimeSpan GiveUpAfter = TimeSpan.FromMinutes(5);
 
     private readonly ICallGateSubscriber<string, bool> changeWorld = Services.PluginInterface.GetIpcSubscriber<string, bool>("Lifestream.ChangeWorld");
-    private (Spot Spot, string World)? pending;
+    private (Spot Spot, string World, ulong Character)? pending;
     private TimeSpan sincePoll;
     private TimeSpan waited;
 
@@ -35,7 +34,7 @@ internal sealed class WorldTravel(Travel travel) : IDisposable
             return;
         }
 
-        this.pending = (spot, world);
+        this.pending = (spot, world, Services.PlayerState.ContentId);
         this.sincePoll = this.waited = TimeSpan.Zero;
         Services.Framework.Update += this.OnUpdate;
     }
@@ -56,7 +55,7 @@ internal sealed class WorldTravel(Travel travel) : IDisposable
         {
             return this.changeWorld.InvokeFunc(world);
         }
-        catch (IpcError e)
+        catch (Exception e) when (Travel.IsLifestreamError(e))
         {
             Diagnostics.Error(e, "world change");
             return false;
@@ -74,6 +73,11 @@ internal sealed class WorldTravel(Travel travel) : IDisposable
         if (this.waited > GiveUpAfter)
         {
             Diagnostics.Event($"gave up waiting to arrive on {trip.World}");
+            this.Stop();
+        }
+        else if (Services.PlayerState.ContentId is not 0 and var character && character != trip.Character)
+        {
+            Diagnostics.Event($"trip to {trip.World} dropped, another character logged in");
             this.Stop();
         }
         else if (CurrentWorld == trip.World && Services.ObjectTable.LocalPlayer is not null && !Services.Condition[ConditionFlag.BetweenAreas] && !travel.IsBusy())
