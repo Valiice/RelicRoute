@@ -7,6 +7,10 @@ namespace RelicRoute.Game;
 
 internal sealed record QuestHint(uint Next, string Text, Spot? At);
 
+internal sealed record Fight(uint Content, uint Duty);
+
+internal sealed record QuestNeeds(Prerequisites Before, Fight[] Fights);
+
 internal sealed class QuestGuide(RelicData data)
 {
     private const byte AnyIsEnough = 2;
@@ -17,6 +21,7 @@ internal sealed class QuestGuide(RelicData data)
     private static readonly uint[] BeforeHisDarkMateria = [65893, 65894, 65895, 65896];
 
     private readonly Dictionary<uint, QuestLine> lines = [];
+    private readonly Dictionary<uint, QuestNeeds> needs = [];
 
     public QuestHint? ForDuty(uint duty)
     {
@@ -27,13 +32,13 @@ internal sealed class QuestGuide(RelicData data)
             return talk is null ? new QuestHint(0, "You have not unlocked this yet", null) : new QuestHint(0, $"Locked. Talk to {Describe(talk)}", talk.At);
         var then = talk is null ? "" : $". Then talk to {Describe(talk)}";
         return line.Next == quest
-            ? Hint(line, $"Locked. {Start(quest)} to open it{then}")
-            : Hint(line, $"Locked. {GameNames.QuestName(quest)} opens it, {line.Left:N0} quests to go. {Start(line.Next)} next{then}");
+            ? Hint(line, $"Locked. {this.Start(quest)} to open it{then}")
+            : Hint(line, $"Locked. {GameNames.QuestName(quest)} opens it, {line.Left:N0} quests to go. {this.Start(line.Next)} next{then}");
     }
 
     public QuestHint? ForQuest(uint quest) =>
         this.LineTo(quest) is { } line && line.Next != quest
-            ? Hint(line, $"{Quests(line.Left - 1)} before this one. {Start(line.Next)} next")
+            ? Hint(line, $"{Quests(line.Left - 1)} before this one. {this.Start(line.Next)} next")
             : null;
 
     public static bool IsOpen(uint quest) =>
@@ -48,11 +53,11 @@ internal sealed class QuestGuide(RelicData data)
 
     private static QuestHint Hint(QuestLine line, string text) => new(line.Next, text, GameState.IsActive(line.Next) ? null : StartOf(line.Next));
 
-    private static string Start(uint quest)
+    private string Start(uint quest)
     {
         if (GameState.IsActive(quest))
             return $"Finish {GameNames.QuestName(quest)} from your journal";
-        var fights = FightsBefore(quest).Select(GameNames.DutyName).ToList();
+        var fights = this.FightsBefore(quest).Select(GameNames.DutyName).ToList();
         var start = fights.Count == 0 ? "Do" : $"Clear {string.Join(" and ", fights)}, then do";
         return StartOf(quest) is { } spot ? $"{start} {GameNames.QuestName(quest)} from {spot.Name} in {spot.Zone}" : $"{start} {GameNames.QuestName(quest)}";
     }
@@ -68,23 +73,32 @@ internal sealed class QuestGuide(RelicData data)
         return this.lines[quest] = line;
     }
 
-    private static IEnumerable<uint> FightsBefore(uint quest) =>
-        Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest)?.InstanceContent
-            .Where(c => c.RowId != 0 && !GameState.IsCleared(c.RowId))
-            .Select(c => c.ValueNullable?.ContentFinderCondition.RowId ?? 0)
-            .Where(d => d != 0) ?? [];
+    private IEnumerable<uint> FightsBefore(uint quest) => this.NeedsOf(quest).Fights.Where(f => !GameState.IsCleared(f.Content)).Select(f => f.Duty);
 
     private Prerequisites Before(uint quest)
     {
         if (quest == HisDarkMateria)
             return new Prerequisites(BeforeHisDarkMateria, AnyIsEnough: false);
+        var (before, fights) = this.NeedsOf(quest);
+        if (before.AnyIsEnough || fights.Length == 0)
+            return before;
+        var openers = this.FightsBefore(quest).Select(d => data.Unlocks.GetValueOrDefault(d)).Where(q => q != 0);
+        return new Prerequisites([.. before.Quests, .. openers], AnyIsEnough: false);
+    }
+
+    private QuestNeeds NeedsOf(uint quest) => this.needs.TryGetValue(quest, out var known) ? known : this.needs[quest] = ReadNeeds(quest);
+
+    private static QuestNeeds ReadNeeds(uint quest)
+    {
         if (Services.DataManager.GetExcelSheet<Quest>().GetRowOrDefault(quest) is not { } row)
-            return new Prerequisites([], AnyIsEnough: false);
-        var quests = row.PreviousQuest.Select(q => q.RowId).Where(q => q != 0).ToList();
-        if (row.PreviousQuestJoin == AnyIsEnough)
-            return new Prerequisites(quests, AnyIsEnough: true);
-        var openers = FightsBefore(quest).Select(d => data.Unlocks.GetValueOrDefault(d)).Where(q => q != 0);
-        return new Prerequisites([.. quests, .. openers], AnyIsEnough: false);
+            return new QuestNeeds(new Prerequisites([], AnyIsEnough: false), []);
+        var quests = row.PreviousQuest.Select(q => q.RowId).Where(q => q != 0).ToArray();
+        var fights = row.InstanceContent
+            .Where(c => c.RowId != 0)
+            .Select(c => new Fight(c.RowId, c.ValueNullable?.ContentFinderCondition.RowId ?? 0))
+            .Where(f => f.Duty != 0)
+            .ToArray();
+        return new QuestNeeds(new Prerequisites(quests, row.PreviousQuestJoin == AnyIsEnough), fights);
     }
 
     public static bool IsUnlocked(uint duty)
