@@ -22,6 +22,7 @@ internal sealed class QuestGuide(RelicData data)
 
     private readonly Dictionary<uint, QuestLine> lines = [];
     private readonly Dictionary<uint, QuestNeeds> needs = [];
+    private ulong character;
 
     public QuestHint? ForDuty(uint duty)
     {
@@ -64,6 +65,12 @@ internal sealed class QuestGuide(RelicData data)
 
     private QuestLine? LineTo(uint quest)
     {
+        if (this.character != Services.PlayerState.ContentId)
+        {
+            this.character = Services.PlayerState.ContentId;
+            this.lines.Clear();
+        }
+
         if (this.lines.TryGetValue(quest, out var known) && !GameState.IsQuestDone(known.Next))
             return known;
         this.lines.Remove(quest);
