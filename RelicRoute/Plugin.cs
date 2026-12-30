@@ -16,6 +16,7 @@ public sealed class Plugin : IDalamudPlugin
     private const string CommandName = "/relicroute";
 
     private readonly WindowSystem windowSystem = new("RelicRoute");
+    private readonly Configuration config;
     private readonly MainWindow mainWindow;
     private readonly ChangelogWindow changelogWindow;
     private readonly SellerGuide sellerGuide;
@@ -32,7 +33,7 @@ public sealed class Plugin : IDalamudPlugin
         // Dalamud never calls Dispose on a plugin whose ctor threw, so tear down ourselves.
         try
         {
-            var config = Configuration.Load(pluginInterface);
+            var config = this.config = Configuration.Load(pluginInterface);
             Diagnostics.Start(config.DebugTrace);
             var current = typeof(Plugin).Assembly.GetName().Version ?? new Version();
             var all = LoadChangelog();
@@ -95,6 +96,7 @@ public sealed class Plugin : IDalamudPlugin
         this.fateWatch?.Dispose();
         this.worldTravel?.Dispose();
         this.sellerGuide?.Dispose();
+        this.config?.FinishSaving();
     }
 
     private static IReadOnlyList<Release> LoadChangelog()

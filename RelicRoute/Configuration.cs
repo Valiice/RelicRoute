@@ -1,12 +1,29 @@
 using System.Numerics;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
+using Newtonsoft.Json;
 using RelicRoute.Core;
 
 namespace RelicRoute;
 
 public class Configuration : IPluginConfiguration
 {
+    // GetPluginConfig reads the file back, so this has to match what SavePluginConfig writes.
+    private static readonly JsonSerializerSettings DalamudFormat = new()
+    {
+        TypeNameAssemblyFormatHandling = TypeNameAssemblyFormatHandling.Simple,
+        TypeNameHandling = TypeNameHandling.Objects,
+    };
+
+    private static readonly TimeSpan UnloadPatience = TimeSpan.FromSeconds(5);
+
+    private readonly BackgroundSaver saver;
+
+    public Configuration() => this.saver = new BackgroundSaver(
+        () => JsonConvert.SerializeObject(this, Formatting.Indented, DalamudFormat),
+        text => Services.FileStorage.WriteAllTextAsync(Services.PluginInterface.ConfigFile.FullName, text),
+        e => Diagnostics.Error(e, "save settings"));
+
     public int Version { get; set; } = 1;
 
     public bool DebugTrace { get; set; }
@@ -34,7 +51,19 @@ public class Configuration : IPluginConfiguration
     public static Configuration Load(IDalamudPluginInterface pluginInterface) =>
         pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
 
-    public void Save() => Services.PluginInterface.SavePluginConfig(this);
+    public void Save() => this.saver.Save();
+
+    public void FinishSaving()
+    {
+        try
+        {
+            this.saver.Finish(UnloadPatience, () => Services.PluginInterface.SavePluginConfig(this));
+        }
+        catch (Exception e)
+        {
+            Diagnostics.Error(e, "save settings on unload");
+        }
+    }
 }
 
 public class CharacterProgress
