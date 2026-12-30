@@ -15,6 +15,8 @@ namespace RelicRoute.Windows;
 
 internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
 {
+    public const string WeaponSeen = "RelicRoute sees this weapon, or a later one, in your bags, saddlebag or on a retainer.";
+
     private const float TooltipWidth = 320;
     private const float WeaponPictureSize = 40;
     private const uint JobIcons = 62100;
@@ -30,10 +32,12 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
 
     public static bool IconButton(string icon, string id, Vector4 color)
     {
+        var size = new Vector2(ImGui.GetTextLineHeight());
         using var pushed = ImRaii.PushId(id);
         using var font = ImRaii.PushFont(UiBuilder.IconFont);
         using var colors = ImRaii.PushColor(ImGuiCol.Text, color).Push(ImGuiCol.Button, Vector4.Zero);
-        return ImGui.SmallButton(icon);
+        using var style = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, Vector2.Zero);
+        return ImGui.Button(icon, size);
     }
 
     public static void Wrapped(string text, Vector4 color)
@@ -44,7 +48,7 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
 
     public static void RightAligned(string text, Vector4 color, float panelWidth)
     {
-        var edge = panelWidth - (Theme.PanelPadding * ImGuiHelpers.GlobalScale);
+        var edge = Theme.PanelRight(panelWidth);
         ImGui.SameLine();
         ImGui.SetCursorPosX(Math.Max(ImGui.GetCursorPosX(), edge - ImGui.CalcTextSize(text).X));
         ImGui.TextColored(color, text);
@@ -94,6 +98,12 @@ internal sealed class Widgets(Travel travel, Tracker tracker, FateWatch fates)
             this.CurrencyIcon(wait.Currency);
             ImGui.SameLine();
             ImGui.TextColored(Theme.Muted, wait.Text);
+            if (wait.Duty == 0)
+                continue;
+            using var id = ImRaii.PushId((int)wait.Currency);
+            DutyButton(wait.Duty, "farm");
+            ImGui.SameLine();
+            Wrapped(wait.Tip, Theme.Blue);
         }
 
         if (row.Runs is not null)

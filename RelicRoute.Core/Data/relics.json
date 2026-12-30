@@ -35,6 +35,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Aeolian Scimitar",
               "item": 5681,
+              "meldedInto": 1670,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -80,6 +81,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Wildling's Cesti",
               "item": 5671,
+              "meldedInto": 1740,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -125,6 +127,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Barbarian's Bardiche",
               "item": 5681,
+              "meldedInto": 1810,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -170,6 +173,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Sanguine Scepter",
               "item": 5676,
+              "meldedInto": 2102,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -215,6 +219,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Madman's Whispering Rod",
               "item": 5721,
+              "meldedInto": 2049,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -260,6 +265,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Champion's Lance",
               "item": 5671,
+              "meldedInto": 1879,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -305,6 +311,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Longarm's Composite Bow",
               "item": 5666,
+              "meldedInto": 1949,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -350,6 +357,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Vamper's Knives",
               "item": 5666,
+              "meldedInto": 9224,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -395,6 +403,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Erudite's Picatrix of Healing",
               "item": 5721,
+              "meldedInto": 2201,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -440,6 +449,7 @@
               "doneAfterStep": 3,
               "tip": "Meld both into the Erudite's Picatrix of Casting",
               "item": 5676,
+              "meldedInto": 2202,
               "count": 2,
               "sources": [{"via": "gil", "name": "Market board", "note": "Tradeable, price varies"}]
             },
@@ -471,6 +481,116 @@
             },
             {
               "name": "Radz-at-Han Quenching Oil",
+              "jobs": [19],
+              "trackedByQuest": 66656,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [20],
+              "trackedByQuest": 66657,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [21],
+              "trackedByQuest": 66655,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [22],
+              "trackedByQuest": 66658,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [23],
+              "trackedByQuest": 66661,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [24],
+              "trackedByQuest": 66660,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [25],
+              "trackedByQuest": 66659,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [27],
+              "trackedByQuest": 66662,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [28],
+              "trackedByQuest": 66663,
+              "tip": "The last thing Gerolt asks for.",
+              "item": 6267,
+              "count": 1,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 15, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 15, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Radz-at-Han Quenching Oil",
+              "jobs": [30],
+              "trackedByQuest": 67115,
               "tip": "The last thing Gerolt asks for.",
               "item": 6267,
               "count": 1,
@@ -691,6 +811,117 @@
             },
             {
               "name": "Superior Enchanted Ink",
+              "jobs": [19],
+              "trackedByQuest": 66998,
+              "proofs": [7873],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [20],
+              "trackedByQuest": 66998,
+              "proofs": [7874],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [21],
+              "trackedByQuest": 66998,
+              "proofs": [7875],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [22],
+              "trackedByQuest": 66998,
+              "proofs": [7876],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [23],
+              "trackedByQuest": 66998,
+              "proofs": [7877],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [24],
+              "trackedByQuest": 66998,
+              "proofs": [7878],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [25],
+              "trackedByQuest": 66998,
+              "proofs": [7879],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [27],
+              "trackedByQuest": 66998,
+              "proofs": [7880],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [28],
+              "trackedByQuest": 66998,
+              "proofs": [7881],
+              "item": 7885,
+              "count": 3,
+              "sources": [
+                {"via": "tomestones", "name": "Auriana", "currency": 28, "price": 25, "at": {"name": "Auriana", "zone": "Mor Dhona", "territory": 156, "map": 25, "x": 22.7, "y": 6.7}},
+                {"via": "tomestones", "name": "Hismena", "currency": 28, "price": 25, "at": {"name": "Hismena", "zone": "Idyllshire", "territory": 478, "map": 257, "x": 5.8, "y": 5.3}}
+              ]
+            },
+            {
+              "name": "Superior Enchanted Ink",
+              "jobs": [30],
+              "trackedByQuest": 66998,
+              "proofs": [9255],
               "item": 7885,
               "count": 3,
               "sources": [
@@ -873,7 +1104,12 @@
             },
             {
               "name": "Bombard Core",
-              "proofs": [9506, 9507, 9508, 9509],
+              "handOvers": [
+                {"quest": 65893, "doneAfterStep": 1, "proof": 9506},
+                {"quest": 65894, "proof": 9507},
+                {"quest": 65895, "proof": 9508},
+                {"quest": 65896, "doneAfterStep": 1, "proof": 9509}
+              ],
               "tip": "One for each of the four quests.",
               "item": 9539,
               "count": 4,
@@ -891,7 +1127,12 @@
             },
             {
               "name": "Sacred Spring Water",
-              "proofs": [9506, 9507, 9508, 9509],
+              "handOvers": [
+                {"quest": 65893, "doneAfterStep": 1, "proof": 9506},
+                {"quest": 65894, "proof": 9507},
+                {"quest": 65895, "proof": 9508},
+                {"quest": 65896, "doneAfterStep": 1, "proof": 9509}
+              ],
               "tip": "One for each of the four quests",
               "item": 9540,
               "count": 4,
@@ -911,6 +1152,8 @@
             },
             {
               "name": "Bronze Lake Crystal",
+              "trackedByQuest": 65893,
+              "doneAfterStep": 1,
               "quest": 65893,
               "proofs": [9506],
               "item": 9538,
@@ -954,6 +1197,8 @@
             },
             {
               "name": "Horn of the Beast",
+              "trackedByQuest": 65893,
+              "doneAfterStep": 2,
               "quest": 65893,
               "proofs": [9506],
               "dropsDuringQuest": 65893,
@@ -967,6 +1212,8 @@
             },
             {
               "name": "Gobmachine Bangplate",
+              "trackedByQuest": 65893,
+              "doneAfterStep": 2,
               "quest": 65893,
               "proofs": [9506],
               "dropsDuringQuest": 65893,
@@ -980,6 +1227,8 @@
             },
             {
               "name": "Narasimha Hide",
+              "trackedByQuest": 65893,
+              "doneAfterStep": 4,
               "quest": 65893,
               "proofs": [9506],
               "dropsDuringQuest": 65893,
@@ -993,6 +1242,8 @@
             },
             {
               "name": "Sickle Fang",
+              "trackedByQuest": 65893,
+              "doneAfterStep": 4,
               "quest": 65893,
               "proofs": [9506],
               "dropsDuringQuest": 65893,
@@ -1014,6 +1265,8 @@
             },
             {
               "name": "Allagan Resin",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 1,
               "quest": 65894,
               "proofs": [9507],
               "item": 9542,
@@ -1023,6 +1276,8 @@
             },
             {
               "name": "Perfect Pestle",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 6,
               "quest": 65894,
               "proofs": [9507],
               "hq": true,
@@ -1040,6 +1295,8 @@
             },
             {
               "name": "Perfect Mortar",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 6,
               "quest": 65894,
               "proofs": [9507],
               "hq": true,
@@ -1057,6 +1314,8 @@
             },
             {
               "name": "Vale Bubo",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 2,
               "quest": 65894,
               "proofs": [9507],
               "dropsDuringQuest": 65894,
@@ -1070,6 +1329,8 @@
             },
             {
               "name": "Voidweave",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 2,
               "quest": 65894,
               "proofs": [9507],
               "dropsDuringQuest": 65894,
@@ -1083,6 +1344,8 @@
             },
             {
               "name": "Amdapor Vellum",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 4,
               "quest": 65894,
               "proofs": [9507],
               "dropsDuringQuest": 65894,
@@ -1096,6 +1359,8 @@
             },
             {
               "name": "Indigo Pearl",
+              "trackedByQuest": 65894,
+              "doneAfterStep": 4,
               "quest": 65894,
               "proofs": [9507],
               "dropsDuringQuest": 65894,
@@ -1126,6 +1391,8 @@
             },
             {
               "name": "Perfect Vellum",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 9,
               "quest": 65895,
               "proofs": [9508],
               "hq": true,
@@ -1143,6 +1410,8 @@
             },
             {
               "name": "Perfect Pounce",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 9,
               "quest": 65895,
               "proofs": [9508],
               "hq": true,
@@ -1160,6 +1429,8 @@
             },
             {
               "name": "Tonberry King Blood",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 1,
               "quest": 65895,
               "proofs": [9508],
               "dropsDuringQuest": 65895,
@@ -1173,6 +1444,8 @@
             },
             {
               "name": "Royal Gigant Blood",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 3,
               "quest": 65895,
               "proofs": [9508],
               "dropsDuringQuest": 65895,
@@ -1186,6 +1459,8 @@
             },
             {
               "name": "Kraken Blood",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 5,
               "quest": 65895,
               "proofs": [9508],
               "dropsDuringQuest": 65895,
@@ -1199,6 +1474,8 @@
             },
             {
               "name": "Vicegerent Blood",
+              "trackedByQuest": 65895,
+              "doneAfterStep": 7,
               "quest": 65895,
               "proofs": [9508],
               "dropsDuringQuest": 65895,
@@ -1220,6 +1497,8 @@
             },
             {
               "name": "Brass Kettle",
+              "trackedByQuest": 65896,
+              "doneAfterStep": 1,
               "quest": 65896,
               "proofs": [9509],
               "item": 9544,
@@ -1263,6 +1542,8 @@
             },
             {
               "name": "Lost Treasure of Amdapor",
+              "trackedByQuest": 65896,
+              "doneAfterStep": 3,
               "quest": 65896,
               "proofs": [9509],
               "dropsDuringQuest": 65896,
@@ -1276,6 +1557,8 @@
             },
             {
               "name": "Lost Treasure of Pharos Sirius",
+              "trackedByQuest": 65896,
+              "doneAfterStep": 3,
               "quest": 65896,
               "proofs": [9509],
               "dropsDuringQuest": 65896,
@@ -1289,6 +1572,8 @@
             },
             {
               "name": "Lost Treasure of the Tam-Tara Deepcroft",
+              "trackedByQuest": 65896,
+              "doneAfterStep": 3,
               "quest": 65896,
               "proofs": [9509],
               "dropsDuringQuest": 65896,
@@ -1302,6 +1587,8 @@
             },
             {
               "name": "Lost Treasure of the Stone Vigil",
+              "trackedByQuest": 65896,
+              "doneAfterStep": 5,
               "quest": 65896,
               "proofs": [9509],
               "dropsDuringQuest": 65896,
@@ -2522,6 +2809,7 @@
             },
             {
               "name": "10 logos actions recorded",
+              "perCharacter": true,
               "counter": "logos",
               "manual": true,
               "count": 10,
@@ -2567,6 +2855,7 @@
             },
             {
               "name": "20 logos actions recorded",
+              "perCharacter": true,
               "counter": "logos",
               "manual": true,
               "count": 20,
@@ -2629,6 +2918,7 @@
             },
             {
               "name": "30 logos actions recorded",
+              "perCharacter": true,
               "counter": "logos",
               "manual": true,
               "count": 30,
@@ -3730,6 +4020,8 @@
           "tasks": [
             {
               "name": "Rroneek Glue",
+              "trackedByQuest": 70916,
+              "doneAfterStep": 2,
               "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46854,
@@ -3739,6 +4031,8 @@
             },
             {
               "name": "Ut'ohmu Siderite",
+              "trackedByQuest": 70916,
+              "doneAfterStep": 2,
               "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46852,
@@ -3751,6 +4045,8 @@
             },
             {
               "name": "Synthetic Dark Matter Alpha",
+              "trackedByQuest": 70916,
+              "doneAfterStep": 2,
               "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46855,
@@ -3762,6 +4058,8 @@
             },
             {
               "name": "Synthetic Dark Matter Beta",
+              "trackedByQuest": 70916,
+              "doneAfterStep": 2,
               "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46856,
@@ -3773,6 +4071,8 @@
             },
             {
               "name": "Synthetic Dark Matter Gamma",
+              "trackedByQuest": 70916,
+              "doneAfterStep": 2,
               "onlyBeforeQuest": 70916,
               "quest": 70916,
               "item": 46857,
@@ -3899,6 +4199,8 @@
           "tasks": [
             {
               "name": "Umbral Clay",
+              "trackedByQuest": 70990,
+              "doneAfterStep": 4,
               "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50054,
@@ -3908,6 +4210,8 @@
             },
             {
               "name": "Aspected Aetheroconductor",
+              "trackedByQuest": 70990,
+              "doneAfterStep": 4,
               "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50056,
@@ -3919,6 +4223,8 @@
             },
             {
               "name": "Aspected Aether Agglomerate",
+              "trackedByQuest": 70990,
+              "doneAfterStep": 4,
               "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50055,
@@ -3930,6 +4236,8 @@
             },
             {
               "name": "Aspected Aetherocatalyst",
+              "trackedByQuest": 70990,
+              "doneAfterStep": 4,
               "onlyBeforeQuest": 70990,
               "quest": 70990,
               "item": 50057,
@@ -4029,6 +4337,8 @@
           "tasks": [
             {
               "name": "Monarch Whetstone",
+              "trackedByQuest": 71038,
+              "doneAfterStep": 3,
               "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50970,
@@ -4038,6 +4348,8 @@
             },
             {
               "name": "Ancestral Alloy Ingot",
+              "trackedByQuest": 71038,
+              "doneAfterStep": 3,
               "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50972,
@@ -4049,6 +4361,8 @@
             },
             {
               "name": "Ascendant Twine",
+              "trackedByQuest": 71038,
+              "doneAfterStep": 3,
               "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50971,
@@ -4060,6 +4374,8 @@
             },
             {
               "name": "Majestic Polish",
+              "trackedByQuest": 71038,
+              "doneAfterStep": 3,
               "onlyBeforeQuest": 71038,
               "quest": 71038,
               "item": 50973,

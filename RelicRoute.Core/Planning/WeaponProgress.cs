@@ -6,7 +6,6 @@ public static class WeaponProgress
 {
     public const int MahatmaCount = 12;
     public const int MahatmaPoints = 40;
-    public const int PhantomPaste = 1200;
 
     private const int MahatmaStep = 500;
 
@@ -20,7 +19,8 @@ public static class WeaponProgress
         [3731] = new("density", 32), [3732] = new("density", 64), [3733] = new("density", 96), [3734] = new("density", 128),
     };
 
-    private static readonly int[] PasteHandedIn = [0, 0, 100, 300, 600];
+    private static readonly int[] PasteHandedIn = [0, 0, 100, 300];
+    private const int PasteBeforeLastStep = 600;
 
     public static Gain? FromLogMessage(uint id) => Gains.GetValueOrDefault(id);
 
@@ -37,6 +37,7 @@ public static class WeaponProgress
     public static IEnumerable<uint> BooksDone(IReadOnlyList<ushort> materia, IReadOnlyList<byte> grades, IReadOnlyList<uint[]> books) =>
         books.SelectMany((kind, i) => kind.Take(materia[i] == 0 ? 0 : grades[i] + 1)).Where(b => b != 0);
 
+    // The last step of a quest is always numbered 255.
     public static int PasteDelivered(int questSequence) =>
-        questSequence < PasteHandedIn.Length ? PasteHandedIn[questSequence] : PhantomPaste;
+        questSequence < PasteHandedIn.Length ? PasteHandedIn[questSequence] : PasteBeforeLastStep;
 }

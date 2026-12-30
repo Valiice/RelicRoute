@@ -87,7 +87,7 @@ internal sealed class QuestGuide(RelicData data)
         return new Prerequisites([.. quests, .. openers], AnyIsEnough: false);
     }
 
-    private static bool IsUnlocked(uint duty)
+    public static bool IsUnlocked(uint duty)
     {
         if (Services.DataManager.GetExcelSheet<ContentFinderCondition>().GetRowOrDefault(duty) is not { ContentLinkType: InstanceContentLink } row)
             return true;

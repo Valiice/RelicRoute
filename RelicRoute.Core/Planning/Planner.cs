@@ -37,6 +37,10 @@ public static class Planner
 
     public static string CounterKey(Relic relic, uint job, RelicTask task) => CounterKey(relic, task.OnlyBeforeQuest != 0 ? 0 : job, task.Counter!);
 
+    // Saved per job, even when it counts for the whole character.
+    public static IEnumerable<string> CounterKeys(Relic relic, uint job, RelicTask task) =>
+        task.PerCharacter ? relic.Stages[0].Weapons.Keys.Select(j => CounterKey(relic, j, task)) : [CounterKey(relic, job, task)];
+
     public static string? BookKey(IEnumerable<Relic> relics, uint weapon, uint book)
     {
         foreach (var relic in relics)
@@ -143,6 +147,14 @@ public static class Planner
         return task.DropsDuringQuest;
     }
 
+    public static uint QuestFor(Stage stage, RelicTask task, Snapshot snapshot)
+    {
+        if (task.QuestToFinish != 0)
+            return 0;
+        var once = new[] { task.DropsDuringQuest, task.TrackedByQuest }.Where(q => !snapshot.QuestsDone.Contains(q));
+        return once.Prepend(task.Quest).Append(stage.TurnIn?.Quest ?? 0).FirstOrDefault(q => q != 0);
+    }
+
     private static bool Applies(RelicTask task, uint job, Snapshot snapshot) =>
         (task.Jobs.Length == 0 || task.Jobs.Contains(job))
         && (task.OnlyBeforeQuest == 0 || !snapshot.QuestsDone.Contains(task.OnlyBeforeQuest))
@@ -155,7 +167,7 @@ public static class Planner
         var need = task.Checks.Count > 0 ? task.Checks.Count : task.Count;
         List<Check> checksDone = [];
         var have = 0;
-        var proven = task.Proofs.Length == 0 || !isNext || IsForOtherJob(relic.Stages[stage], snapshot) ? 0 : need * task.Proofs.Count(p => bag.GetValueOrDefault(p) > 0) / task.Proofs.Length;
+        var proven = IsForOtherJob(relic.Stages[stage], snapshot) ? 0 : need * CountProofs(task, snapshot) / Math.Max(1, task.AllProofs.Count());
         var progress = snapshot.Quests.GetValueOrDefault(task.TrackedByQuest);
 
         if (snapshot.Ticks.Contains(key) || (task.DoneAfterStep != 0 && progress?.IsPast(task.DoneAfterStep) == true) || (proven > 0 && proven == need))
@@ -173,7 +185,7 @@ public static class Planner
         }
         else
         {
-            var counted = isNext && task.Counter is not null ? snapshot.Counters.GetValueOrDefault(task.Counter) : 0;
+            var counted = task.Counter is not null && (isNext || task.PerCharacter || task.OnlyBeforeQuest != 0) ? snapshot.Counters.GetValueOrDefault(task.Counter) : 0;
             if (task.Item == 0)
             {
                 have = Math.Min(need, counted);
@@ -188,6 +200,10 @@ public static class Planner
         var started = have < need && isNext && task.Checks.Except(checksDone).Any(c => c.Book != 0 && c.Book == snapshot.ActiveBook);
         return new TaskPlan(task, key, need, have, checksDone, ChooseSource(task, key, route, choices)) { Paid = started ? 1 : 0, Stock = snapshot.Items };
     }
+
+    private static int CountProofs(RelicTask task, Snapshot snapshot) =>
+        task.Proofs.Count(p => snapshot.Items.GetValueOrDefault(p) > 0)
+        + task.HandOvers.Count(h => snapshot.Items.GetValueOrDefault(h.Proof) > 0 || (h.DoneAfterStep != 0 && snapshot.Quests.GetValueOrDefault(h.Quest)?.IsPast(h.DoneAfterStep) == true));
 
     private static bool IsForOtherJob(Stage stage, Snapshot snapshot) =>
         stage.TurnIn is { } turnIn && snapshot.QuestsActive.Contains(turnIn.Quest) && !snapshot.Quests.ContainsKey(turnIn.Quest);

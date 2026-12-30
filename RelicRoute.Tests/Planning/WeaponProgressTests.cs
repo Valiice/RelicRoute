@@ -20,9 +20,8 @@ public class WeaponProgressTests
     [InlineData(0, 0)]
     [InlineData(1, 0)]
     [InlineData(2, 100)]
-    [InlineData(4, 600)]
-    [InlineData(5, 1200)]
-    [InlineData(255, 1200)]
+    [InlineData(3, 300)]
+    [InlineData(255, 600)]
     public void ReadsPasteFromTheQuestStep(int sequence, int delivered) =>
         Assert.Equal(delivered, WeaponProgress.PasteDelivered(sequence));
 

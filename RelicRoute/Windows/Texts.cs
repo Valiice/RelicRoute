@@ -150,27 +150,38 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         if (plans.All(p => p.Ready))
             return null;
 
-        var estimate = new Estimator(duties, tracker.Pace, Tracker.Today).For(plans, tracker.Snapshot.Items);
+        var estimate = new Estimator(duties, tracker.Pace, Tracker.Today, QuestGuide.IsUnlocked).For(plans, tracker.Snapshot.Items);
         var spread = estimate.FastestDays > 0 ? $", over at least {Days(estimate.FastestDays)}" : string.Empty;
-        var waits = estimate.Currencies.Select(c => new TotalRow(c.Currency, $"{ItemTable.Currency(c.Currency)}: {c.Have:N0} of {c.Need:N0}{(c.Days is { } days ? $", about {Days(days)}" : ", no time known")}")).ToList();
-        var farms = duties.Farms.Where(f => estimate.Currencies.Any(c => c.Currency == f.Key)).Select(f => $"{Environment.NewLine}Best duty to repeat for {ItemTable.Currency(f.Key)}: {f.Value.Duty}, {f.Value.PerRun} per run.");
+        var waits = estimate.Currencies.Select(c => new EarnRow(c.Currency, $"{ItemTable.Currency(c.Currency)}: {c.Have:N0} of {c.Need:N0}{(c.Days is { } days ? $", about {Days(days)} at {c.PerDay:N0} a day" : ", no time known")}", c.Farm?.Duty ?? 0, DescribeFarm(c))).ToList();
+        var roulettes = estimate.Currencies.Where(c => duties.RouletteIncome.ContainsKey(c.Currency)).Select(c => $"{Environment.NewLine}Daily roulettes alone give about {duties.RouletteIncome[c.Currency]:N0} {ItemTable.Currency(c.Currency)} a day.");
         return new TimeRow(
             $"{(estimate.OwnPace ? "At your pace" : "At a normal pace")}: about {Days(estimate.Days)}",
-            estimate.OwnPace ? "Based on what you earned and how long you spent in duties over the last two weeks."
-                : $"Every daily roulette once a day and {Hours(Estimator.UsualMinutesPerDay)} of other runs. After {Pace.DaysNeeded} days it uses your own pace.",
+            (estimate.OwnPace ? "Based on what you earned and how long you spent in duties over the last two weeks."
+                : $"Every daily roulette once a day and {Hours(Estimator.UsualMinutesPerDay)} of other runs. After {Pace.DaysNeeded} days it uses your own pace.") + string.Concat(roulettes),
             $"As fast as possible: about {Hours(estimate.FastestMinutes)} of play{spread}",
-            $"The quickest way for every part, one after another without breaks or queues.{string.Concat(farms)}",
+            "The quickest way for every part, one after another without breaks or queues.",
             waits,
             waits.Count > 0 && estimate.RunMinutes > 0 ? $"Runs and quests: about {Hours(estimate.RunMinutes)}" : null,
             estimate.Uncounted.Count > 0 ? $"Not counted, because it is luck or something you buy or craft: {string.Join(", ", estimate.Uncounted)}" : null);
     }
 
+    private static string DescribeFarm(CurrencyNeed need) =>
+        need.Farm is { } farm ? $"Tip: repeat {farm.Name}. {farm.PerRun:N0} per run, {need.FarmRuns:N0} {Plural("run", need.FarmRuns)} to go" : string.Empty;
+
     private StageRow Describe(StagePlan plan)
     {
         var weapon = this.WeaponBefore(plan);
-        var rows = plan.Tasks.Select(t => this.Describe(t, weapon)).ToList();
-        return new StageRow(plan, $"{plan.Stage.Name}, item level {plan.Stage.ItemLevel}", rows.Where(r => !r.Plan.Done).ToList(), rows.Where(r => r.Plan.Done).ToList());
+        var fetched = new HashSet<uint>();
+        var rows = plan.Tasks.Select(t => this.Describe(t, weapon, fetched)).ToList();
+        var open = rows.Where(r => !r.Plan.Done).ToList();
+        var byQuest = open.GroupBy(r => (Quest: Planner.QuestFor(plan.Stage, r.Plan.Task, tracker.Snapshot), Shared: r.Plan.Task.HandOvers.Count > 0))
+            .OrderBy(g => g.Key.Quest != 0).ThenBy(g => g.Key.Shared)
+            .Select(g => new QuestTasks(g.Key.Shared ? "One for each quest below" : ForQuest(g.Key.Quest), g.ToList()))
+            .ToList();
+        return new StageRow(plan, $"{plan.Stage.Name}, item level {plan.Stage.ItemLevel}", open, byQuest, rows.Where(r => r.Plan.Done).ToList());
     }
+
+    private static string? ForQuest(uint quest) => quest == 0 ? null : $"For the quest \"{GameNames.QuestName(quest)}\"";
 
     private string? DescribeMissingWeapon()
     {
@@ -195,19 +206,18 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         return ItemTable.Names(plan.Stage.Tasks.Any(t => t.OneWeaponIsEnough) ? weapons.Take(1) : weapons);
     }
 
-    private TaskRow Describe(TaskPlan plan, string weaponName)
+    private TaskRow Describe(TaskPlan plan, string weaponName, HashSet<uint> fetched)
     {
         var weapon = plan.Task.WeaponAdvice(plan.Source, weaponName);
         var sources = plan.Task.Sources.Select((s, i) => new SourceRow(s, plan.Place(s), plan.Task.Wares(s), i, Describe(plan, s) + OwnAdvice(plan.Task, s, weapon, weaponName), this.Note(s))).ToList();
-        var quest = plan.Task.QuestToFinish == 0 && plan.Task.Quest != 0 ? $"For {GameNames.QuestName(plan.Task.Quest)}" : null;
         return new TaskRow(
             plan,
             plan.Task.Name,
             plan.Task.QuestToFinish != 0 ? string.Empty : $"{plan.Have:N0} / {plan.Need:N0}",
-            quest,
+            ForQuest(plan.Task.Quest),
             plan is { Done: false, Source: { } best } ? this.DescribeLock(plan.Task, best) : null,
             weapon,
-            this.DescribeStored(plan),
+            this.DescribeStored(plan) ?? this.DescribeStoredProof(plan.Task, fetched),
             sources.FirstOrDefault(s => s.Index == plan.SourceIndex),
             Fold(sources.Where(s => s.Index != plan.SourceIndex)).ToList());
     }
@@ -217,6 +227,18 @@ internal sealed class Texts(Tracker tracker, DutyFacts duties, QuestGuide guide)
         var snapshot = tracker.Snapshot;
         return snapshot.Ticks.Contains(plan.Key) ? null
             : snapshot.Stored.GetValueOrDefault(plan.Task.Item).Describe(snapshot.Items.GetValueOrDefault(plan.Task.Item), plan.Need);
+    }
+
+    // Several items can turn into the same proof, so only the first of them says where it is.
+    private string? DescribeStoredProof(RelicTask task, HashSet<uint> fetched)
+    {
+        foreach (var proof in task.AllProofs)
+        {
+            if (tracker.Snapshot.OnlyStored(proof).Describe(1, 1) is { } place && fetched.Add(proof))
+                return $"{ItemTable.Info(proof).Name}: {place}";
+        }
+
+        return null;
     }
 
     private static IEnumerable<SourceGroup> Fold(IEnumerable<SourceRow> rows)

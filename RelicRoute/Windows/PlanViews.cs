@@ -10,7 +10,10 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
     public void DrawBuyAhead(float width)
     {
         if (texts.BuyAhead.Count == 0)
-            ImGui.TextColored(Theme.Muted, "Nothing left to buy for this relic.");
+        {
+            using var nothing = new Theme.Panel(Theme.Green, Theme.Track, width);
+            ImGui.TextColored(Theme.Bright, "Nothing left to buy for this relic.");
+        }
 
         foreach (var currency in texts.BuyAhead)
         {
@@ -22,7 +25,7 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
             if (currency.NearCap)
             {
                 ImGui.SameLine();
-                Theme.Pill("spend soon", Theme.Amber, "You are close to the cap.");
+                Theme.Pill("spend soon", Theme.Amber, "You are close to the cap.", ImGui.GetTextLineHeight());
             }
 
             foreach (var row in currency.Purchases)
@@ -68,17 +71,8 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
             widgets.WeaponIcon(stage.Plan.Stage);
             ImGui.SameLine();
             ImGui.TextColored(Theme.Bright, stage.Title);
-            foreach (var row in stage.Open)
-            {
-                using var task = ImRaii.PushId(row.Plan.Key);
-                widgets.Item(row.Plan, row.Title, Theme.Bright);
-                Widgets.RightAligned(row.Amount, Theme.Muted, width);
-                if (row.Stored is not null)
-                    Widgets.Wrapped(row.Stored, Theme.Amber);
-                if (row.Best is not null)
-                    widgets.SourceLine(row.Best, Theme.Muted);
-                DrawChecks(row.Plan);
-            }
+            foreach (var quest in stage.ByQuest)
+                this.DrawQuestTasks(quest, width);
 
             foreach (var row in stage.Done)
             {
@@ -91,11 +85,30 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         }
     }
 
+    private void DrawQuestTasks(QuestTasks quest, float width)
+    {
+        ImGui.Spacing();
+        if (quest.Title is not null)
+            Widgets.Wrapped(quest.Title, Theme.Blue);
+        using var indent = ImRaii.PushIndent(1, condition: quest.Title is not null);
+        foreach (var row in quest.Rows)
+        {
+            using var task = ImRaii.PushId(row.Plan.Key);
+            widgets.Item(row.Plan, row.Title, Theme.Bright);
+            Widgets.RightAligned(row.Amount, Theme.Muted, width);
+            if (row.Stored is not null)
+                Widgets.Wrapped(row.Stored, Theme.Amber);
+            if (row.Best is not null)
+                widgets.SourceLine(row.Best, Theme.Muted);
+            DrawChecks(row.Plan);
+        }
+    }
+
     private static void DrawChecks(TaskPlan plan)
     {
         if (plan.Task.Checks.Count < 2)
             return;
-        using var node = ImRaii.TreeNode($"Show all {plan.Task.Checks.Count}", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        using var node = Theme.Fold($"Show all {plan.Task.Checks.Count}");
         if (!node)
             return;
         foreach (var check in plan.Task.Checks)
@@ -133,18 +146,19 @@ internal sealed class PlanViews(Tracker tracker, Texts texts, Widgets widgets)
         var held = step <= tracker.Held;
         using (ImRaii.Disabled(held))
         {
-            if (ImGui.Checkbox("##step", ref done))
+            if (Theme.Checkbox("##step", ref done))
                 tracker.SetOwned(done ? step : step - 1);
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-            ImGui.SetTooltip(held ? "RelicRoute sees this weapon, or a later one, in your bags, saddlebag or on a retainer." : "Tick this if you already have this weapon. That also ticks the steps before it.");
+            ImGui.SetTooltip(held ? Widgets.WeaponSeen : "Tick this if you already have this weapon. That also ticks the steps before it.");
         ImGui.SameLine();
     }
 
     private void DrawPurchase(PurchaseRow row, float width)
     {
         using var id = ImRaii.PushId(row.Purchase.Task.Key);
+        ImGui.Spacing();
         widgets.Item(row.Purchase.Task, row.Title, Theme.Bright);
         var color = row.Purchase.Affordable > 0 ? Theme.Green : Theme.Amber;
         Widgets.RightAligned(row.Verdict, color, width);

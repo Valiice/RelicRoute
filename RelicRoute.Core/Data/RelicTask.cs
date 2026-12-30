@@ -19,6 +19,13 @@ public sealed record RelicTask(string Name)
 
     public uint[] Proofs { get; init; } = [];
 
+    public IReadOnlyList<HandOver> HandOvers { get; init; } = [];
+
+    [JsonIgnore]
+    public IEnumerable<uint> AllProofs => this.Proofs.Concat(this.HandOvers.Select(h => h.Proof));
+
+    public uint MeldedInto { get; init; }
+
     public bool Hq { get; init; }
 
     public uint[] Jobs { get; init; } = [];
@@ -42,6 +49,8 @@ public sealed record RelicTask(string Name)
     public string? Counter { get; init; }
 
     public bool Manual { get; init; }
+
+    public bool PerCharacter { get; init; }
 
     public int Chunk { get; init; }
 
@@ -93,6 +102,12 @@ public sealed record RelicTask(string Name)
         [.. (source.Trade?.Items ?? []).Select(i => i.Item).Append(this.Item).Where(i => i != 0)];
 
     public bool IsDoneIn(uint duty) => this.Checks.Any(c => c.Duty == duty) || this.Sources.Any(s => s.Duty == duty);
+}
+
+// One of several quests that each take an equal part of the item and give the proof in return.
+public sealed record HandOver(uint Quest, uint Proof)
+{
+    public int DoneAfterStep { get; init; }
 }
 
 public sealed record Check(string Name, uint Duty, uint Book)

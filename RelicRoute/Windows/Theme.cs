@@ -28,9 +28,22 @@ internal static class Theme
     public const string DiscordLink = "https://discord.gg/hugEwtvCGM";
     public static readonly Vector4 Discord = new(0.345f, 0.396f, 0.949f, 1f);
 
-    public const float PanelPadding = 12;
-
+    private const float Gap = 8;
+    private const float RowGap = 4;
+    private const float WindowRounding = 10;
+    private const float PanelRounding = 8;
+    private const float ControlRounding = 5;
+    private const float ScrollbarSize = 10;
+    private const float ScrollbarGap = 3;
+    private const float AccentWidth = 3;
+    private const int WindowStyles = 13;
+    private const int WindowColors = 15;
+    private static readonly Vector2 WindowPadding = new(14, 12);
+    private static readonly Vector2 PanelPadding = new(12, 10);
+    private static readonly Vector2 ControlPadding = new(8, 4);
     private static readonly Vector2 PillPadding = new(8, 2);
+    private static readonly Vector4 Line = new(1f, 1f, 1f, 0.12f);
+    private static readonly Vector4 Popup = Background with { W = 0.98f };
 
     private const string SupportLink = "https://ko-fi.com/valiice";
     private const string DiscordLogo = "discord.png";
@@ -48,52 +61,75 @@ internal static class Theme
     public static void PushWindow()
     {
         var scale = ImGuiHelpers.GlobalScale;
-        ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, 10 * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(14, 12) * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 0f);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowRounding, WindowRounding * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, WindowPadding * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 1f);
+        ImGui.PushStyleVar(ImGuiStyleVar.PopupRounding, PanelRounding * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.PopupBorderSize, 1f);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, ControlRounding * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, ControlPadding * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(Gap, RowGap) * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.ItemInnerSpacing, new Vector2(RowGap) * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.IndentSpacing, ImGui.GetTextLineHeight() + (Gap * scale));
+        ImGui.PushStyleVar(ImGuiStyleVar.ScrollbarSize, ScrollbarSize * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.ScrollbarRounding, ScrollbarSize * scale);
         ImGui.PushStyleColor(ImGuiCol.WindowBg, Background);
+        ImGui.PushStyleColor(ImGuiCol.PopupBg, Popup);
+        ImGui.PushStyleColor(ImGuiCol.Border, Line);
+        ImGui.PushStyleColor(ImGuiCol.Text, Bright);
+        ImGui.PushStyleColor(ImGuiCol.CheckMark, Amber);
+        ImGui.PushStyleColor(ImGuiCol.FrameBg, Track);
+        ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, Hover);
+        ImGui.PushStyleColor(ImGuiCol.FrameBgActive, Pressed);
+        ImGui.PushStyleColor(ImGuiCol.Button, Track);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, Hover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, Pressed);
+        ImGui.PushStyleColor(ImGuiCol.ScrollbarBg, Vector4.Zero);
+        ImGui.PushStyleColor(ImGuiCol.ScrollbarGrab, Hover);
+        ImGui.PushStyleColor(ImGuiCol.ScrollbarGrabHovered, Pressed);
+        ImGui.PushStyleColor(ImGuiCol.ScrollbarGrabActive, Pressed);
     }
 
     public static void PopWindow()
     {
-        ImGui.PopStyleColor();
-        ImGui.PopStyleVar(3);
+        ImGui.PopStyleColor(WindowColors);
+        ImGui.PopStyleVar(WindowStyles);
     }
 
-    public static ImRaii.ColorDisposable ControlColors() =>
-        ImRaii.PushColor(ImGuiCol.Text, Bright)
-            .Push(ImGuiCol.CheckMark, Amber)
-            .Push(ImGuiCol.FrameBg, Track)
-            .Push(ImGuiCol.FrameBgHovered, Hover)
-            .Push(ImGuiCol.FrameBgActive, Pressed)
-            .Push(ImGuiCol.Button, Track)
-            .Push(ImGuiCol.ButtonHovered, Hover)
-            .Push(ImGuiCol.ButtonActive, Pressed);
+    public static bool Checkbox(string label, ref bool value)
+    {
+        using var style = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, Vector2.Zero);
+        return ImGui.Checkbox(label, ref value);
+    }
 
-    public static ImRaii.StyleDisposable ControlStyle() =>
-        ImRaii.PushStyle(ImGuiStyleVar.FrameRounding, 5 * ImGuiHelpers.GlobalScale);
+    public static ImRaii.TreeNodeDisposable Fold(string label)
+    {
+        using var style = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(Gap / 2 * ImGuiHelpers.GlobalScale, 0));
+        return ImRaii.TreeNode(label, ImGuiTreeNodeFlags.NoTreePushOnOpen);
+    }
+
+    public static float PanelRight(float width) => width - (PanelPadding.X * ImGuiHelpers.GlobalScale);
+
+    public static float PanelContentWidth(float width) => width - (((PanelPadding.X * 2) + AccentWidth) * ImGuiHelpers.GlobalScale);
 
     public static bool Header(string title, ref bool open, string closeHint, bool showLinks, string betaHint)
     {
+        ImGui.AlignTextToFramePadding();
         ImGui.TextColored(Muted, title);
         ImGui.SameLine();
-        var lineY = ImGui.GetCursorPosY();
-        ImGui.SetCursorPosY(lineY - (PillPadding.Y * ImGuiHelpers.GlobalScale));
-        Pill("BETA", Amber, betaHint);
+        Pill("BETA", Amber, betaHint, ImGui.GetFrameHeight());
         if (ImGui.IsItemHovered())
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
         if (ImGui.IsItemClicked())
             Util.OpenLink(DiscordLink);
 
         var style = ImGui.GetStyle();
-        float width;
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            width = ImGui.CalcTextSize(Cog).X + ImGui.CalcTextSize(Times).X + (style.FramePadding.X * 4) + style.ItemSpacing.X;
+        var width = (ImGui.GetFrameHeight() * 2) + style.ItemSpacing.X;
         if (showLinks)
             width += supportWidth + discordWidth + (style.ItemSpacing.X * 2);
 
         ImGui.SameLine();
-        ImGui.SetCursorPosY(lineY);
         // Right-aligning before the Support width is known would widen the auto-sized window for good.
         if (!showLinks || supportWidth > 0)
             ImGui.SetCursorPosX(Math.Max(ImGui.GetCursorPosX(), ImGui.GetWindowWidth() - style.WindowPadding.X - width));
@@ -142,9 +178,11 @@ internal static class Theme
     public static bool HeaderButton(string icon, string hint)
     {
         bool clicked;
+        var size = new Vector2(ImGui.GetFrameHeight());
         using (ImRaii.PushFont(UiBuilder.IconFont))
         using (ImRaii.PushColor(ImGuiCol.Button, Vector4.Zero).Push(ImGuiCol.Text, Muted))
-            clicked = ImGui.SmallButton(icon);
+        using (ImRaii.PushStyle(ImGuiStyleVar.FramePadding, Vector2.Zero))
+            clicked = ImGui.Button(icon, size);
         if (ImGui.IsItemHovered())
             ImGui.SetTooltip(hint);
         return clicked;
@@ -152,15 +190,16 @@ internal static class Theme
 
     public static float PillWidth(string text) => ImGui.CalcTextSize(text).X + (PillPadding.X * 2 * ImGuiHelpers.GlobalScale);
 
-    public static void Pill(string text, Vector4 color, string? hint = null)
+    public static void Pill(string text, Vector4 color, string? hint = null, float? lineHeight = null)
     {
         var padding = PillPadding * ImGuiHelpers.GlobalScale;
         var size = ImGui.CalcTextSize(text) + (padding * 2);
-        var min = ImGui.GetCursorScreenPos();
+        var line = lineHeight ?? size.Y;
+        var min = ImGui.GetCursorScreenPos() + new Vector2(0, (line - size.Y) / 2);
         var draw = ImGui.GetWindowDrawList();
         draw.AddRectFilled(min, min + size, ImGui.GetColorU32(color with { W = 0.18f }), size.Y / 2);
         draw.AddText(min + padding, ImGui.GetColorU32(color), text);
-        ImGui.Dummy(size);
+        ImGui.Dummy(size with { Y = line });
         if (hint is not null && ImGui.IsItemHovered())
             ImGui.SetTooltip(hint);
     }
@@ -175,11 +214,28 @@ internal static class Theme
         ImGui.Dummy(size);
     }
 
+    public readonly struct ScrollArea : IDisposable
+    {
+        public readonly bool Visible;
+
+        // The scrollbar sits in the window padding, so cards keep the same margin on both sides.
+        public ScrollArea(string id, float height = 0)
+        {
+            var min = ImGui.GetWindowPos();
+            ImGui.PushClipRect(min, min + ImGui.GetWindowSize(), false);
+            var width = ImGui.GetContentRegionAvail().X + ((ScrollbarSize + ScrollbarGap) * ImGuiHelpers.GlobalScale);
+            this.Visible = ImGui.BeginChild(id, new Vector2(width, height));
+        }
+
+        public void Dispose()
+        {
+            ImGui.EndChild();
+            ImGui.PopClipRect();
+        }
+    }
+
     public readonly struct Panel : IDisposable
     {
-        private const float Spacing = 6;
-        private static readonly Vector2 Padding = new(PanelPadding, 8);
-
         private readonly Vector2 min;
         private readonly float width;
         private readonly Vector4 accent;
@@ -191,13 +247,12 @@ internal static class Theme
             this.width = width;
             this.accent = accent;
             this.fill = fill;
-            var padding = Padding * ImGuiHelpers.GlobalScale;
             var draw = ImGui.GetWindowDrawList();
             draw.ChannelsSplit(2);
             draw.ChannelsSetCurrent(1);
-            ImGui.SetCursorScreenPos(this.min + padding);
+            ImGui.SetCursorScreenPos(this.min + ((PanelPadding + new Vector2(AccentWidth, 0)) * ImGuiHelpers.GlobalScale));
             ImGui.BeginGroup();
-            ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + width - (padding.X * 2));
+            ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + PanelContentWidth(width));
         }
 
         public void Dispose()
@@ -205,15 +260,15 @@ internal static class Theme
             ImGui.PopTextWrapPos();
             ImGui.EndGroup();
             var scale = ImGuiHelpers.GlobalScale;
-            var rounding = 8 * scale;
-            var max = new Vector2(this.min.X + this.width, ImGui.GetItemRectMax().Y + (Padding.Y * scale));
+            var rounding = PanelRounding * scale;
+            var max = new Vector2(this.min.X + this.width, ImGui.GetItemRectMax().Y + (PanelPadding.Y * scale));
             var draw = ImGui.GetWindowDrawList();
             draw.ChannelsSetCurrent(0);
             draw.AddRectFilled(this.min, max, ImGui.GetColorU32(this.fill), rounding);
-            draw.AddRectFilled(this.min, new Vector2(this.min.X + (3 * scale), max.Y), ImGui.GetColorU32(this.accent), rounding, ImDrawFlags.RoundCornersLeft);
+            draw.AddRectFilled(this.min, new Vector2(this.min.X + (AccentWidth * scale), max.Y), ImGui.GetColorU32(this.accent), rounding, ImDrawFlags.RoundCornersLeft);
             draw.ChannelsMerge();
             ImGui.SetCursorScreenPos(new Vector2(this.min.X, max.Y));
-            ImGui.Dummy(new Vector2(this.width, Spacing * scale));
+            ImGui.Dummy(new Vector2(this.width, (Gap - RowGap) * scale));
         }
     }
 }

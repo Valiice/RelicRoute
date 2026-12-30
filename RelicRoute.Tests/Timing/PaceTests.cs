@@ -8,12 +8,14 @@ public class PaceTests
     private const uint Poetics = 28;
     private const uint Gil = 1;
     private const uint Dungeon = 100;
+    private const uint LockedFarm = 200;
+    private const uint OpenFarm = 201;
     private const int Today = 1000;
 
     private static readonly DutyFacts Facts = new(
         new Dictionary<uint, DutyKind> { [Dungeon] = DutyKind.Dungeon },
         new Dictionary<uint, double> { [Poetics] = 500 },
-        new Dictionary<uint, Farm> { [Poetics] = new("Farm", 100, 5) });
+        new Dictionary<uint, IReadOnlyList<Farm>> { [Poetics] = [new(LockedFarm, "Locked", 200, 20), new(OpenFarm, "Farm", 100, 5)] });
 
     private static readonly Source Vendor = new("tomestones", "Vendor") { Currency = Poetics, Price = 100 };
     private static readonly Source Run = new("duties", "Dungeon") { Duty = Dungeon, Yield = 10 };
@@ -22,7 +24,7 @@ public class PaceTests
     {
         var task = new TaskPlan(new RelicTask("Thing") { Count = count, Sources = sources }, "key", count, 0, [], 0);
         var stage = new Stage("Stage", 1, new Dictionary<uint, uint[]>(), []);
-        return new Estimator(Facts, pace, Today).For([new StagePlan(0, stage, [task])], new Dictionary<uint, int> { [Poetics] = balance });
+        return new Estimator(Facts, pace, Today, d => d != LockedFarm).For([new StagePlan(0, stage, [task])], new Dictionary<uint, int> { [Poetics] = balance });
     }
 
     [Fact]
@@ -67,6 +69,27 @@ public class PaceTests
     }
 
     [Fact]
+    public void TheTipIsTheFastestDutyYouHaveUnlocked()
+    {
+        var need = Estimate(new Pace(), balance: 450, count: 15, Vendor).Currencies[0];
+
+        Assert.Equal(OpenFarm, need.Farm!.Duty);
+        Assert.Equal(11, need.FarmRuns);
+    }
+
+    [Fact]
+    public void NoTipWhenEveryDutyIsLocked()
+    {
+        var task = new TaskPlan(new RelicTask("Thing") { Count = 15, Sources = [Vendor] }, "key", 15, 0, [], 0);
+        var plan = new StagePlan(0, new Stage("Stage", 1, new Dictionary<uint, uint[]>(), []), [task]);
+
+        var estimate = new Estimator(Facts, new Pace(), Today, _ => false).For([plan], new Dictionary<uint, int>());
+
+        Assert.Null(estimate.Currencies[0].Farm);
+        Assert.True(estimate.FastestMinutes > 0);
+    }
+
+    [Fact]
     public void OwnPaceReplacesTheRoulettes()
     {
         var pace = new Pace();
@@ -75,6 +98,7 @@ public class PaceTests
         var estimate = Estimate(pace, balance: 0, count: 15, Vendor);
 
         Assert.Equal(15, estimate.Days);
+        Assert.Equal(100, estimate.Currencies[0].PerDay);
         Assert.True(estimate.OwnPace);
     }
 
@@ -96,7 +120,7 @@ public class PaceTests
         var stage = new Stage("Stage", 1, new Dictionary<uint, uint[]>(), []);
         var plan = new StagePlan(0, stage, [new TaskPlan(books, "key", 2, 0, [], 0)]);
 
-        var estimate = new Estimator(Facts, new Pace(), Today).For([plan], new Dictionary<uint, int>());
+        var estimate = new Estimator(Facts, new Pace(), Today, d => d != LockedFarm).For([plan], new Dictionary<uint, int>());
 
         Assert.Equal(140, estimate.RunMinutes);
         Assert.Equal(200, estimate.Currencies.Single().Need);

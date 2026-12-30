@@ -8,19 +8,24 @@ public enum DutyKind
     AllianceRaid,
 }
 
-public sealed record Farm(string Duty, int PerRun, double PerMinute);
+public sealed record Farm(uint Duty, string Name, int PerRun, double PerMinute);
 
 public sealed record DutyFacts(
     IReadOnlyDictionary<uint, DutyKind> Kinds,
     IReadOnlyDictionary<uint, double> RouletteIncome,
-    IReadOnlyDictionary<uint, Farm> Farms);
+    IReadOnlyDictionary<uint, IReadOnlyList<Farm>> FarmsFastestFirst);
 
-public sealed record CurrencyNeed(uint Currency, int Have, int Need, double? Days);
+public sealed record CurrencyNeed(uint Currency, int Have, int Need, double? PerDay, Farm? Farm)
+{
+    public double? Days => (this.Need - this.Have) / this.PerDay;
+
+    public int? FarmRuns => this.Farm is { } farm ? (int)Math.Ceiling((this.Need - this.Have) / (double)farm.PerRun) : null;
+}
 
 public sealed record Estimate(
     double Days, double RunMinutes, double FastestMinutes, double FastestDays, IReadOnlyList<CurrencyNeed> Currencies, IReadOnlyList<string> Uncounted, bool OwnPace);
 
-public sealed class Estimator(DutyFacts facts, Pace pace, int today)
+public sealed class Estimator(DutyFacts facts, Pace pace, int today, Func<uint, bool> isUnlocked)
 {
     public const double UsualMinutesPerDay = 60;
 
@@ -31,6 +36,8 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
     private const double FieldMinutes = 8;
     private const double RouletteMinutes = 20;
     private const int DaysPerWeek = 7;
+
+    private readonly Dictionary<uint, Farm> farms = facts.FarmsFastestFirst.ToDictionary(f => f.Key, f => f.Value.FirstOrDefault(d => isUnlocked(d.Duty)) ?? f.Value[0]);
 
     public static double UsualMinutes(DutyKind kind, bool unsynced) => kind switch
     {
@@ -59,7 +66,7 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
         var ownMinutes = pace.MinutesPerDay(today);
         var needs = chosen.Costs.Select(c => this.Need(c.Key, balances.GetValueOrDefault(c.Key), c.Value)).Where(n => n.Need > n.Have).ToList();
         var days = needs.Select(n => n.Days ?? 0).Append(chosen.Days).Append(chosen.Minutes / (ownMinutes ?? UsualMinutesPerDay)).Max();
-        var farming = fastest.Costs.Sum(c => facts.Farms.TryGetValue(c.Key, out var farm) ? Math.Max(0, c.Value - balances.GetValueOrDefault(c.Key)) / farm.PerMinute : 0);
+        var farming = fastest.Costs.Sum(c => this.farms.TryGetValue(c.Key, out var farm) ? Math.Max(0, c.Value - balances.GetValueOrDefault(c.Key)) / farm.PerMinute : 0);
         var ownPace = ownMinutes is not null || needs.Any(n => pace.EarnedPerDay(n.Currency, today) is not null);
         return new Estimate(days, chosen.Minutes, fastest.Minutes + farming, fastest.Days, needs, uncounted.Distinct().ToList(), ownPace);
     }
@@ -67,12 +74,12 @@ public sealed class Estimator(DutyFacts facts, Pace pace, int today)
     private CurrencyNeed Need(uint currency, int have, int need)
     {
         var perDay = pace.EarnedPerDay(currency, today) ?? (facts.RouletteIncome.TryGetValue(currency, out var income) ? income : null);
-        return new CurrencyNeed(currency, have, need, (need - have) / perDay);
+        return new CurrencyNeed(currency, have, need, perDay, this.farms.TryGetValue(currency, out var farm) && isUnlocked(farm.Duty) ? farm : null);
     }
 
-    private bool CanFarm(Effort effort) => effort.Cost == 0 || facts.Farms.ContainsKey(effort.Currency);
+    private bool CanFarm(Effort effort) => effort.Cost == 0 || this.farms.ContainsKey(effort.Currency);
 
-    private double MinutesOf(Effort effort) => effort.Cost == 0 ? effort.Minutes : effort.Cost / facts.Farms[effort.Currency].PerMinute;
+    private double MinutesOf(Effort effort) => effort.Cost == 0 ? effort.Minutes : effort.Cost / this.farms[effort.Currency].PerMinute;
 
     private Effort? Of(TaskPlan task, Source? source)
     {

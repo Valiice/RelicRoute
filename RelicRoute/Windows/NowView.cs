@@ -64,7 +64,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
     {
         if (stage.Tip is null)
             return;
-        using var node = ImRaii.TreeNode("Good to know", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        using var node = Theme.Fold("Good to know");
         if (node)
             Widgets.Wrapped(stage.Tip, Theme.Muted);
     }
@@ -157,7 +157,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         using var panel = new Theme.Panel(Theme.Blue, Theme.Track, width);
         this.DrawTitle(row, width);
         if (row.Plan.Need > 1)
-            Theme.Bar(row.Fraction, Theme.Blue, width - (Theme.PanelPadding * 2 * ImGuiHelpers.GlobalScale));
+            Theme.Bar(row.Fraction, Theme.Blue, Theme.PanelContentWidth(width));
         if (row.AskedBy is not null)
             ImGui.TextColored(Theme.Muted, row.AskedBy);
         if (row.Locked is not null)
@@ -198,7 +198,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         var detected = done && !tracker.Snapshot.Ticks.Contains(plan.Key);
         using (ImRaii.Disabled(detected))
         {
-            if (ImGui.Checkbox("##handled", ref done))
+            if (Theme.Checkbox("##handled", ref done))
                 tracker.SetTick(plan.Key, done);
         }
 
@@ -249,7 +249,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
         var seen = done && !tracker.Snapshot.Ticks.Contains(key);
         using (ImRaii.Disabled(seen))
         {
-            if (ImGui.Checkbox("##done", ref done))
+            if (Theme.Checkbox("##done", ref done))
                 tracker.SetTick(key, done);
         }
 
@@ -261,7 +261,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
     {
         if (row.Others.Count == 0)
             return;
-        using var node = ImRaii.TreeNode("Other ways", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        using var node = Theme.Fold("Other ways");
         if (!node)
             return;
         foreach (var group in row.Others)
@@ -272,7 +272,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
                 continue;
             }
 
-            using var duties = ImRaii.TreeNode(group.Title, ImGuiTreeNodeFlags.NoTreePushOnOpen);
+            using var duties = Theme.Fold(group.Title);
             if (!duties)
                 continue;
             using var indent = ImRaii.PushIndent();
@@ -395,7 +395,7 @@ internal sealed class NowView(Tracker tracker, FateWatch fates, Texts texts, Wid
             Widgets.Wrapped(row.Stored, Theme.Amber);
         }
 
-        using var node = ImRaii.TreeNode("Done or already yours", ImGuiTreeNodeFlags.NoTreePushOnOpen);
+        using var node = Theme.Fold("Done or already yours");
         if (!node)
             return;
         foreach (var row in stage.Done)

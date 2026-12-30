@@ -39,13 +39,14 @@ internal static class DutyTable
         return new DutyFacts(
             duties.ToDictionary(d => d.Row.RowId, d => d.Kind),
             new Dictionary<uint, double> { [GameState.Poetics] = poetics, [GameState.Mathematics] = uncapped },
-            new Dictionary<uint, Farm> { [GameState.Poetics] = Best(duties, d => d.Poetics), [GameState.Mathematics] = Best(duties, d => d.Uncapped) });
+            new Dictionary<uint, IReadOnlyList<Farm>> { [GameState.Poetics] = FastestFirst(duties, d => d.Poetics), [GameState.Mathematics] = FastestFirst(duties, d => d.Uncapped) });
     }
 
-    private static Farm Best(IEnumerable<Duty> duties, Func<Duty, int> reward) =>
-        duties.Where(d => !d.Weekly && !d.Row.MSQRoulette)
-            .Select(d => new Farm(d.Row.Name.ExtractText().FirstCharToUpper(), reward(d), reward(d) / Estimator.UsualMinutes(d.Kind, unsynced: false)))
-            .MaxBy(f => f.PerMinute)!;
+    private static List<Farm> FastestFirst(IEnumerable<Duty> duties, Func<Duty, int> reward) =>
+        duties.Where(d => !d.Weekly && !d.Row.MSQRoulette && reward(d) > 0)
+            .Select(d => new Farm(d.Row.RowId, d.Row.Name.ExtractText().FirstCharToUpper(), reward(d), reward(d) / Estimator.UsualMinutes(d.Kind, unsynced: false)))
+            .OrderByDescending(f => f.PerMinute)
+            .ToList();
 
     private sealed record Duty(ContentFinderCondition Row, DutyKind Kind, int Poetics, int Uncapped, bool Weekly);
 }

@@ -64,13 +64,13 @@ public sealed class ChangelogWindow : Window
     public override void Draw()
     {
         this.DrawHeader();
-        ImGuiHelpers.ScaledDummy(2);
+        ImGui.Spacing();
 
+        var width = ImGui.GetContentRegionAvail().X;
         var footer = ImGui.GetFrameHeightWithSpacing() + ImGui.GetStyle().ItemSpacing.Y;
-        using (ImRaii.PushColor(ImGuiCol.ScrollbarBg, Vector4.Zero).Push(ImGuiCol.ScrollbarGrab, Theme.Track).Push(ImGuiCol.ScrollbarGrabHovered, Theme.Hover))
-        using (var body = ImRaii.Child("##releases", new Vector2(0, -footer)))
+        using (var body = new Theme.ScrollArea("##releases", -footer))
         {
-            if (body)
+            if (body.Visible)
             {
                 if (this.scrollToTop)
                 {
@@ -86,41 +86,36 @@ public sealed class ChangelogWindow : Window
                         "Vali's Plugins is on Discord",
                         "Get help, share ideas and hear about updates for all of Vali's plugins in one place.",
                         "Join the Discord",
-                        ImGui.GetContentRegionAvail().X,
+                        width,
                         markNew: true);
                 }
 
                 for (var i = 0; i < this.cards.Length; i++)
                 {
                     using var id = ImRaii.PushId(i);
-                    DrawCard(this.cards[i]);
+                    DrawCard(this.cards[i], width);
                 }
             }
         }
 
-        using var colors = Theme.ControlColors();
-        using var style = Theme.ControlStyle();
         if (ImGui.Button("Got it", new Vector2(-1, 0)))
             this.IsOpen = false;
     }
 
     private void DrawHeader()
     {
+        ImGui.AlignTextToFramePadding();
         ImGui.TextColored(Theme.Muted, Title);
         ImGui.SameLine();
-        float closeWidth;
-        using (ImRaii.PushFont(UiBuilder.IconFont))
-            closeWidth = ImGui.CalcTextSize(Times).X + (ImGui.GetStyle().FramePadding.X * 2);
-        ImGui.SetCursorPosX(ImGui.GetWindowContentRegionMax().X - closeWidth);
+        ImGui.SetCursorPosX(ImGui.GetWindowContentRegionMax().X - ImGui.GetFrameHeight());
         if (Theme.HeaderButton(Times, "Close"))
             this.IsOpen = false;
     }
 
-    private static void DrawCard(Card card)
+    private static void DrawCard(Card card, float width)
     {
         var accent = card.IsNew ? Theme.Green : Theme.Muted with { W = 0.4f };
-        using var panel = new Theme.Panel(accent, Theme.Track with { W = 0.05f }, ImGui.GetContentRegionAvail().X);
-        using var spacing = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, ImGui.GetStyle().ItemSpacing with { Y = 3 * ImGuiHelpers.GlobalScale });
+        using var panel = new Theme.Panel(accent, Theme.Track, width);
         DrawVersionLine(card);
         if (card.Summary.Length > 0)
             ImGui.TextColored(Theme.Muted, card.Summary);
@@ -140,7 +135,7 @@ public sealed class ChangelogWindow : Window
         if (card.IsNew)
         {
             ImGui.SameLine();
-            Theme.Pill("NEW", Theme.Green);
+            Theme.Pill("NEW", Theme.Green, lineHeight: ImGui.GetTextLineHeight());
         }
     }
 
@@ -150,7 +145,7 @@ public sealed class ChangelogWindow : Window
         var color = KindColor(group.Kind);
         if (group.Kind != ChangeKind.Note)
         {
-            ImGuiHelpers.ScaledDummy(2);
+            ImGui.Spacing();
             ImGui.TextColored(color, KindLabel(group.Kind));
         }
 

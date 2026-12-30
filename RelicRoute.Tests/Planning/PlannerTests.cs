@@ -339,6 +339,115 @@ public class PlannerTests
         Assert.False(tasks.Single(t => t.Task.Name == "Luminous Ice Crystal").Done);
     }
 
+    [Theory]
+    [InlineData(false, 0)]
+    [InlineData(true, 15)]
+    public void PneumiteHandedInAheadStaysDone(bool madeForOtherJob, int remaining)
+    {
+        const uint newbornSoulstone = 16932;
+        var snapshot = new Snapshot { Items = { [newbornSoulstone] = 1 } };
+        if (madeForOtherJob)
+            snapshot.QuestsActive.Add(BornAgainAnima);
+
+        Assert.Equal(remaining, Task(Plan("anima", Warrior, 4, snapshot)[1], "Pneumite").Remaining);
+    }
+
+    [Theory]
+    [InlineData("zodiac", 5, 65893, 1, "Bronze Lake Crystal", false)]
+    [InlineData("zodiac", 5, 65893, 2, "Bronze Lake Crystal", true)]
+    [InlineData("zodiac", 5, 65893, 4, "Horn of the Beast", true)]
+    [InlineData("zodiac", 5, 65893, 255, "Sickle Fang", true)]
+    [InlineData("zodiac", 5, 65893, 255, "Furnace Ring", false)]
+    [InlineData("zodiac", 5, 65894, 255, "Perfect Mortar", true)]
+    [InlineData("zodiac", 5, 65895, 9, "Perfect Vellum", false)]
+    [InlineData("zodiac", 5, 65895, 255, "Furite Sand", false)]
+    [InlineData("zodiac", 5, 65896, 5, "Lost Treasure of Amdapor", true)]
+    [InlineData("phantom", 0, 70916, 2, "Rroneek Glue", false)]
+    [InlineData("phantom", 0, 70916, 255, "Rroneek Glue", true)]
+    [InlineData("phantom", 1, 70990, 255, "Umbral Clay", true)]
+    [InlineData("phantom", 2, 71038, 255, "Monarch Whetstone", true)]
+    public void ItemsHandedInHalfwayAQuestStayDone(string relic, int owned, uint quest, int step, string name, bool done)
+    {
+        var snapshot = new Snapshot { Quests = { [quest] = new QuestState(step, NoVariables) } };
+
+        Assert.Equal(done, Task(Plan(relic, Warrior, owned, snapshot)[0], name).Done);
+    }
+
+    [Fact]
+    public void ACoreGivenToOneQuestCountsBeforeThatQuestIsFinished()
+    {
+        const uint laborOfLoveReward = 9507;
+        var snapshot = new Snapshot { Items = { [laborOfLoveReward] = 1 }, Quests = { [65893] = new QuestState(2, NoVariables), [65895] = new QuestState(255, NoVariables) } };
+
+        Assert.Equal(2, Task(Plan("zodiac", Warrior, 5, snapshot)[0], "Bombard Core").Have);
+    }
+
+    [Fact]
+    public void ProgressOfTheWholeCharacterCountsForLaterStepsToo()
+    {
+        var logos = Plan("eureka", Warrior, 0, new Snapshot { Counters = { ["logos"] = 20 } });
+        var paste = Plan("phantom", Warrior, -1, new Snapshot { Counters = { ["paste"] = 300 } });
+
+        Assert.Equal([true, true, false], logos.SelectMany(p => p.Tasks).Where(t => t.Task.Counter == "logos").Select(t => t.Done));
+        Assert.Equal(900, paste.SelectMany(p => p.Tasks).Single(t => t.Task.Name == "Crystal Paste").Remaining);
+    }
+
+    [Theory]
+    [InlineData("anima", 6, "Pneumite", 67933)]
+    [InlineData("anima", 6, "Aetheric density", 67932)]
+    [InlineData("anima", 7, "Words of Wisdom", 0)]
+    [InlineData("eureka", 1, "Protean Crystal", 0)]
+    [InlineData("manderville", 0, "Manderium Meteorite", 70188)]
+    public void TasksBelongToTheQuestThatAsksForThem(string relic, int stage, string name, uint quest)
+    {
+        var step = Relic(relic).Stages[stage];
+
+        Assert.Equal(quest, Planner.QuestFor(step, step.Tasks.Single(t => t.Name == name), new Snapshot()));
+    }
+
+    [Fact]
+    public void EveryItemHandedToAQuestNamesThatQuest()
+    {
+        var unnamed = from relic in Data.Relics
+            from stage in relic.Stages
+            where stage.TurnIn?.Quest > 0
+            from task in stage.Tasks
+            where task.QuestToFinish == 0 && Planner.QuestFor(stage, task, new Snapshot()) == 0
+            select task.Name;
+
+        Assert.Empty(unnamed);
+    }
+
+    [Theory]
+    [InlineData(0, "Radz-at-Han Quenching Oil", 66655)]
+    [InlineData(4, "Superior Enchanted Ink", 66998)]
+    public void ZodiacItemsNameTheQuestThatAsksForThem(int stage, string name, uint quest)
+    {
+        var step = Relic("zodiac").Stages[stage];
+        var task = step.Tasks.Single(t => t.Name == name && t.Jobs.Contains(Warrior));
+
+        Assert.Equal(quest, Planner.QuestFor(step, task, new Snapshot()));
+        Assert.Equal(0u, Planner.QuestFor(step, task, new Snapshot { QuestsDone = { quest } }));
+    }
+
+    [Fact]
+    public void InkTradedForTheSphereScrollIsDone()
+    {
+        const uint bravuraScroll = 7875;
+
+        Assert.False(Task(Plan("zodiac", Warrior, 3, new Snapshot())[0], "Superior Enchanted Ink").Done);
+        Assert.True(Task(Plan("zodiac", Warrior, 3, new Snapshot { Items = { [bravuraScroll] = 1 } })[0], "Superior Enchanted Ink").Done);
+    }
+
+    [Fact]
+    public void AFinishedFirstQuestMakesWayForTheRepeatableOne()
+    {
+        const uint firstManderville = 70188;
+        var step = Relic("manderville").Stages[0];
+
+        Assert.Equal(step.TurnIn!.Quest, Planner.QuestFor(step, step.Tasks.Single(t => t.Name == "Manderium Meteorite"), new Snapshot { QuestsDone = { firstManderville } }));
+    }
+
     [Fact]
     public void RoutePicksMatchingSourcesAndChoicesWin()
     {

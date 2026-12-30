@@ -23,9 +23,8 @@ internal sealed record JobRow(uint Id, string Role);
 
 internal sealed class MainWindow : Window
 {
-    private const float RelicComboWidth = 160;
-    private const float JobComboWidth = 130;
-    private const float RouteComboWidth = 134;
+    private const float RelicShare = 0.38f;
+    private const float JobShare = 0.31f;
     private const string BetaHint = "RelicRoute is in beta and still needs testing.\nFound a problem or a wrong number? Tell us on Discord.\nClick to join.";
     private static readonly WindowSizeConstraints Resizable = new() { MinimumSize = new Vector2(504, 320), MaximumSize = new Vector2(float.MaxValue) };
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
@@ -113,11 +112,10 @@ internal sealed class MainWindow : Window
         this.RememberSize();
         this.RefreshWhenDue();
 
-        using var colors = Theme.ControlColors();
-        using var style = Theme.ControlStyle();
-        var width = ImGui.GetContentRegionAvail().X - ImGui.GetStyle().ScrollbarSize;
+        ImGui.Spacing();
+        var width = ImGui.GetContentRegionAvail().X;
         if (this.showSettings)
-            this.DrawSettings();
+            this.DrawSettings(width);
         if (!this.config.DiscordNoticeDismissed)
             DiscordNotice.Draw(this.config, "We now have a Discord!", "Help, ideas and release news for all of Vali's plugins.", "Join", width, markNew: false);
 
@@ -127,9 +125,12 @@ internal sealed class MainWindow : Window
             return;
         }
 
-        this.DrawSelection();
+        this.DrawSelection(width);
+        ImGui.Spacing();
         this.DrawStages(width);
+        ImGui.Spacing();
         this.DrawViewButtons();
+        ImGui.Spacing();
         this.DrawContent(width);
     }
 
@@ -145,7 +146,7 @@ internal sealed class MainWindow : Window
         this.texts.Rebuild();
     }
 
-    private void ToggleSettings()
+    public void ToggleSettings()
     {
         this.showSettings = this.collapsed || !this.showSettings;
         if (this.collapsed)
@@ -169,10 +170,10 @@ internal sealed class MainWindow : Window
         this.tracker.Refresh();
     }
 
-    private void DrawSelection()
+    private void DrawSelection(float width)
     {
-        var scale = ImGuiHelpers.GlobalScale;
-        ImGui.SetNextItemWidth(RelicComboWidth * scale);
+        var combos = width - ImGui.GetFrameHeight() - (ImGui.GetStyle().ItemSpacing.X * 3);
+        ImGui.SetNextItemWidth(combos * RelicShare);
         using (var combo = ImRaii.Combo("##relic", this.tracker.Relic.Name))
         {
             if (combo)
@@ -192,7 +193,7 @@ internal sealed class MainWindow : Window
         ImGui.SameLine();
         Widgets.JobIcon(this.tracker.Job, ImGui.GetFrameHeight());
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(JobComboWidth * scale);
+        ImGui.SetNextItemWidth(combos * JobShare);
         using (var combo = ImRaii.Combo("##job", this.jobs[this.tracker.Job], ImGuiComboFlags.HeightLargest))
         {
             if (combo)
@@ -200,7 +201,7 @@ internal sealed class MainWindow : Window
         }
 
         ImGui.SameLine();
-        ImGui.SetNextItemWidth(RouteComboWidth * scale);
+        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
         using var routes = ImRaii.Combo("##route", this.RouteName());
         if (!routes)
             return;
@@ -266,7 +267,9 @@ internal sealed class MainWindow : Window
             var color = i <= this.tracker.Owned ? Theme.Green : i == this.tracker.Owned + 1 ? Theme.Amber : Theme.Muted;
             Theme.Pill(name, color);
             if (ImGui.IsItemHovered())
-                this.widgets.WeaponTooltip(stage, "Click if you already have this one, for example on a retainer. Right-click to undo.");
+                this.widgets.WeaponTooltip(stage, i <= this.tracker.Held ? Widgets.WeaponSeen : "Click if you already have this one, for example on a retainer. Right-click to undo.");
+            if (i <= this.tracker.Held)
+                continue;
             if (ImGui.IsItemClicked())
                 this.tracker.SetOwned(i);
             if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
@@ -278,7 +281,8 @@ internal sealed class MainWindow : Window
     {
         foreach (var (view, name) in Views)
         {
-            using (ImRaii.PushColor(ImGuiCol.Button, Theme.Pressed, view == this.View))
+            var selected = view == this.View;
+            using (ImRaii.PushColor(ImGuiCol.Button, Theme.Pressed, selected).Push(ImGuiCol.Text, Theme.Muted, !selected))
             {
                 if (ImGui.Button(name))
                     this.View = view;
@@ -292,8 +296,8 @@ internal sealed class MainWindow : Window
 
     private void DrawContent(float width)
     {
-        using var child = ImRaii.Child("content");
-        if (!child)
+        using var child = new Theme.ScrollArea("content");
+        if (!child.Visible)
             return;
 
         if (this.View != View.Now)
@@ -312,10 +316,12 @@ internal sealed class MainWindow : Window
         }
     }
 
-    private void DrawSettings()
+    private void DrawSettings(float width)
     {
+        using var panel = new Theme.Panel(Theme.Muted, Theme.Track, width);
+        ImGui.TextColored(Theme.Bright, "Settings");
         var announce = this.config.AnnounceFates;
-        if (ImGui.Checkbox("Announce watched FATEs in chat and on screen", ref announce))
+        if (Theme.Checkbox("Announce watched FATEs in chat and on screen", ref announce))
         {
             this.config.AnnounceFates = announce;
             this.config.Save();
@@ -325,7 +331,7 @@ internal sealed class MainWindow : Window
             ImGui.SetTooltip("The map flag is always set. For FATEs in other zones, turn on chat alerts for them in Sonar.");
 
         var trace = this.config.DebugTrace;
-        if (ImGui.Checkbox("Debug trace", ref trace))
+        if (Theme.Checkbox("Debug trace", ref trace))
         {
             this.config.DebugTrace = Diagnostics.Enabled = trace;
             this.config.Save();
@@ -336,7 +342,7 @@ internal sealed class MainWindow : Window
             ImGui.SetTooltip($"Records what the plugin sees and decides, for troubleshooting.{Environment.NewLine}{Diagnostics.TracePath}");
 
         var links = this.config.ShowHeaderLinks;
-        if (ImGui.Checkbox("Show Support and Discord buttons", ref links))
+        if (Theme.Checkbox("Show Support and Discord buttons", ref links))
         {
             this.config.ShowHeaderLinks = links;
             this.config.Save();

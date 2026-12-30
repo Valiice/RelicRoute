@@ -160,9 +160,11 @@ internal static unsafe class GameState
     private static void AddTask(Snapshot snapshot, RelicTask task, uint job, Storage storage)
     {
         if (task.Item != 0)
-            AddItem(snapshot, task.Item, task.Hq ? CountHq(task.Item) : Count(task.Item), storage.Of(task.Item, task.Hq));
-        foreach (var proof in task.Proofs)
-            snapshot.Items[proof] = Count(proof);
+            AddItem(snapshot, task.Item, (task.Hq ? CountHq(task.Item) : Count(task.Item)) + CountMelded(task), storage.Of(task.Item, task.Hq));
+        foreach (var proof in task.AllProofs)
+            AddItem(snapshot, proof, Count(proof), storage.Of(proof));
+        foreach (var handOver in task.HandOvers)
+            AddState(snapshot, handOver.Quest, job, ownQuest: true);
         foreach (var source in task.Sources)
         {
             if (source.Currency != 0)
@@ -178,9 +180,25 @@ internal static unsafe class GameState
         AddQuest(snapshot, task.QuestToFinish);
         AddQuest(snapshot, task.DropsDuringQuest);
         AddQuest(snapshot, task.TrackedByQuest);
-        AddState(snapshot, task.TrackedByQuest, job, ownQuest: task.Jobs.Contains(job));
+        AddState(snapshot, task.TrackedByQuest, job, ownQuest: task.Jobs.Contains(job) || task.Proofs.Length > 0 || task.OnlyBeforeQuest != 0);
         if (task.DropsDuringQuest != 0 && IsActive(task.DropsDuringQuest))
             snapshot.QuestsActive.Add(task.DropsDuringQuest);
+    }
+
+    private static int CountMelded(RelicTask task)
+    {
+        if (task.MeldedInto == 0 || FindWeapon(task.MeldedInto) is not { } weapon)
+            return 0;
+        var materia = Services.DataManager.GetExcelSheet<Lumina.Excel.Sheets.Materia>();
+        var count = 0;
+        for (var i = 0; i < weapon.Materia.Length; i++)
+        {
+            var grade = weapon.MateriaGrade[i];
+            if (weapon.Materia[i] != 0 && materia.GetRowOrDefault(weapon.Materia[i]) is { } row && grade < row.Item.Count && row.Item[grade].RowId == task.Item)
+                count++;
+        }
+
+        return count;
     }
 
     private static void AddQuest(Snapshot snapshot, uint quest)

@@ -1,5 +1,4 @@
 using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Utility;
 using Dalamud.Utility;
 
 namespace RelicRoute.Windows;
@@ -15,15 +14,13 @@ internal static class DiscordNotice
             if (markNew)
             {
                 ImGui.SameLine();
-                Theme.Pill("NEW", Theme.Discord);
+                Theme.Pill("NEW", Theme.Discord, lineHeight: ImGui.GetTextLineHeight());
             }
 
             ImGui.TextColored(Theme.Muted, body);
-            ImGuiHelpers.ScaledDummy(2);
+            ImGui.Spacing();
             joined = Theme.DiscordButton(joinLabel);
             ImGui.SameLine();
-            using var colors = Theme.ControlColors();
-            using var style = Theme.ControlStyle();
             dismissed = ImGui.Button("Dismiss");
         }
 

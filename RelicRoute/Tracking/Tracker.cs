@@ -118,7 +118,8 @@ internal sealed class Tracker : IDisposable
 
     public void SetCounter(TaskPlan task, int value)
     {
-        this.Progress.Counters[Planner.CounterKey(this.Relic, this.Job, task.Task)] = Math.Clamp(value, 0, task.Task.Count);
+        foreach (var key in Planner.CounterKeys(this.Relic, this.Job, task.Task))
+            this.Progress.Counters[key] = Math.Clamp(value, 0, task.Task.Count);
         this.Save();
     }
 

@@ -26,7 +26,7 @@ internal static class CounterReader
         foreach (var task in relic.Stages.SelectMany(s => s.Tasks))
         {
             if (task.Counter is not null)
-                snapshot.Counters[task.Counter] = progress.Counters.GetValueOrDefault(Planner.CounterKey(relic, job, task));
+                snapshot.Counters[task.Counter] = Planner.CounterKeys(relic, job, task).Max(progress.Counters.GetValueOrDefault);
         }
 
         if (relic.Id == Phantom)

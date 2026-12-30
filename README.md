@@ -57,7 +57,7 @@ Good to know:
 The Now tab shows how long the current step takes, and Whole route shows it for everything that is left. You see two times:
 
 - **At your pace** uses the tomestones and seals you really earn per day and how long your duties take. RelicRoute needs about three days to learn this. Until then it says "At a normal pace", which means every daily roulette once a day and an hour of other runs.
-- **As fast as possible** is the playing time if you take the quickest way for every part and do nothing else. Hover it to see which duty is best to repeat for tomestones.
+- **As fast as possible** is the playing time if you take the quickest way for every part and do nothing else. A tip below it shows which duty to repeat for tomestones and how many runs that takes.
 
 What you already have is taken off. Both are estimates. Queues, story quests you still have to unlock and luck with random drops are not included.
 

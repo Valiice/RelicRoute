@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.10 (2026-12-30)
+- New: Whole route shows which quest each item or duty is for.
+- New: A tip shows which duty to repeat for tomestones and how many runs you need.
+- Improved: Cleaner layout with even margins and spacing.
+- Improved: The time estimate shows how much you earn per day.
+- Fixed: Items you already handed in, traded or melded no longer show as missing.
+- Fixed: Crystal Paste no longer shows as done before the last 600.
+- Fixed: Logos actions, aetherwells and paste now count for later steps too.
+- Fixed: Right-clicking a step RelicRoute can see no longer changes your saved step.
+
 ## 1.0.9 (2026-12-29)
 - New: Click a seller's pin and they get a red outline. In their shop, the menu line to pick and the item to buy are marked in red too.
 
