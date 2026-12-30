@@ -146,7 +146,8 @@ internal sealed class FateWatch : IDisposable
         this.here.Clear();
         foreach (var fate in Services.FateTable)
         {
-            if (fate.State is not (FateState.Running or FateState.Preparing))
+            // Dalamud lists empty entries while no character is loaded.
+            if (fate?.State is not (FateState.Running or FateState.Preparing))
                 continue;
 
             var id = fate.FateId;
