@@ -26,4 +26,5 @@ internal sealed class Services
     [PluginService] public static ISigScanner SigScanner { get; private set; } = null!;
     [PluginService] public static IUnlockState UnlockState { get; private set; } = null!;
     [PluginService] public static ITextureProvider TextureProvider { get; private set; } = null!;
+    [PluginService] public static IReliableFileStorage FileStorage { get; private set; } = null!;
 }
