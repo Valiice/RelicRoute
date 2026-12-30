@@ -23,11 +23,12 @@ public sealed class Plugin : IDalamudPlugin
     private readonly FateWatch fateWatch;
     private readonly Tracker tracker;
     private DevBridge? devBridge;
+    private bool disposed;
 
     public Plugin(IDalamudPluginInterface pluginInterface)
     {
         pluginInterface.Create<Services>();
-        Warmup.Start();
+        var warmup = Warmup.Start();
 
         // Dalamud never calls Dispose on a plugin whose ctor threw, so tear down ourselves.
         try
@@ -54,9 +55,7 @@ public sealed class Plugin : IDalamudPlugin
 
             var unseen = Changelog.Unseen(releases, config.LastSeenVersion, freshInstall: pluginInterface.Reason == PluginLoadReason.Installer);
             Diagnostics.Event($"changelog: last seen {config.LastSeenVersion ?? "none"}, running {current}, {releases.Count} releases, {unseen.Count} unseen");
-            if (unseen.Count > 0)
-                this.changelogWindow.Show(unseen);
-            else
+            if (unseen.Count == 0)
                 MarkSeen(config, seenUpTo);
 
             pluginInterface.UiBuilder.Draw += this.windowSystem.Draw;
@@ -72,7 +71,8 @@ public sealed class Plugin : IDalamudPlugin
                 this.devBridge = new DevBridge("RelicRoute", devTools.ReadState, devTools.Actions());
             }
 
-            Services.Framework.RunOnFrameworkThread(this.tracker.Refresh);
+            // Unlike Run, RunOnFrameworkThread runs on the calling thread while the game shuts down.
+            warmup.ContinueWith(_ => Services.Framework.Run(() => this.OnWarmedUp(unseen)), TaskScheduler.Default);
         }
         catch
         {
@@ -83,8 +83,19 @@ public sealed class Plugin : IDalamudPlugin
 
     public void Dispose() => this.Teardown();
 
+    private void OnWarmedUp(IReadOnlyList<Release> unseen)
+    {
+        if (this.disposed)
+            return;
+        Diagnostics.Event("warmed up");
+        if (unseen.Count > 0)
+            this.changelogWindow.Show(unseen);
+        this.tracker.Refresh();
+    }
+
     private void Teardown()
     {
+        this.disposed = true;
         this.devBridge?.Dispose();
         Services.CommandManager.RemoveHandler(CommandName);
         Services.PluginInterface.UiBuilder.OpenConfigUi -= this.OpenMain;

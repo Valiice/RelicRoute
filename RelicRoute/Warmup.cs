@@ -10,7 +10,7 @@ internal static class Warmup
 {
     private const BindingFlags Declared = BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly;
 
-    public static void Start() => Task.Run(() =>
+    public static Task Start() => Task.Run(() =>
     {
         try
         {
