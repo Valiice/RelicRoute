@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.11 (2026-12-30)
+- Improved: Much less stutter when the plugin loads or updates while you are logged in.
+- Improved: Saving your progress no longer holds up the game.
+- Fixed: Items in your saddlebag now count right after you log in, without opening it first.
+- Fixed: The next quest is now right after you switch to another character.
+- Fixed: A world trip no longer continues on another character.
+
 ## 1.0.10 (2026-12-30)
 - New: Whole route shows which quest each item or duty is for.
 - New: A tip shows which duty to repeat for tomestones and how many runs you need.
