@@ -1,3 +1,4 @@
+using Dalamud.Game.Inventory;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using RelicRoute.Core;
 
@@ -6,6 +7,13 @@ namespace RelicRoute.Game;
 internal sealed unsafe class Storage
 {
     private const uint HighQuality = 1_000_000;
+
+    private static readonly GameInventoryType[] Saddlebags =
+    [
+        GameInventoryType.SaddleBag1, GameInventoryType.SaddleBag2, GameInventoryType.PremiumSaddleBag1, GameInventoryType.PremiumSaddleBag2,
+    ];
+
+    private static string traced = string.Empty;
 
     private readonly Dictionary<uint, Stored> items = [];
 
@@ -26,13 +34,32 @@ internal sealed unsafe class Storage
                 this.Add(worn, new Stored(1, 0));
         }
 
-        if (!finder->IsSaddleBagCached)
+        var loaded = this.AddLoadedSaddlebag();
+        if (Diagnostics.Enabled)
+            Diagnostics.Changed(ref traced, $"saddlebag loaded {loaded}, opened since login {finder->IsSaddleBagCached}, remembered {finder->SaddleBagItemIds.ToArray().Count(i => i != 0)}");
+        if (loaded)
             return;
         for (var i = 0; i < finder->SaddleBagItemIds.Length; i++)
         {
             this.Add(finder->SaddleBagItemIds[i], new Stored(0, finder->SaddleBagItemCount[i]));
             this.Add(finder->PremiumSaddleBagItemIds[i], new Stored(0, finder->PremiumSaddleBagItemCount[i]));
         }
+    }
+
+    // These bags stay empty until the saddlebag is opened, so nothing here means not loaded, not empty.
+    private bool AddLoadedSaddlebag()
+    {
+        var any = false;
+        foreach (var bag in Saddlebags)
+        {
+            foreach (var item in Services.GameInventory.GetInventoryItems(bag))
+            {
+                this.Add(item.ItemId, new Stored(0, item.Quantity));
+                any |= item.ItemId != 0;
+            }
+        }
+
+        return any;
     }
 
     public Stored Of(uint item, bool onlyHighQuality = false)
